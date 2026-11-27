@@ -1,18 +1,24 @@
 # Factorio Design AI (mod)
 
-Stand near iron and copper ore, open the window (shortcut bar button or **Ctrl+Shift+F**) and press **Plan**.
-The mod scans the area around you, plans a complete electronic-circuit factory and shows a preview.
+Stand near iron and copper ore, open the window (shortcut bar button or **Ctrl+Shift+F**), pick a product and press **Plan**.
+The mod scans the area around you, plans a complete factory for it and shows a preview.
 Press **Place** to put it down as ghosts for your construction robots (or for you to build by hand).
 
-What it builds (vanilla 2.x, no Space Age needed):
+Products (measured in Factorio 2.1.25, 10-minute runs on random maps, after warm-up):
 
-| Part | Contents |
-|---|---|
-| Iron | 6 electric mining drills, 5 electric furnaces |
-| Copper | 10 electric mining drills, 8 electric furnaces |
-| Circuits | 9x11 block: 3 cable assemblers + 2 circuit assemblers (assembling machine 2), **180 circuits/min**, output into 3 iron chests |
-| Logistics | belts routed around water, cliffs and existing buildings (A*), medium electric poles |
-| Power (optional) | solar panels + accumulators sized to the load, with substations |
+| Product | Rate | Block | Measured |
+|---|---:|---|---|
+| Electronic circuit | 180/min | 3 cable + 2 circuit assemblers | 180.0 on 5 maps |
+| Automation science pack | 90/min | 2 gear + 10 science assemblers, copper and gears on one belt (one lane each) | 90.0 on 3 maps |
+| Logistic science pack | 45/min | gear, belt, inserter, circuit and cable assemblers feeding 6 science assemblers | 44.5 to 44.9 on 3 maps |
+
+Every plan also has iron and copper mining (electric mining drills) and electric furnaces sized for the
+product, belts routed around water, cliffs and existing buildings (A*), medium electric poles, and
+optionally a solar + accumulator field sized to the load. Assemblers are assembling machine 2 with fast inserters.
+
+**v0.2 needs mid-game research** (assembling machine 2, fast inserters, medium poles, electric furnaces,
+solar power). The product's own recipes must be researched; the mod tells you which ones are missing.
+An early-game version (steam power, stone furnaces, assembling machine 1) is being tested for v0.3.
 
 ## Options
 
@@ -23,22 +29,26 @@ What it builds (vanilla 2.x, no Space Age needed):
 
 ## Commands and remote interface
 
-* `/fda-plan [radius]`, `/fda-apply`
-* `remote.call("factorio-design-ai", "plan", surface_index, {x=, y=}, radius, solar)` returns a plan
+* `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`)
+* `remote.call("factorio-design-ai", "plan", surface_index, {x=, y=}, radius, solar, product)` returns a plan
   (`{entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}, notes = {...}}`) or `{error = msg}`.
 * `remote.call("factorio-design-ai", "apply", plan, force_name, "ghost" | "instant")` places any plan,
   including one produced by an external tool.
 
 ## How it was tested
 
-The planner is a Lua port of the Python planner in this repository (`src/factorio_design/sim/planner.py`).
-On five random maps it produces the same plan, entity for entity, as the Python planner, whose plans were
-built and run in Factorio 2.1.25 and produced 180 circuits/min on all five maps. The test harness used for the
-mod itself is `mod/fda-modtest` (see `scripts/make_modtest_package.py`).
+`mod/fda-modtest` is a test mod that plans and places through the remote interface on a fresh map, then
+lets the factory run for 36,000 ticks and records production statistics. `scripts/make_modtest_package.py`
+builds a Windows package that runs it with `--benchmark`. Results are in `reports/mod/`:
+v0.1 (circuits, 8 runs, ghost and instant), v0.2 (12 runs, science packs blocked by unresearched recipes,
+which led to the research check) and v0.2b (9 runs, all at the target rate). In ghost mode the test stands in
+for construction robots by reviving the ghosts; recipes and wires were carried by the ghosts in every run.
+The test builds by script, so it does not check that you have researched the buildings themselves.
 
 ## Limits (v0.1)
 
-* One target only: electronic circuits at 180/min. Other products are planned for later versions.
+* Three products, each at one fixed rate. More science packs are planned (military, chemical, ...).
+* Mid-game buildings only (see above).
 * Enemies are treated as obstacles, not cleared. Pollution from the factory can attract attacks.
 * It needs a free site large enough for each part. If planning fails, move closer to ore or raise the radius.
 * Ghost mode needs construction robots (or you) to build it; nothing is taken from your inventory.

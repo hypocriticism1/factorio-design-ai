@@ -1,13 +1,15 @@
 -- Automated test for the factorio-design-ai mod. Run a fresh map with --benchmark:
--- tick 1: plan through the mod's remote interface (centre 0,0) and apply it
---         mode.txt-free: the mode comes from fda_mode.lua ("ghost" or "instant");
+-- tick 2: plan through the mod's remote interface (centre 0,0) and apply it;
+--         fda_mode.lua returns {mode = "ghost"|"instant", product = <item>};
 --         ghost mode is followed by replacing robots: trees marked for deconstruction are removed
 --         and all ghosts revived, so recipes/wires carried by the ghosts are what gets tested.
 -- then every 3600 ticks: production statistics + machine status counts -> fda-modtest.txt
-local ok_mode, MODE = pcall(require, "fda_mode")
-if not ok_mode or type(MODE) ~= "string" then MODE = "instant" end
+local ok_cfg, CFG = pcall(require, "fda_mode")
+if not ok_cfg or type(CFG) ~= "table" then CFG = {mode = "instant", product = "electronic-circuit"} end
+local MODE, PRODUCT = CFG.mode, CFG.product
 local STAT_EVERY = 3600
-local ITEMS = {"iron-ore", "copper-ore", "iron-plate", "copper-plate", "copper-cable", "electronic-circuit"}
+local ITEMS = {"iron-ore", "copper-ore", "iron-plate", "copper-plate", "copper-cable", "electronic-circuit",
+               "iron-gear-wheel", "transport-belt", "inserter", "automation-science-pack", "logistic-science-pack"}
 local F = "fda-modtest.txt"
 
 local function out(t, append) helpers.write_file(F, t, append) end
@@ -20,10 +22,17 @@ end
 local function run()
   local s = game.surfaces.nauvis
   for _, e in pairs(s.find_entities_filtered{force = "enemy", area = {{-500, -500}, {500, 500}}}) do e.destroy() end
-  out("MODE\t" .. MODE .. "\tseed=" .. s.map_gen_settings.seed .. "\tmod=" ..
+  out("MODE\t" .. MODE .. "\tproduct=" .. PRODUCT .. "\tseed=" .. s.map_gen_settings.seed .. "\tmod=" ..
       tostring(remote.call("factorio-design-ai", "version")) .. "\n", false)
+  -- a fresh map has not researched the science-pack recipes; unlock what the block needs
+  -- (stands in for the player's research; the mod refuses to plan without it)
+  local probe = remote.call("factorio-design-ai", "plan", s.index, {x = 0, y = 0}, 48, false, PRODUCT)
+  if probe.missing_recipes then
+    for _, r in ipairs(probe.missing_recipes) do game.forces.player.recipes[r].enabled = true end
+    out("UNLOCKED\t" .. table.concat(probe.missing_recipes, ",") .. "\n", true)
+  end
   local prof = helpers.create_profiler()
-  local plan = remote.call("factorio-design-ai", "plan", s.index, {x = 0, y = 0}, 128, true)
+  local plan = remote.call("factorio-design-ai", "plan", s.index, {x = 0, y = 0}, 128, true, PRODUCT)
   prof.stop()
   out({"", "PLANTIME\t", prof, "\n"}, true)
   if plan.error then

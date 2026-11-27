@@ -5,6 +5,7 @@ local planner = require("scripts.planner")
 local applier = require("scripts.apply")
 
 local DEFAULT_RADIUS = 128
+local PRODUCTS = {"electronic-circuit", "automation-science-pack", "logistic-science-pack"}
 local COLORS = {
   ["transport-belt"] = {0.9, 0.75, 0.1}, ["electric-mining-drill"] = {0.2, 0.6, 1.0},
   ["electric-furnace"] = {1.0, 0.4, 0.2}, ["assembling-machine-2"] = {0.3, 0.9, 0.3},
@@ -17,7 +18,7 @@ local function pstate(index)
   storage.players = storage.players or {}
   local s = storage.players[index]
   if not s then
-    s = {radius = DEFAULT_RADIUS, solar = true, mode = "ghost", render = {}}
+    s = {radius = DEFAULT_RADIUS, solar = true, mode = "ghost", product = PRODUCTS[1], render = {}}
     storage.players[index] = s
   end
   return s
@@ -30,11 +31,25 @@ local function instant_allowed(player)
 end
 
 ---------------------------------------------------------------------------- core (shared by GUI, commands, remote)
-local function make_plan(surface, force, center, radius, solar)
+local function missing_recipes(force, product)
+  local miss = {}
+  for _, r in ipairs(planner.recipes(product)) do
+    local fr = force.recipes[r]
+    if not (fr and fr.enabled) then miss[#miss + 1] = r end
+  end
+  return miss
+end
+
+local function make_plan(surface, force, center, radius, solar, product)
+  product = product or PRODUCTS[1]
+  local miss = missing_recipes(force, product)
+  if #miss > 0 then
+    return nil, "research these recipes first: " .. table.concat(miss, ", "), miss
+  end
   surface.request_to_generate_chunks(center, math.ceil((radius + 100) / 32))
   surface.force_generate_chunk_requests()
   local sc = planner.scan(surface, center, radius, force)
-  local p, err = planner.plan_circuit_factory(sc, {solar = solar})
+  local p, err = planner.plan_factory(sc, product, {solar = solar})
   if not p then return nil, err end
   local ents = {}
   for i, e in ipairs(p.ents) do
@@ -83,7 +98,12 @@ local function build_gui(player)
   f.auto_center = true
   local t = f.add{type = "table", column_count = 2}
   t.add{type = "label", caption = {"fda.target"}}
-  t.add{type = "label", caption = {"fda.target-value"}}
+  local items, sel = {}, 1
+  for i, name in ipairs(PRODUCTS) do
+    items[i] = {"", "[item=" .. name .. "] ", prototypes.item[name].localised_name, " ", {"fda.per-min", planner.products[name]}}
+    if name == (s.product or PRODUCTS[1]) then sel = i end
+  end
+  t.add{type = "drop-down", name = "fda_product", items = items, selected_index = sel}
   t.add{type = "label", caption = {"fda.radius"}}
   t.add{type = "textfield", name = "fda_radius", text = tostring(s.radius), numeric = true,
         allow_decimal = false, allow_negative = false}.style.width = 80
@@ -110,7 +130,7 @@ end
 
 local function do_plan(player)
   local s = pstate(player.index)
-  local ok, plan, err = pcall(make_plan, player.surface, player.force, player.position, s.radius, s.solar)
+  local ok, plan, err = pcall(make_plan, player.surface, player.force, player.position, s.radius, s.solar, s.product)
   if not ok then plan, err = nil, plan end
   if not plan then
     s.plan = nil
@@ -168,6 +188,12 @@ script.on_event(defines.events.on_gui_checked_state_changed, function(event)
 end)
 
 script.on_event(defines.events.on_gui_selection_state_changed, function(event)
+  if event.element.name == "fda_product" then
+    local s = pstate(event.player_index)
+    s.product = PRODUCTS[event.element.selected_index] or PRODUCTS[1]
+    s.plan = nil
+    clear_preview(s)
+  end
   if event.element.name == "fda_mode" then
     pstate(event.player_index).mode = event.element.selected_index == 2 and "instant" or "ghost"
   end
@@ -188,8 +214,11 @@ end
 commands.add_command("fda-plan", {"fda.cmd-plan"}, function(cmd)
   local player = game.get_player(cmd.player_index)
   if not player then return end
-  local r = tonumber(cmd.parameter or "")
-  if r then pstate(player.index).radius = math.max(48, math.min(256, r)) end
+  for word in string.gmatch(cmd.parameter or "", "%S+") do
+    local r = tonumber(word)
+    if r then pstate(player.index).radius = math.max(48, math.min(256, r))
+    elseif planner.products[word] then pstate(player.index).product = word end
+  end
   do_plan(player)
 end)
 
@@ -199,19 +228,21 @@ commands.add_command("fda-apply", {"fda.cmd-apply"}, function(cmd)
 end)
 
 ---------------------------------------------------------------------------- remote interface
--- remote.call("factorio-design-ai", "plan", surface_index, {x=,y=}, radius, solar) -> plan table, or {error = msg}
+-- remote.call("factorio-design-ai", "plan", surface_index, {x=,y=}, radius, solar, product) -> plan, or {error = msg}
+-- remote.call("factorio-design-ai", "products")                                -> {[item] = items per minute}
 -- remote.call("factorio-design-ai", "apply", plan, force_name, mode)                -> result counts
 -- remote.call("factorio-design-ai", "revive_ghosts", surface_index, force_name, area) -> count
 -- A plan is {entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}}; external tools can
 -- build one themselves and pass it to "apply".
 remote.add_interface("factorio-design-ai", {
   version = function() return script.active_mods["factorio-design-ai"] end,
-  plan = function(surface_index, center, radius, solar)
+  products = function() return planner.products end,
+  plan = function(surface_index, center, radius, solar, product)
     local surface = game.surfaces[surface_index or 1]
-    local ok, plan, err = pcall(make_plan, surface, game.forces.player, center or {x = 0, y = 0},
-                                radius or DEFAULT_RADIUS, solar ~= false)
+    local ok, plan, err, miss = pcall(make_plan, surface, game.forces.player, center or {x = 0, y = 0},
+                                      radius or DEFAULT_RADIUS, solar ~= false, product)
     if not ok then return {error = tostring(plan)} end
-    return plan or {error = tostring(err)}
+    return plan or {error = tostring(err), missing_recipes = miss}
   end,
   apply = function(plan, force_name, mode)
     local surface = game.surfaces[plan.surface or 1]

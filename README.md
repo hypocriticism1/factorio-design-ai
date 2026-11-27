@@ -65,7 +65,17 @@
 
 ## Factorio 모드 (`mod/factorio-design-ai`)
 
-계획기를 Lua로 옮긴 모드입니다. 게임 안에서 철·구리 광석 근처에 서서 단축 버튼(또는 **Ctrl+Shift+F**)으로 창을 열고 **계획**을 누르면, 주변 맵을 스캔해 전자 회로 공장(채굴·제련·회로 블록·벨트·전력)을 계획하고 미리보기를 보여 줍니다. **배치**를 누르면 고스트로 깔립니다(치트·에디터에서는 즉시 건설 가능). 설치: [Releases](https://github.com/hypocriticism1/factorio-design-ai/releases)의 `factorio-design-ai_0.1.0.zip`을 `%APPDATA%\Factorio\mods`에 넣으세요. 자세한 내용은 [`mod/factorio-design-ai/README.md`](mod/factorio-design-ai/README.md)에 있습니다.
+계획기를 Lua로 옮긴 모드입니다. 게임 안에서 광석 근처에 서서 단축 버튼(또는 **Ctrl+Shift+F**)으로 창을 열고, 품목을 고른 뒤 **계획**을 누르면 주변 맵을 스캔해 공장 전체(채굴·제련·조립 블록·벨트·전력)를 계획하고 미리보기를 보여 줍니다. **배치**를 누르면 고스트로 깔립니다(치트·에디터에서는 즉시 건설 가능).
+
+| 품목 | 속도 | Factorio 2.1.25 실측 |
+|---|---:|---|
+| 전자 회로 | 분당 180 | 180.0 (맵 5개) |
+| 빨강 과학팩 | 분당 90 | 90.0 (맵 3개) |
+| 초록 과학팩 | 분당 45 | 44.5~44.9 (맵 3개) |
+
+v0.2는 중반 이후 연구(조립기 2, 고속 투입기, 중형 전신주, 전기 용광로, 태양광)가 필요합니다. 초반용(증기 발전, 돌 용광로, 조립기 1)은 v0.3에서 시험 중입니다.
+
+설치: [Releases](https://github.com/hypocriticism1/factorio-design-ai/releases)의 zip을 `%APPDATA%\Factorio\mods`에 넣으세요. 자세한 내용은 [`mod/factorio-design-ai/README.md`](mod/factorio-design-ai/README.md), 시험 결과는 [`reports/mod/`](reports/mod/)에 있습니다.
 
 ## 설치와 실행
 

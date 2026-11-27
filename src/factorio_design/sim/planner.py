@@ -19,11 +19,13 @@ import math
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from ..adapters.simple_generator import SimpleCircuitGenerator
+from ..adapters.blocks import BLOCKS
 from ..gamedata import load as load_gd
 
 N, E, S, W = 0, 4, 8, 12
 REACH = {"medium-electric-pole": 9, "substation": 18}
+ROUTE_MARGIN = 30
+POCKET = 600
 
 
 @dataclass
@@ -50,6 +52,32 @@ class Scan:
                     for y in range(math.floor(y1), math.ceil(y2)):
                         sc.blocked.add((x, y))
         return sc
+
+
+class _Sat:
+    """Summed-area table of non-free tiles over a window, for O(1) 'is this rectangle free' queries."""
+
+    def __init__(self, plan, x0, y0, x1, y1):
+        self.x0, self.y0, w = x0, y0, x1 - x0 + 1
+        self.w = w
+        rows = []
+        prev = [0] * (w + 1)
+        for y in range(y0, y1 + 1):
+            row = [0] * (w + 1)
+            acc = 0
+            for i in range(w):
+                acc += 0 if plan.free([(x0 + i, y)]) else 1
+                row[i + 1] = prev[i + 1] + acc
+            rows.append(row)
+            prev = row
+        self.rows = rows
+
+    def blocked(self, x, y, w, h):
+        """number of non-free tiles in the w x h rectangle with top-left (x, y) (must lie in the window)"""
+        i0, i1, j0, j1 = x - self.x0, x - self.x0 + w, y - self.y0, y - self.y0 + h
+        def at(i, j):
+            return 0 if j == 0 else self.rows[j - 1][i]
+        return at(i1, j1) - at(i0, j1) - at(i1, j0) + at(i0, j0)
 
 
 class Plan:
@@ -91,12 +119,18 @@ class Plan:
             raise ValueError(f"no {ore} in scan")
         xs = [t[0] for t in tiles]
         ys = [t[1] for t in tiles]
+        cache = self.scan.__dict__.setdefault("_score_cache", {})
+        if (ore, pairs) not in cache:     # ore coverage does not depend on the plan: score once per scan
+            sites = []
+            for bx in range(min(xs), max(xs) + 1):
+                for y0 in range(min(ys) - 2, max(ys) + 1):
+                    score = self._mining_score(tiles, bx, y0, pairs)
+                    if score is not None:
+                        sites.append((bx, y0, score))
+            cache[(ore, pairs)] = sites
         cands = []
-        for bx in range(min(xs), max(xs) + 1):
-            for y0 in range(min(ys) - 2, max(ys) + 1):
-                score = self._mining_score(tiles, bx, y0, pairs)
-                if score is None:
-                    continue
+        for bx, y0, score in cache[(ore, pairs)]:
+            if True:
                 if not self._layout_free(bx, y0, pairs, furnaces):
                     continue
                 dist = math.hypot(bx - near[0], y0 - near[1])
@@ -167,37 +201,64 @@ class Plan:
         return (bx + 6, y_end)   # first tile of the outgoing plate belt
 
     # ------------------------------------------------------------------ circuit block
-    def circuit_block_candidates(self, center, radius=70):
+    def circuit_block_candidates(self, center, radius=70, block=None):
+        block = block or BLOCKS["electronic-circuit"]
+        bw, bh = block["w"] + 4, block["h"] + 5
+        fx, fy = math.floor(center[0]), math.floor(center[1])
+        sat = _Sat(self, fx - radius - 2, fy - radius - 2, fx + radius - 3 + bw, fy + radius - 3 + bh)
         cands = []
         for dx in range(-radius, radius + 1, 2):
             for dy in range(-radius, radius + 1, 2):
-                cx, cy = int(center[0] + dx), int(center[1] + dy)
-                area = [(cx + i, cy + j) for i in range(-2, 17) for j in range(-2, 14)]
-                if self.free(area):
+                cx, cy = fx + dx, fy + dy
+                if sat.blocked(cx - 2, cy - 2, bw, bh) == 0:
                     cands.append((math.hypot(dx, dy), cx, cy))
         cands.sort()
         return [(c[1], c[2]) for c in cands]
 
+    def place_block(self, block, cx, cy):
+        """Place a production block (adapters/blocks.py) with its footprint's top-left at (cx, cy).
+        Returns the absolute input-port tiles {ore: (x, y, dir)}."""
+        for e in block["entities"]:
+            self.add(e["name"], cx + e["x"], cy + e["y"], e.get("dir", 0), e.get("recipe"))
+        ports = {p["ore"]: (cx + p["x"], cy + p["y"], p["dir"]) for p in block["inputs"]}
+        port_tiles = {(x, y) for x, y, _ in ports.values()}
+        for x, y in block["forbidden"]:
+            self.forbidden.add((cx + x, cy + y))
+        for i in range(block["w"]):                    # no routed belt may wander through the block
+            for j in range(block["h"]):
+                t = (cx + i, cy + j)
+                if t not in self.occ and t not in port_tiles:
+                    self.forbidden.add(t)
+        self.notes.append(f"{block['product']} block at ({cx},{cy}) {block['w']}x{block['h']}, "
+                          f"{block['rate_per_min']}/min theoretical")
+        return ports
+
     def place_circuit_block(self, cx, cy):
-        bp = SimpleCircuitGenerator().build(1)["blueprint"]
-        for e in bp["entities"]:
-            self.add(e["name"], cx + e["position"]["x"], cy + e["position"]["y"], e.get("direction", 0),
-                     e.get("recipe"))
-        for x in range(9, 15):                           # circuit lane continues to the sink
-            self.add("transport-belt", cx + x + 0.5, cy + 0.5, E)
-        for x in (10, 12, 14):
-            self.add("fast-inserter", cx + x + 0.5, cy + 1.5, N)     # pick from the belt above
-            self.add("iron-chest", cx + x + 0.5, cy + 2.5)
-        self.add("medium-electric-pole", cx + 11.5, cy + 1.5)
-        self.forbidden.update({(cx + 15, cy), (cx + 9, cy + 10)})
-        self.notes.append(f"circuit block at ({cx},{cy}) 9x11 + 3-chest sink")
-        return (cx - 1, cy), (cx - 1, cy + 10)       # tiles that must feed the top / bottom input
+        ports = self.place_block(BLOCKS["electronic-circuit"], cx, cy)
+        return ports["iron-ore"][:2], ports["copper-ore"][:2]
 
     # ------------------------------------------------------------------ belt routing
     def route(self, start, goal, last_dir=E, limit=200000):
         """A* over free tiles; returns list of tiles start..goal (goal must be free)."""
         if not self.free([start]) or not self.free([goal]):
             return None
+        # search only a box around start and goal: an unreachable goal would otherwise flood the map
+        bx0, bx1 = min(start[0], goal[0]) - ROUTE_MARGIN, max(start[0], goal[0]) + ROUTE_MARGIN
+        by0, by1 = min(start[1], goal[1]) - ROUTE_MARGIN, max(start[1], goal[1]) + ROUTE_MARGIN
+        inbox = lambda t: bx0 <= t[0] <= bx1 and by0 <= t[1] <= by1   # noqa: E731
+        # fast fail: if either end sits in a small closed pocket that does not contain the other end,
+        # A* would search the whole box for nothing (same result, much faster)
+        for a, b in ((goal, start), (start, goal)):
+            seen, todo = {a}, [a]
+            while todo and len(seen) <= POCKET:
+                t = todo.pop()
+                for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    n = (t[0] + d[0], t[1] + d[1])
+                    if n not in seen and inbox(n) and self.free([n]):
+                        seen.add(n)
+                        todo.append(n)
+            if not todo and len(seen) <= POCKET and b not in seen:
+                return None
         openq = [(0, start)]
         came = {start: None}
         g = {start: 0}
@@ -207,6 +268,8 @@ class Plan:
                 break
             for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 nx = (cur[0] + d[0], cur[1] + d[1])
+                if not (bx0 <= nx[0] <= bx1 and by0 <= nx[1] <= by1):
+                    continue
                 if nx in came or not self.free([nx]):
                     continue
                 prev = came[cur]
@@ -249,11 +312,12 @@ class Plan:
         rows = math.ceil(cells / cols)
         W_, H_ = 18 * cols, 18 * rows
         best = None
+        nx0, ny0 = int(near[0]), int(near[1])
+        sat = _Sat(self, nx0 - 91, ny0 - 91, nx0 + 90 + W_, ny0 + 90 + H_)
         for dx in range(-90, 91, 3):
             for dy in range(-90, 91, 3):
-                x0, y0 = int(near[0] + dx), int(near[1] + dy)
-                area = [(x, y) for x in range(x0 - 1, x0 + W_ + 1) for y in range(y0 - 1, y0 + H_ + 1)]
-                if self.free(area):
+                x0, y0 = nx0 + dx, ny0 + dy
+                if sat.blocked(x0 - 1, y0 - 1, W_ + 2, H_ + 2) == 0:
                     d = math.hypot(dx, dy)
                     if best is None or d < best[0]:
                         best = (d, x0, y0)
@@ -352,13 +416,14 @@ class Plan:
                 + "\n".join(f"{{{a}, {b}}}," for a, b in wires) + "\n},\n}\n")
 
 
-def plan_circuit_factory(scan: Scan) -> tuple[Plan, list]:
+def plan_factory(scan: Scan, product: str = "electronic-circuit", solar: bool = True) -> tuple[Plan, list]:
+    block = BLOCKS[product]
     last_err = None
+    specs = [(ore, *block["mining"][ore]) for ore in ("iron-ore", "copper-ore")]
     tries = [(order, rank, attempt) for attempt in range(2) for rank in range(4) for order in (0, 1)]
     for order, rank, attempt in tries:
         p = Plan(scan)
         try:
-            specs = [("iron-ore", 3, 5), ("copper-ore", 5, 8)]
             outs = {}
             for k, (ore, pairs, furn) in enumerate(specs if order == 0 else specs[::-1]):
                 outs[ore] = p.mining_smelting(ore, pairs=pairs, furnaces=furn, rank=rank if k == 0 else 0)
@@ -366,29 +431,34 @@ def plan_circuit_factory(scan: Scan) -> tuple[Plan, list]:
             p.notes.append(f"site search: order={'iron,copper' if order == 0 else 'copper,iron'} rank={rank}")
             mid = ((iron_out[0] + copper_out[0]) / 2, (iron_out[1] + copper_out[1]) / 2)
             done = False
-            for cx, cy in p.circuit_block_candidates(mid)[attempt * 5: attempt * 5 + 40]:
+            for cx, cy in p.circuit_block_candidates(mid, block=block)[attempt * 5: attempt * 5 + 40]:
                 snapshot = (list(p.ents), dict(p.occ), set(p.forbidden), list(p.notes))
                 try:
-                    top_in, bot_in = p.place_circuit_block(cx, cy)
-                    path_i = p.route(iron_out, top_in)
-                    if not path_i:
-                        raise ValueError("no iron path")
-                    p.lay_belt(path_i, E)
-                    path_c = p.route(copper_out, bot_in)
-                    if not path_c:
-                        raise ValueError("no copper path")
-                    p.lay_belt(path_c, E)
-                    p.notes.append(f"belts: iron {len(path_i)} tiles, copper {len(path_c)} tiles")
+                    ports = p.place_block(block, cx, cy)
+                    lens = []
+                    for ore in ("iron-ore", "copper-ore"):
+                        gx, gy, gd = ports[ore]
+                        path = p.route(outs[ore], (gx, gy))
+                        if not path:
+                            raise ValueError(f"no {ore.split('-')[0]} path")
+                        p.lay_belt(path, gd)
+                        lens.append(len(path))
+                    p.notes.append(f"belts: iron {lens[0]} tiles, copper {lens[1]} tiles")
                     done = True
                     break
                 except ValueError as e:
                     last_err = e
                     p.ents, p.occ, p.forbidden, p.notes = snapshot
             if not done:
-                raise ValueError(f"no circuit-block site with routable belts ({last_err})")
-            p.solar_field((cx + 5, cy + 5))
+                raise ValueError(f"no block site with routable belts ({last_err})")
+            if solar:
+                p.solar_field((cx + 5, cy + 5))
             wires = p.wires()
             return p, wires
         except ValueError as e:
             last_err = e
     raise RuntimeError(f"planning failed: {last_err}")
+
+
+def plan_circuit_factory(scan: Scan) -> tuple[Plan, list]:
+    return plan_factory(scan, "electronic-circuit")

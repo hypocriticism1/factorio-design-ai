@@ -1,4 +1,16 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 2026-11-28
+  Features:
+    - New products: automation science pack (90/min) and logistic science pack (45/min), chosen in
+      the window or with /fda-plan <radius> <product>.
+    - Mining and smelting are sized for the chosen product.
+  Changes:
+    - Planning refuses to start when the product's recipes are not researched yet, and says which.
+    - Planning is much faster (worst case on test maps 14.7 s -> 1.5 s): ore sites are scored once,
+      free-area checks use a summed-area table, belt searches stop early in closed pockets.
+    - Routed belts no longer pass through a block's footprint.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
 Date: 2026-11-27
   Features:
