@@ -1,0 +1,3 @@
+book:science-packs.txt	0	book	57	-1	
+book:smelting.txt	0	book	86	-1	
+book:starter-base.txt	0	book	25	-1	

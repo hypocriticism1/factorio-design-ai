@@ -1,0 +1,10 @@
+{
+  "name": "factorio-design-ai",
+  "version": "0.1.0",
+  "title": "Factorio Design AI",
+  "author": "hypocriticism1",
+  "homepage": "https://github.com/hypocriticism1/factorio-design-ai",
+  "description": "Scans the map around you, plans a working electronic-circuit factory (mining, smelting, circuits, belts, power) and places it as ghosts. Planner tested on random maps in Factorio 2.1.25.",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.0"]
+}

@@ -1,0 +1,12 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 2026-11-27
+  Features:
+    - Scan the map around the player (ore, water, cliffs, existing buildings, enemies).
+    - Plan an electronic-circuit factory: iron and copper mining, electric furnaces, a 9x11 circuit
+      block (180/min), A*-routed belts, medium poles, optional solar + accumulator field.
+    - Preview the plan, then place it as ghosts (trees and rocks are marked for deconstruction)
+      or instantly (cheat mode, map editor, or the "Allow instant build" map setting).
+    - GUI (shortcut bar button or Ctrl+Shift+F), /fda-plan and /fda-apply commands,
+      remote interface "factorio-design-ai" (plan, apply, revive_ghosts, version).
+    - English and Korean locale.

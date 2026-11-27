@@ -1,0 +1,1526 @@
+{
+ "designs": 101,
+ "bins": {
+  "~0": 29,
+  ">=0.95": 30,
+  "0.50-0.80": 18,
+  "0.05-0.50": 10,
+  "0.80-0.95": 12,
+  "error/no result": 2
+ },
+ "lane_swap_helped": 0,
+ "results": {
+  "bp-042e4cdccb22875efc5d": {
+   "run": "bp-042e4cdccb22875efc5d",
+   "ratio": 0.0,
+   "main": "uranium-235",
+   "per_item": {
+    "uranium-235": {
+     "measured": 0.0,
+     "theoretical": 4.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=4"
+  },
+  "bp-12175faab46114a2b1e8": {
+   "run": "bp-12175faab46114a2b1e8",
+   "ratio": 0.978,
+   "main": "piercing-rounds-magazine",
+   "per_item": {
+    "piercing-rounds-magazine": {
+     "measured": 44.0,
+     "theoretical": 45.0,
+     "ratio": 0.978
+    }
+   },
+   "status": "working=4"
+  },
+  "bp-a3fc1615889559832227": {
+   "run": "bp-a3fc1615889559832227",
+   "ratio": 0.0,
+   "main": "low-density-structure",
+   "per_item": {
+    "low-density-structure": {
+     "measured": 0.0,
+     "theoretical": 263.2,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=9"
+  },
+  "bp-395a8bf2bb2b1e378158": {
+   "run": "bp-395a8bf2bb2b1e378158",
+   "ratio": 0.0,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 0.0,
+     "theoretical": 2566.8,
+     "ratio": 0.0
+    }
+   },
+   "status": "full_output=8,item_ingredient_shortage=8"
+  },
+  "bp-76299b04292095ad8bbd": {
+   "run": "bp-76299b04292095ad8bbd",
+   "ratio": 0.0,
+   "main": "uranium-235",
+   "per_item": {
+    "uranium-235": {
+     "measured": 0.0,
+     "theoretical": 225.6,
+     "ratio": 0.0
+    },
+    "uranium-238": {
+     "measured": 0.0,
+     "theoretical": 225.6,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=1,working=7"
+  },
+  "bp-a327ab0a3ec187ff9b07": {
+   "run": "bp-a327ab0a3ec187ff9b07",
+   "ratio": 0.0,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 0.0,
+     "theoretical": 720.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "full_output=12,item_ingredient_shortage=8"
+  },
+  "bp-3c673e727a204fc23359": {
+   "run": "bp-3c673e727a204fc23359",
+   "ratio": 1.0,
+   "main": "automation-science-pack",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 90.0,
+     "theoretical": 90.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=11"
+  },
+  "bp-fdbcf092bc15001e6ab5": {
+   "run": "bp-fdbcf092bc15001e6ab5",
+   "ratio": 0.0,
+   "main": "advanced-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 0.0,
+     "theoretical": 924.0,
+     "ratio": 0.0
+    },
+    "copper-cable": {
+     "measured": 0.0,
+     "theoretical": 636.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=14"
+  },
+  "bp-af75aa8eace96cadc86d": {
+   "run": "bp-af75aa8eace96cadc86d",
+   "ratio": 0.563,
+   "main": "piercing-rounds-magazine",
+   "per_item": {
+    "firearm-magazine": {
+     "measured": 0.0,
+     "theoretical": 5.0,
+     "ratio": 0.0
+    },
+    "piercing-rounds-magazine": {
+     "measured": 225.33,
+     "theoretical": 400.0,
+     "ratio": 0.563
+    }
+   },
+   "status": "working=5,item_ingredient_shortage=6"
+  },
+  "bp-990068001b83928ac531": {
+   "run": "bp-990068001b83928ac531",
+   "ratio": 0.311,
+   "main": "military-science-pack",
+   "per_item": {
+    "military-science-pack": {
+     "measured": 14.0,
+     "theoretical": 45.0,
+     "ratio": 0.311
+    },
+    "piercing-rounds-magazine": {
+     "measured": 0.0,
+     "theoretical": 7.5,
+     "ratio": 0.0
+    },
+    "stone-wall": {
+     "measured": 48.67,
+     "theoretical": 15.0,
+     "ratio": 3.244
+    }
+   },
+   "status": "item_ingredient_shortage=12,working=1"
+  },
+  "bp-ebe47fa244f0236f419b": {
+   "run": "bp-ebe47fa244f0236f419b",
+   "ratio": 0.0,
+   "main": "uranium-235",
+   "per_item": {
+    "uranium-235": {
+     "measured": 0.0,
+     "theoretical": 338.4,
+     "ratio": 0.0
+    },
+    "uranium-238": {
+     "measured": 0.33,
+     "theoretical": 338.4,
+     "ratio": 0.001
+    }
+   },
+   "status": "item_ingredient_shortage=1,working=11"
+  },
+  "bp-85f6a5f39578685bd13d": {
+   "run": "bp-85f6a5f39578685bd13d",
+   "ratio": 1.0,
+   "main": "automation-science-pack",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 90.0,
+     "theoretical": 90.0,
+     "ratio": 1.0
+    },
+    "logistic-science-pack": {
+     "measured": 0.0,
+     "theoretical": 90.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "working=13,full_output=3,item_ingredient_shortage=14"
+  },
+  "bp-c62b4a4f21afe21213d2": {
+   "run": "bp-c62b4a4f21afe21213d2",
+   "ratio": 0.652,
+   "main": "military-science-pack",
+   "per_item": {
+    "firearm-magazine": {
+     "measured": 29.67,
+     "theoretical": 15.0,
+     "ratio": 1.978
+    },
+    "military-science-pack": {
+     "measured": 29.33,
+     "theoretical": 45.0,
+     "ratio": 0.652
+    },
+    "piercing-rounds-magazine": {
+     "measured": 0.0,
+     "theoretical": 7.5,
+     "ratio": 0.0
+    },
+    "stone-wall": {
+     "measured": 6.33,
+     "theoretical": 45.0,
+     "ratio": 0.141
+    }
+   },
+   "status": "working=9,item_ingredient_shortage=4"
+  },
+  "bp-b763799ae847b324ee76": {
+   "run": "bp-b763799ae847b324ee76",
+   "ratio": 1.039,
+   "main": "iron-stick",
+   "per_item": {
+    "iron-stick": {
+     "measured": 62.33,
+     "theoretical": 60.0,
+     "ratio": 1.039
+    },
+    "production-science-pack": {
+     "measured": 2.0,
+     "theoretical": 45.0,
+     "ratio": 0.044
+    },
+    "rail": {
+     "measured": 115.33,
+     "theoretical": 30.0,
+     "ratio": 3.844
+    }
+   },
+   "status": "item_ingredient_shortage=17,working=2"
+  },
+  "bp-34605349ca659902277c": {
+   "run": "bp-34605349ca659902277c",
+   "ratio": 0.0,
+   "main": "chemical-science-pack",
+   "per_item": {
+    "chemical-science-pack": {
+     "measured": 0.0,
+     "theoretical": 45.0,
+     "ratio": 0.0
+    },
+    "iron-gear-wheel": {
+     "measured": 0.0,
+     "theoretical": 45.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=22,full_output=1,working=1"
+  },
+  "bp-311134414a76fd909baa": {
+   "run": "bp-311134414a76fd909baa",
+   "ratio": 0.483,
+   "main": "low-density-structure",
+   "per_item": {
+    "low-density-structure": {
+     "measured": 29.0,
+     "theoretical": 60.0,
+     "ratio": 0.483
+    }
+   },
+   "status": "item_ingredient_shortage=10,working=10"
+  },
+  "bp-e8786d4641d512effe8b": {
+   "run": "bp-e8786d4641d512effe8b",
+   "ratio": 0.822,
+   "main": "production-science-pack",
+   "per_item": {
+    "electric-furnace": {
+     "measured": 5.33,
+     "theoretical": 3.0,
+     "ratio": 1.778
+    },
+    "production-science-pack": {
+     "measured": 37.0,
+     "theoretical": 45.0,
+     "ratio": 0.822
+    },
+    "rail": {
+     "measured": 91.67,
+     "theoretical": 18.0,
+     "ratio": 5.093
+    }
+   },
+   "status": "item_ingredient_shortage=1,working=15"
+  },
+  "bp-826de1213b14fbd2902f": {
+   "run": "bp-826de1213b14fbd2902f",
+   "ratio": 0.0,
+   "main": "engine-unit",
+   "per_item": {
+    "engine-unit": {
+     "measured": 0.0,
+     "theoretical": 90.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=22,full_output=1"
+  },
+  "bp-ca77a46b33c65cd421c1": {
+   "run": "bp-ca77a46b33c65cd421c1",
+   "ratio": 0.0,
+   "main": "electronic-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 0.0,
+     "theoretical": 90.0,
+     "ratio": 0.0
+    },
+    "electronic-circuit": {
+     "measured": 0.0,
+     "theoretical": 180.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=24"
+  },
+  "bp-4f838b3853b212403201": {
+   "run": "bp-4f838b3853b212403201",
+   "ratio": 0.385,
+   "main": "chemical-science-pack",
+   "per_item": {
+    "chemical-science-pack": {
+     "measured": 17.33,
+     "theoretical": 45.0,
+     "ratio": 0.385
+    },
+    "iron-gear-wheel": {
+     "measured": 67.33,
+     "theoretical": 45.0,
+     "ratio": 1.496
+    }
+   },
+   "status": "working=13,item_ingredient_shortage=11"
+  },
+  "bp-9c6a7f879adb1836ee77": {
+   "run": "bp-9c6a7f879adb1836ee77",
+   "ratio": 0.756,
+   "main": "chemical-science-pack",
+   "per_item": {
+    "chemical-science-pack": {
+     "measured": 34.0,
+     "theoretical": 45.0,
+     "ratio": 0.756
+    },
+    "iron-gear-wheel": {
+     "measured": 49.0,
+     "theoretical": 45.0,
+     "ratio": 1.089
+    }
+   },
+   "status": "item_ingredient_shortage=4,working=20"
+  },
+  "bp-97611e607fb030ff489a": {
+   "run": "bp-97611e607fb030ff489a",
+   "ratio": 0.003,
+   "main": "uranium-235",
+   "per_item": {
+    "uranium-235": {
+     "measured": 0.67,
+     "theoretical": 240.0,
+     "ratio": 0.003
+    },
+    "uranium-238": {
+     "measured": 234.33,
+     "theoretical": 240.0,
+     "ratio": 0.976
+    }
+   },
+   "status": "item_ingredient_shortage=1,working=47"
+  },
+  "bp-f8f4946096741ba37242": {
+   "run": "bp-f8f4946096741ba37242",
+   "ratio": 0.0,
+   "main": "underground-belt",
+   "per_item": {
+    "splitter": {
+     "measured": 0.0,
+     "theoretical": 15.0,
+     "ratio": 0.0
+    },
+    "underground-belt": {
+     "measured": 0.0,
+     "theoretical": 30.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=20,working=3,full_output=1"
+  },
+  "bp-805a7e063c5146421329": {
+   "run": "bp-805a7e063c5146421329",
+   "ratio": 0.509,
+   "main": "advanced-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 941.33,
+     "theoretical": 1848.0,
+     "ratio": 0.509
+    },
+    "copper-cable": {
+     "measured": 2345.0,
+     "theoretical": 264.0,
+     "ratio": 8.883
+    }
+   },
+   "status": "item_ingredient_shortage=13,working=14"
+  },
+  "bp-a50d391bb3e329911257": {
+   "run": "bp-a50d391bb3e329911257",
+   "ratio": 0.0,
+   "main": "piercing-rounds-magazine",
+   "per_item": {
+    "piercing-rounds-magazine": {
+     "measured": 0.0,
+     "theoretical": 360.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=32"
+  },
+  "bp-0844f13ba10273ccceda": {
+   "run": "bp-0844f13ba10273ccceda",
+   "ratio": 0.0,
+   "main": "advanced-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 0.0,
+     "theoretical": 1291.5,
+     "ratio": 0.0
+    },
+    "electronic-circuit": {
+     "measured": 1227.0,
+     "theoretical": 3.0,
+     "ratio": 409.0
+    }
+   },
+   "status": "item_ingredient_shortage=20,working=2,full_output=1"
+  },
+  "bp-e87da92b1421de676d48": {
+   "run": "bp-e87da92b1421de676d48",
+   "ratio": 0.0,
+   "main": "advanced-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 0.0,
+     "theoretical": 1848.0,
+     "ratio": 0.0
+    },
+    "copper-cable": {
+     "measured": 4814.67,
+     "theoretical": 264.0,
+     "ratio": 18.237
+    }
+   },
+   "status": "item_ingredient_shortage=24,working=3"
+  },
+  "bp-41e2a6353ffdf3e40d9f": {
+   "run": "bp-41e2a6353ffdf3e40d9f",
+   "ratio": 0.0,
+   "main": "uranium-235",
+   "per_item": {
+    "uranium-235": {
+     "measured": 0.0,
+     "theoretical": 1419.4,
+     "ratio": 0.0
+    },
+    "uranium-238": {
+     "measured": 321.67,
+     "theoretical": 32.9,
+     "ratio": 9.777
+    }
+   },
+   "status": "item_ingredient_shortage=27,working=10"
+  },
+  "bp-4d077aa96053ee6cb193": {
+   "run": "bp-4d077aa96053ee6cb193",
+   "ratio": 0.0,
+   "main": "uranium-235",
+   "per_item": {
+    "uranium-235": {
+     "measured": 0.0,
+     "theoretical": 1419.4,
+     "ratio": 0.0
+    },
+    "uranium-238": {
+     "measured": 322.67,
+     "theoretical": 32.9,
+     "ratio": 9.807
+    }
+   },
+   "status": "item_ingredient_shortage=27,working=10"
+  },
+  "bp-6c8df1f6f9a3d8582876": {
+   "run": "bp-6c8df1f6f9a3d8582876",
+   "ratio": 0.0,
+   "main": "iron-stick",
+   "per_item": {
+    "electric-furnace": {
+     "measured": 0.0,
+     "theoretical": 48.5714,
+     "ratio": 0.0
+    },
+    "iron-stick": {
+     "measured": 0.0,
+     "theoretical": 3192.0,
+     "ratio": 0.0
+    },
+    "production-science-pack": {
+     "measured": 0.0,
+     "theoretical": 1056.0,
+     "ratio": 0.0
+    },
+    "productivity-module": {
+     "measured": 0.0,
+     "theoretical": 8.5714,
+     "ratio": 0.0
+    },
+    "rail": {
+     "measured": 0.0,
+     "theoretical": 857.1429,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=36"
+  },
+  "bp-932dcb12239bab2064b4": {
+   "run": "bp-932dcb12239bab2064b4",
+   "ratio": 0.815,
+   "main": "production-science-pack",
+   "per_item": {
+    "electric-furnace": {
+     "measured": 9.0,
+     "theoretical": 6.0,
+     "ratio": 1.5
+    },
+    "production-science-pack": {
+     "measured": 73.33,
+     "theoretical": 90.0,
+     "ratio": 0.815
+    }
+   },
+   "status": "working=32,full_output=16,item_ingredient_shortage=1"
+  },
+  "bp-df1e66a6cda4f0330bdf": {
+   "run": "bp-df1e66a6cda4f0330bdf",
+   "ratio": 0.566,
+   "main": "advanced-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 254.67,
+     "theoretical": 450.0,
+     "ratio": 0.566
+    }
+   },
+   "status": "working=39,item_ingredient_shortage=26,full_output=5"
+  },
+  "bp-39640bef8780b73252d3": {
+   "run": "bp-39640bef8780b73252d3",
+   "ratio": 0.084,
+   "main": "advanced-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 37.67,
+     "theoretical": 450.0,
+     "ratio": 0.084
+    }
+   },
+   "status": "working=15,full_output=45,item_ingredient_shortage=10"
+  },
+  "bp-b3fbcde0fcb977f00795": {
+   "run": "bp-b3fbcde0fcb977f00795",
+   "ratio": 0.0,
+   "main": "uranium-235",
+   "per_item": {
+    "uranium-235": {
+     "measured": 0.0,
+     "theoretical": 258.0,
+     "ratio": 0.0
+    },
+    "uranium-fuel-cell": {
+     "measured": 0.0,
+     "theoretical": 240.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=74"
+  },
+  "bp-0407e9bd9c5f170bc375": {
+   "run": "bp-0407e9bd9c5f170bc375",
+   "ratio": 0.332,
+   "main": "advanced-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 149.33,
+     "theoretical": 450.0,
+     "ratio": 0.332
+    }
+   },
+   "status": "item_ingredient_shortage=46,working=24"
+  },
+  "bp-8792bbccdca0889d1e2a": {
+   "run": "bp-8792bbccdca0889d1e2a",
+   "ratio": 0.489,
+   "main": "advanced-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 220.0,
+     "theoretical": 450.0,
+     "ratio": 0.489
+    }
+   },
+   "status": "item_ingredient_shortage=32,working=38"
+  },
+  "bp-104c318c701326e77af4": {
+   "run": "bp-104c318c701326e77af4",
+   "ratio": 0.0,
+   "main": "automation-science-pack",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 0.0,
+     "theoretical": 30.0,
+     "ratio": 0.0
+    },
+    "logistic-science-pack": {
+     "measured": 0.0,
+     "theoretical": 30.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "working=89,no_ingredients=19,item_ingredient_shortage=42"
+  },
+  "bp-b9e9625c1f6f697edfe6": {
+   "run": "bp-b9e9625c1f6f697edfe6",
+   "ratio": 0.084,
+   "main": "advanced-circuit",
+   "per_item": {
+    "advanced-circuit": {
+     "measured": 75.67,
+     "theoretical": 900.0,
+     "ratio": 0.084
+    }
+   },
+   "status": "item_ingredient_shortage=20,full_output=90,working=30"
+  },
+  "bp-4621a52f619a793c6640": {
+   "run": "bp-4621a52f619a793c6640",
+   "ratio": 1.409,
+   "main": "low-density-structure",
+   "per_item": {
+    "low-density-structure": {
+     "measured": 23.67,
+     "theoretical": 16.8,
+     "ratio": 1.409
+    }
+   },
+   "status": "working=1"
+  },
+  "bp-83f23cc3439fd41542cb": {
+   "run": "bp-83f23cc3439fd41542cb",
+   "ratio": 0.0,
+   "main": "uranium-235",
+   "per_item": {
+    "uranium-235": {
+     "measured": 0.0,
+     "theoretical": 2.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=2"
+  },
+  "bp-c3d717e5c5bba1892290": {
+   "run": "bp-c3d717e5c5bba1892290",
+   "ratio": 0.0,
+   "main": "automation-science-pack",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 0.0,
+     "theoretical": 90.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=4"
+  },
+  "bp-9fa0e94a74eb24b0f527": {
+   "run": "bp-9fa0e94a74eb24b0f527",
+   "ratio": 0.996,
+   "main": "logistic-science-pack",
+   "per_item": {
+    "logistic-science-pack": {
+     "measured": 37.33,
+     "theoretical": 37.5,
+     "ratio": 0.996
+    }
+   },
+   "status": "full_output=3,working=1"
+  },
+  "bp-bb42675d24b7801d8da0": {
+   "run": "bp-bb42675d24b7801d8da0",
+   "ratio": 1.0,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 180.0,
+     "theoretical": 180.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=5"
+  },
+  "bp-e8a1b802be98cb943c78": {
+   "run": "bp-e8a1b802be98cb943c78",
+   "ratio": 0.0,
+   "main": "rail",
+   "per_item": {
+    "rail": {
+     "measured": 0.0,
+     "theoretical": 360.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=3"
+  },
+  "bp-96f2ddb2b7c3a873ebbd": {
+   "run": "bp-96f2ddb2b7c3a873ebbd",
+   "ratio": 0.667,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 240.0,
+     "theoretical": 360.0,
+     "ratio": 0.667
+    }
+   },
+   "status": "working=6,item_ingredient_shortage=4"
+  },
+  "bp-2688e88d412239b7229c": {
+   "run": "bp-2688e88d412239b7229c",
+   "ratio": 0.533,
+   "main": "production-science-pack",
+   "per_item": {
+    "production-science-pack": {
+     "measured": 20.0,
+     "theoretical": 37.5,
+     "ratio": 0.533
+    }
+   },
+   "status": "full_output=3,item_ingredient_shortage=2"
+  },
+  "bp-1fa3ee8041e80f92d3f5": {
+   "run": "bp-1fa3ee8041e80f92d3f5",
+   "ratio": 1.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 900.0,
+     "theoretical": 900.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=6"
+  },
+  "bp-9f16ac8f413a802fc3d7": {
+   "run": "bp-9f16ac8f413a802fc3d7",
+   "ratio": 1.0,
+   "main": "electric-furnace",
+   "per_item": {
+    "electric-furnace": {
+     "measured": 27.0,
+     "theoretical": 27.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=3"
+  },
+  "bp-41d7795173d2736bdee9": {
+   "run": "bp-41d7795173d2736bdee9",
+   "ratio": 0.667,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 240.0,
+     "theoretical": 360.0,
+     "ratio": 0.667
+    }
+   },
+   "status": "working=6,item_ingredient_shortage=4"
+  },
+  "bp-81886fa2f0f9c774e254": {
+   "run": "bp-81886fa2f0f9c774e254",
+   "ratio": 1.168,
+   "main": "piercing-rounds-magazine",
+   "per_item": {
+    "piercing-rounds-magazine": {
+     "measured": 15.33,
+     "theoretical": 13.125,
+     "ratio": 1.168
+    }
+   },
+   "status": "full_output=4,item_ingredient_shortage=2,working=1"
+  },
+  "bp-2a6cf8d0dfc6052dbffb": {
+   "run": "bp-2a6cf8d0dfc6052dbffb",
+   "ratio": 1.158,
+   "main": "piercing-rounds-magazine",
+   "per_item": {
+    "piercing-rounds-magazine": {
+     "measured": 25.33,
+     "theoretical": 21.875,
+     "ratio": 1.158
+    }
+   },
+   "status": "full_output=3,working=2,item_ingredient_shortage=2"
+  },
+  "bp-d85f43d6f017990d3a2d": {
+   "run": "bp-d85f43d6f017990d3a2d",
+   "ratio": 0.681,
+   "main": "piercing-rounds-magazine",
+   "per_item": {
+    "piercing-rounds-magazine": {
+     "measured": 30.67,
+     "theoretical": 45.0,
+     "ratio": 0.681
+    }
+   },
+   "status": "working=3,item_ingredient_shortage=2"
+  },
+  "bp-06a25995496a7571ce93": {
+   "run": "bp-06a25995496a7571ce93",
+   "ratio": 0.662,
+   "main": "piercing-rounds-magazine",
+   "per_item": {
+    "piercing-rounds-magazine": {
+     "measured": 49.67,
+     "theoretical": 75.0,
+     "ratio": 0.662
+    }
+   },
+   "status": "working=3,item_ingredient_shortage=2"
+  },
+  "bp-0e5fd8e6528669ef8485": {
+   "run": "bp-0e5fd8e6528669ef8485",
+   "ratio": 1.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 900.0,
+     "theoretical": 900.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=6"
+  },
+  "bp-bca51d69ff054b49a8c5": {
+   "run": "bp-bca51d69ff054b49a8c5",
+   "ratio": 1.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 900.0,
+     "theoretical": 900.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=6"
+  },
+  "bp-750d5e6754c48b25c528": {
+   "run": "bp-750d5e6754c48b25c528",
+   "ratio": 1.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 900.0,
+     "theoretical": 900.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=6"
+  },
+  "bp-79a57176f26cf07dbfcc": {
+   "run": "bp-79a57176f26cf07dbfcc",
+   "ratio": 0.667,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 240.0,
+     "theoretical": 360.0,
+     "ratio": 0.667
+    }
+   },
+   "status": "working=8,item_ingredient_shortage=2"
+  },
+  "bp-fef2b4c3ef1445e3b24b": {
+   "run": "bp-fef2b4c3ef1445e3b24b",
+   "ratio": 0.667,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 240.0,
+     "theoretical": 360.0,
+     "ratio": 0.667
+    }
+   },
+   "status": "working=8,item_ingredient_shortage=2"
+  },
+  "bp-5d2d24719a5404b1c08c": {
+   "run": "bp-5d2d24719a5404b1c08c",
+   "ratio": 0.667,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 240.0,
+     "theoretical": 360.0,
+     "ratio": 0.667
+    }
+   },
+   "status": "working=8,item_ingredient_shortage=2"
+  },
+  "bp-905d643dd535ff970b3d": {
+   "run": "bp-905d643dd535ff970b3d",
+   "ratio": 0.798,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 287.33,
+     "theoretical": 360.0,
+     "ratio": 0.798
+    }
+   },
+   "status": "working=8,item_ingredient_shortage=2"
+  },
+  "bp-895e50840e7d8cf6a036": {
+   "run": "bp-895e50840e7d8cf6a036",
+   "ratio": 0.3,
+   "main": "stone-wall",
+   "per_item": {
+    "gun-turret": {
+     "measured": 3.67,
+     "theoretical": 5.625,
+     "ratio": 0.652
+    },
+    "shotgun-shell": {
+     "measured": 0.0,
+     "theoretical": 15.0,
+     "ratio": 0.0
+    },
+    "stone-wall": {
+     "measured": 27.0,
+     "theoretical": 90.0,
+     "ratio": 0.3
+    }
+   },
+   "status": "working=2,item_ingredient_shortage=2"
+  },
+  "bp-072472d342a8e6f4714a": {
+   "run": "bp-072472d342a8e6f4714a",
+   "ratio": 0.658,
+   "main": "piercing-rounds-magazine",
+   "per_item": {
+    "piercing-rounds-magazine": {
+     "measured": 49.33,
+     "theoretical": 75.0,
+     "ratio": 0.658
+    }
+   },
+   "status": "working=3,item_ingredient_shortage=2"
+  },
+  "bp-f2c43604217963da563b": {
+   "run": "bp-f2c43604217963da563b",
+   "ratio": 0.875,
+   "main": "nuclear-fuel",
+   "per_item": {
+    "nuclear-fuel": {
+     "measured": 4.67,
+     "theoretical": 5.3333,
+     "ratio": 0.875
+    }
+   },
+   "status": "working=7,item_ingredient_shortage=1"
+  },
+  "bp-30a66c718f8c3df3efa3": {
+   "run": "bp-30a66c718f8c3df3efa3",
+   "ratio": 0.45,
+   "main": "stone-wall",
+   "per_item": {
+    "gun-turret": {
+     "measured": 3.67,
+     "theoretical": 3.75,
+     "ratio": 0.978
+    },
+    "shotgun-shell": {
+     "measured": 0.0,
+     "theoretical": 10.0,
+     "ratio": 0.0
+    },
+    "stone-wall": {
+     "measured": 27.0,
+     "theoretical": 60.0,
+     "ratio": 0.45
+    }
+   },
+   "status": "full_output=1,working=2,item_ingredient_shortage=1"
+  },
+  "bp-6d854dd876169cda02cf": {
+   "run": "bp-6d854dd876169cda02cf",
+   "ratio": 1.0,
+   "main": "productivity-module",
+   "per_item": {
+    "productivity-module": {
+     "measured": 21.0,
+     "theoretical": 21.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=7"
+  },
+  "bp-a895905c3450d595a6dd": {
+   "run": "bp-a895905c3450d595a6dd",
+   "ratio": 0.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "firearm-magazine": {
+     "measured": 0.0,
+     "theoretical": 9.0,
+     "ratio": 0.0
+    },
+    "iron-gear-wheel": {
+     "measured": 0.0,
+     "theoretical": 56.25,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=2,working=5,full_output=2"
+  },
+  "bp-d998c9a3062b4631ff4f": {
+   "run": "bp-d998c9a3062b4631ff4f",
+   "ratio": 0.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "firearm-magazine": {
+     "measured": 0.0,
+     "theoretical": 15.0,
+     "ratio": 0.0
+    },
+    "iron-gear-wheel": {
+     "measured": 0.0,
+     "theoretical": 93.75,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=3,working=6"
+  },
+  "bp-b226f41e8aa62ab2d69a": {
+   "run": "bp-b226f41e8aa62ab2d69a",
+   "ratio": 1.5,
+   "main": "firearm-magazine",
+   "per_item": {
+    "firearm-magazine": {
+     "measured": 45.0,
+     "theoretical": 30.0,
+     "ratio": 1.5
+    }
+   },
+   "status": "working=1,item_ingredient_shortage=2"
+  },
+  "bp-89676968422a85c767fd": {
+   "run": "bp-89676968422a85c767fd",
+   "ratio": 0.0,
+   "main": "automation-science-pack",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 0.0,
+     "theoretical": 90.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "full_output=1,item_ingredient_shortage=10"
+  },
+  "bp-ae5bd07127c841ea0e83": {
+   "run": "bp-ae5bd07127c841ea0e83",
+   "ratio": 1.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 900.0,
+     "theoretical": 900.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=10"
+  },
+  "bp-9ac01b9b08b5e6398a35": {
+   "run": "bp-9ac01b9b08b5e6398a35",
+   "ratio": 0.0,
+   "main": "automation-science-pack",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 0.0,
+     "theoretical": 90.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "full_output=1,item_ingredient_shortage=10"
+  },
+  "bp-eca70fd98b6110c359c9": {
+   "run": "bp-eca70fd98b6110c359c9",
+   "ratio": 1.0,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 360.0,
+     "theoretical": 360.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=10"
+  },
+  "bp-19e021136cee1624ffbf": {
+   "run": "bp-19e021136cee1624ffbf",
+   "ratio": 0.8,
+   "main": "automation-science-pack",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 48.0,
+     "theoretical": 60.0,
+     "ratio": 0.8
+    }
+   },
+   "status": "item_ingredient_shortage=2,working=9"
+  },
+  "bp-7c9f8907f4d9ab461cb3": {
+   "run": "bp-7c9f8907f4d9ab461cb3",
+   "ratio": 0.8,
+   "main": "automation-science-pack",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 72.0,
+     "theoretical": 90.0,
+     "ratio": 0.8
+    }
+   },
+   "status": "item_ingredient_shortage=2,working=9"
+  },
+  "bp-302270cb7b0265300762": {
+   "run": "bp-302270cb7b0265300762",
+   "ratio": 1.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 900.0,
+     "theoretical": 900.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=10"
+  },
+  "bp-0e77f47d1d596d3d0c2a": {
+   "run": "bp-0e77f47d1d596d3d0c2a",
+   "ratio": 1.0,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 240.0,
+     "theoretical": 240.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=10"
+  },
+  "bp-00034dbcf381c4d645fd": {
+   "run": "bp-00034dbcf381c4d645fd",
+   "ratio": 1.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 900.0,
+     "theoretical": 900.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=10"
+  },
+  "bp-251d6b410595f17ef1ec": {
+   "run": "bp-251d6b410595f17ef1ec",
+   "ratio": 1.0,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 900.0,
+     "theoretical": 900.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=10"
+  },
+  "bp-89a03e70401e73cf246f": {
+   "run": "bp-89a03e70401e73cf246f",
+   "ratio": 0.0,
+   "main": "production-science-pack",
+   "per_item": {
+    "production-science-pack": {
+     "measured": 0.0,
+     "theoretical": 12.8571,
+     "ratio": 0.0
+    }
+   },
+   "status": "full_output=2,item_ingredient_shortage=5"
+  },
+  "bp-c62720db6a84b6c4dfbc": {
+   "run": "bp-c62720db6a84b6c4dfbc",
+   "ratio": 0.111,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 200.0,
+     "theoretical": 1800.0,
+     "ratio": 0.111
+    }
+   },
+   "status": "working=12"
+  },
+  "bp-fd47f26f021d327fd95f": {
+   "run": "bp-fd47f26f021d327fd95f",
+   "ratio": 0.944,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 1700.0,
+     "theoretical": 1800.0,
+     "ratio": 0.944
+    }
+   },
+   "status": "working=10,item_ingredient_shortage=2"
+  },
+  "bp-397d67b59bc934eda983": {
+   "run": "bp-397d67b59bc934eda983",
+   "ratio": 0.944,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 1700.0,
+     "theoretical": 1800.0,
+     "ratio": 0.944
+    }
+   },
+   "status": "working=12"
+  },
+  "bp-c5567c8d967b34955fc6": {
+   "run": "bp-c5567c8d967b34955fc6",
+   "ratio": 0.962,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 45.0,
+     "theoretical": 45.0,
+     "ratio": 1.0
+    },
+    "iron-gear-wheel": {
+     "measured": 389.67,
+     "theoretical": 405.0,
+     "ratio": 0.962
+    }
+   },
+   "status": "working=10"
+  },
+  "bp-9e044bb60f76164e9925": {
+   "run": "bp-9e044bb60f76164e9925",
+   "ratio": 0.833,
+   "main": "logistic-science-pack",
+   "per_item": {
+    "logistic-science-pack": {
+     "measured": 50.0,
+     "theoretical": 60.0,
+     "ratio": 0.833
+    },
+    "transport-belt": {
+     "measured": 69.67,
+     "theoretical": 60.0,
+     "ratio": 1.161
+    }
+   },
+   "status": "working=14,item_ingredient_shortage=2"
+  },
+  "bp-040abf202e71cd44c2b3": {
+   "run": "bp-040abf202e71cd44c2b3",
+   "ratio": 0.83,
+   "main": "logistic-science-pack",
+   "per_item": {
+    "logistic-science-pack": {
+     "measured": 74.67,
+     "theoretical": 90.0,
+     "ratio": 0.83
+    },
+    "transport-belt": {
+     "measured": 76.67,
+     "theoretical": 90.0,
+     "ratio": 0.852
+    }
+   },
+   "status": "working=14,item_ingredient_shortage=2"
+  },
+  "bp-71a30c824fc9070db4b1": {
+   "run": "bp-71a30c824fc9070db4b1",
+   "ratio": 0.603,
+   "main": "rail",
+   "per_item": {
+    "rail": {
+     "measured": 3435.33,
+     "theoretical": 5700.0,
+     "ratio": 0.603
+    }
+   },
+   "status": "item_ingredient_shortage=3,working=2"
+  },
+  "bp-cfa254ddb96aed75665c": {
+   "run": "bp-cfa254ddb96aed75665c",
+   "ratio": 1.0,
+   "main": "electronic-circuit",
+   "per_item": {
+    "electronic-circuit": {
+     "measured": 240.0,
+     "theoretical": 240.0,
+     "ratio": 1.0
+    }
+   },
+   "status": "working=10"
+  },
+  "bp-a31e3a8f02bdcd2a89aa": {
+   "run": "bp-a31e3a8f02bdcd2a89aa",
+   "ratio": 1.0,
+   "main": "automation-science-pack",
+   "per_item": {
+    "automation-science-pack": {
+     "measured": 45.0,
+     "theoretical": 45.0,
+     "ratio": 1.0
+    },
+    "logistic-science-pack": {
+     "measured": 0.0,
+     "theoretical": 45.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "working=8,full_output=1,item_ingredient_shortage=8"
+  },
+  "bp-2a0fd80f204fadf03b8b": {
+   "run": "bp-2a0fd80f204fadf03b8b",
+   "ratio": 0.944,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 2550.0,
+     "theoretical": 2700.0,
+     "ratio": 0.944
+    }
+   },
+   "status": "working=16,item_ingredient_shortage=2"
+  },
+  "bp-41fe6f7eb1fc7d21f13b": {
+   "run": "bp-41fe6f7eb1fc7d21f13b",
+   "ratio": 0.963,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 2600.0,
+     "theoretical": 2700.0,
+     "ratio": 0.963
+    }
+   },
+   "status": "working=18"
+  },
+  "bp-380a81f90bff994eb799": {
+   "run": "bp-380a81f90bff994eb799",
+   "ratio": 0.975,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 1754.67,
+     "theoretical": 1800.0,
+     "ratio": 0.975
+    }
+   },
+   "status": "working=20"
+  },
+  "bp-3500dc9fca7f2d43c756": {
+   "run": "bp-3500dc9fca7f2d43c756",
+   "ratio": 0.975,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 1755.33,
+     "theoretical": 1800.0,
+     "ratio": 0.975
+    }
+   },
+   "status": "working=20"
+  },
+  "bp-d3c13b72e0e922c47fee": {
+   "run": "bp-d3c13b72e0e922c47fee",
+   "ratio": 0.933,
+   "main": "low-density-structure",
+   "per_item": {
+    "low-density-structure": {
+     "measured": 56.0,
+     "theoretical": 60.0,
+     "ratio": 0.933
+    }
+   },
+   "status": "working=19,item_ingredient_shortage=1"
+  },
+  "bp-0ff3135f1fde8d868a9f": {
+   "run": "bp-0ff3135f1fde8d868a9f",
+   "ratio": 0.844,
+   "main": "logistic-science-pack",
+   "per_item": {
+    "logistic-science-pack": {
+     "measured": 38.0,
+     "theoretical": 45.0,
+     "ratio": 0.844
+    }
+   },
+   "status": "item_ingredient_shortage=1,working=8,full_output=4"
+  },
+  "bp-67a3f4a064330c30617f": {
+   "run": "bp-67a3f4a064330c30617f",
+   "ratio": 0.975,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 2632.0,
+     "theoretical": 2700.0,
+     "ratio": 0.975
+    }
+   },
+   "status": "working=30"
+  },
+  "bp-aea260ed129e070e3218": {
+   "run": "bp-aea260ed129e070e3218",
+   "ratio": 0.976,
+   "main": "iron-gear-wheel",
+   "per_item": {
+    "iron-gear-wheel": {
+     "measured": 2635.0,
+     "theoretical": 2700.0,
+     "ratio": 0.976
+    }
+   },
+   "status": "working=29,item_ingredient_shortage=1"
+  },
+  "bp-256d168ddc83fd8f66b5": {
+   "run": "bp-256d168ddc83fd8f66b5",
+   "ratio": null,
+   "why": "lua: LuaEntity API call when LuaEntity was invalid."
+  },
+  "bp-b390083546b9fa8e593e": {
+   "run": "bp-b390083546b9fa8e593e",
+   "ratio": 0.732,
+   "main": "nuclear-fuel",
+   "per_item": {
+    "nuclear-fuel": {
+     "measured": 41.0,
+     "theoretical": 56.0,
+     "ratio": 0.732
+    }
+   },
+   "status": "working=83,item_ingredient_shortage=1"
+  },
+  "bp-185aa663fc1f8763b78f": {
+   "run": "bp-185aa663fc1f8763b78f",
+   "ratio": 0.714,
+   "main": "nuclear-fuel",
+   "per_item": {
+    "nuclear-fuel": {
+     "measured": 40.0,
+     "theoretical": 56.0,
+     "ratio": 0.714
+    }
+   },
+   "status": "working=83,item_ingredient_shortage=1"
+  },
+  "bp-158f8cdc78dd4e9fcf7b": {
+   "run": "bp-158f8cdc78dd4e9fcf7b",
+   "ratio": 0.0,
+   "main": "firearm-magazine",
+   "per_item": {
+    "firearm-magazine": {
+     "measured": 0.0,
+     "theoretical": 45.0,
+     "ratio": 0.0
+    },
+    "piercing-rounds-magazine": {
+     "measured": 0.0,
+     "theoretical": 45.0,
+     "ratio": 0.0
+    }
+   },
+   "status": "item_ingredient_shortage=35,working=3,full_output=13"
+  },
+  "bp-197335f9a9c9ad8ec060": {
+   "run": "bp-197335f9a9c9ad8ec060",
+   "ratio": null,
+   "why": "lua: LuaEntity API call when LuaEntity was invalid."
+  }
+ }
+}

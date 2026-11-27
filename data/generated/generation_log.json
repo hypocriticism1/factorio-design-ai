@@ -1,0 +1,23 @@
+[
+ {
+  "engine": "spaghettio",
+  "available": false,
+  "reason": "SPAGHETTIO_BIN not set and spaghettio-generate not on PATH (see docs/spaghettio.md)"
+ },
+ {
+  "engine": "fda-simple-circuit",
+  "version": "0.2",
+  "file": "fda-simple-electronic-circuit-180pm.txt",
+  "notes": [
+   "1 module(s), theoretical 180/min"
+  ]
+ },
+ {
+  "engine": "fda-simple-circuit",
+  "version": "0.2",
+  "file": "fda-simple-electronic-circuit-720pm.txt",
+  "notes": [
+   "4 module(s), theoretical 720/min"
+  ]
+ }
+]

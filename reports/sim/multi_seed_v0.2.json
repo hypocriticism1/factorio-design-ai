@@ -1,0 +1,102 @@
+{
+ "689207087": {
+  "built": "576",
+  "failed": "0",
+  "wires_fail": "0",
+  "per_min": [
+   42,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180
+  ],
+  "steady_avg": 180.0,
+  "total_10min": 1662,
+  "low_power_samples": 0
+ },
+ "3795623266": {
+  "built": "591",
+  "failed": "0",
+  "wires_fail": "0",
+  "per_min": [
+   18,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180
+  ],
+  "steady_avg": 180.0,
+  "total_10min": 1638,
+  "low_power_samples": 0
+ },
+ "1098695097": {
+  "built": "702",
+  "failed": "0",
+  "wires_fail": "0",
+  "per_min": [
+   0,
+   149,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180
+  ],
+  "steady_avg": 180.0,
+  "total_10min": 1589,
+  "low_power_samples": 0
+ },
+ "3170900733": {
+  "built": "593",
+  "failed": "0",
+  "wires_fail": "0",
+  "per_min": [
+   58,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180
+  ],
+  "steady_avg": 180.0,
+  "total_10min": 1678,
+  "low_power_samples": 0
+ },
+ "1161389842": {
+  "built": "649",
+  "failed": "0",
+  "wires_fail": "0",
+  "per_min": [
+   18,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180,
+   180
+  ],
+  "steady_avg": 180.0,
+  "total_10min": 1638,
+  "low_power_samples": 0
+ }
+}

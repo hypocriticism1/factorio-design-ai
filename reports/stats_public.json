@@ -1,0 +1,121 @@
+{
+ "public_total_rows": 1172,
+ "public_unique": 1172,
+ "public_unique_static_valid": 947,
+ "public_by_status": {
+  "FAILED": 225,
+  "STATIC_VALID": 947
+ },
+ "public_valid_by_version": {
+  "1.1.87": 734,
+  "1.1.74": 94,
+  "1.1.76": 82,
+  "1.1.72": 16,
+  "1.1.60": 10,
+  "1.1.32": 6,
+  "2.0.77": 2,
+  "2.1.20": 1,
+  "1.1.88": 1,
+  "1.1.6": 1
+ },
+ "public_valid_by_edition": {
+  "generated": 2,
+  "legacy": 944,
+  "vanilla": 1
+ },
+ "public_valid_by_primary": {
+  "rail-junction": 166,
+  "belt-balancer": 96,
+  "loading-station": 91,
+  "circuits": 77,
+  "misc": 69,
+  "smelting": 54,
+  "railway": 50,
+  "science-packs": 50,
+  "power": 48,
+  "modular": 38,
+  "oil-processing": 38,
+  "mining": 33,
+  "train-station": 26,
+  "starter-base": 25,
+  "circuit-network-art": 20,
+  "defense": 19,
+  "intermediates": 13,
+  "megabase": 11,
+  "robot-logistics": 9,
+  "city-block": 7,
+  "modules": 4,
+  "rocket": 3
+ },
+ "public_valid_by_label": {
+  "railway": 378,
+  "rail-junction": 188,
+  "robot-logistics": 162,
+  "train-station": 144,
+  "modular": 141,
+  "intermediates": 125,
+  "loading-station": 118,
+  "circuits": 115,
+  "belt-balancer": 96,
+  "oil-processing": 94,
+  "power": 88,
+  "smelting": 86,
+  "misc": 69,
+  "science-packs": 58,
+  "power-steam": 56,
+  "mall": 55,
+  "power-solar": 47,
+  "main-bus": 47,
+  "modules": 46,
+  "mining": 36,
+  "circuit-network-art": 31,
+  "rocket": 30,
+  "starter-base": 25,
+  "defense": 24,
+  "power-nuclear": 19,
+  "staged-build": 12,
+  "megabase": 11,
+  "city-block": 7,
+  "late-game": 2,
+  "mid-game": 2
+ },
+ "public_by_source": {
+  "brians-blueprints": {
+   "unique_norm": 416,
+   "unique_static_valid": 203
+  },
+  "christopher-besch-blueprints": {
+   "unique_norm": 8,
+   "unique_static_valid": 0
+  },
+  "draftsman-examples": {
+   "unique_norm": 3,
+   "unique_static_valid": 2
+  },
+  "fbw": {
+   "unique_norm": 737,
+   "unique_static_valid": 734
+  },
+  "generated-poc": {
+   "unique_norm": 2,
+   "unique_static_valid": 2
+  },
+  "nil-blueprints": {
+   "unique_norm": 6,
+   "unique_static_valid": 6
+  }
+ },
+ "public_fail_reasons": {
+  "mods/unknown prototypes": 216,
+  "collision": 1,
+  "pre-1.0 format": 8
+ },
+ "public_mods_required": {
+  "LogisticTrainNetwork": 189,
+  "UNKNOWN_MOD": 89,
+  "space-exploration": 56,
+  "Bob's mods": 26,
+  "Angel's mods": 23,
+  "AAI mods": 11
+ }
+}

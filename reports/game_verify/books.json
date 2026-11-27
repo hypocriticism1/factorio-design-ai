@@ -1,0 +1,182 @@
+{
+ "belt-balancers.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 96,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "circuits.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 113,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "city-blocks.txt": {
+  "import_stack": "-1",
+  "kind": "none",
+  "expected_entities": -1,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "defense.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 24,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "generated/generated-designs.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 2,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "intermediates.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 130,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "logistics-and-malls.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 218,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "megabase.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 11,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "mining.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 36,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "newer-than-2.0/vanilla-master-book.txt": {
+  "import_stack": "-1",
+  "kind": "none",
+  "expected_entities": -1,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "oil-processing.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 94,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "power.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 88,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "railway.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 350,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "science-packs.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 57,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "smelting.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 86,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "starter-base.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 25,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "vanilla-master-book-2.txt": {
+  "import_stack": "0",
+  "kind": "book",
+  "expected_entities": 225,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ },
+ "vanilla-master-book.txt": {
+  "import_stack": "-1",
+  "kind": "none",
+  "expected_entities": -1,
+  "ghosts_built": -1,
+  "error": "",
+  "game_version": "2.1.25",
+  "mods": "base",
+  "results_file": "game_verify"
+ }
+}

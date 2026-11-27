@@ -1,0 +1,95 @@
+{
+ "seed": 689207087,
+ "per_minute": [
+  {
+   "minute": 1,
+   "iron-ore": 174,
+   "copper-ore": 290,
+   "iron-plate": 147,
+   "copper-plate": 222,
+   "copper-cable": 134,
+   "electronic-circuit": 38
+  },
+  {
+   "minute": 2,
+   "iron-ore": 180,
+   "copper-ore": 300,
+   "iron-plate": 179,
+   "copper-plate": 300,
+   "copper-cable": 480,
+   "electronic-circuit": 160
+  },
+  {
+   "minute": 3,
+   "iron-ore": 180,
+   "copper-ore": 300,
+   "iron-plate": 181,
+   "copper-plate": 300,
+   "copper-cable": 480,
+   "electronic-circuit": 160
+  },
+  {
+   "minute": 4,
+   "iron-ore": 180,
+   "copper-ore": 300,
+   "iron-plate": 179,
+   "copper-plate": 300,
+   "copper-cable": 480,
+   "electronic-circuit": 160
+  },
+  {
+   "minute": 5,
+   "iron-ore": 180,
+   "copper-ore": 300,
+   "iron-plate": 181,
+   "copper-plate": 298,
+   "copper-cable": 480,
+   "electronic-circuit": 160
+  },
+  {
+   "minute": 6,
+   "iron-ore": 180,
+   "copper-ore": 300,
+   "iron-plate": 179,
+   "copper-plate": 262,
+   "copper-cable": 480,
+   "electronic-circuit": 160
+  },
+  {
+   "minute": 7,
+   "iron-ore": 180,
+   "copper-ore": 300,
+   "iron-plate": 181,
+   "copper-plate": 263,
+   "copper-cable": 480,
+   "electronic-circuit": 160
+  },
+  {
+   "minute": 8,
+   "iron-ore": 180,
+   "copper-ore": 257,
+   "iron-plate": 179,
+   "copper-plate": 239,
+   "copper-cable": 480,
+   "electronic-circuit": 160
+  },
+  {
+   "minute": 9,
+   "iron-ore": 180,
+   "copper-ore": 243,
+   "iron-plate": 181,
+   "copper-plate": 241,
+   "copper-cable": 480,
+   "electronic-circuit": 160
+  },
+  {
+   "minute": 10,
+   "iron-ore": 180,
+   "copper-ore": 240,
+   "iron-plate": 179,
+   "copper-plate": 239,
+   "copper-cable": 480,
+   "electronic-circuit": 160
+  }
+ ]
+}

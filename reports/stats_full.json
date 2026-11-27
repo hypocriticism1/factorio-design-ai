@@ -1,0 +1,243 @@
+{
+ "raw_strings": 5287,
+ "raw_decode_failed": 0,
+ "blueprints_total_unique_norm": 5476,
+ "blueprints_after_dedup": 5476,
+ "unique_static_valid": 4392,
+ "unique_static_valid_redistributable": 915,
+ "occurrences": 8316,
+ "by_status": {
+  "FAILED": 1084,
+  "GAME_IMPORT_VERIFIED": 895,
+  "SIMULATION_VERIFIED": 53,
+  "STATIC_VALID": 3444
+ },
+ "by_edition_valid": {
+  "legacy": 1357,
+  "space-age": 1002,
+  "vanilla": 1980
+ },
+ "by_game_version_valid": {
+  "2.0.77": 2024,
+  "1.1.87": 701,
+  "1.1.61": 446,
+  "2.0.55": 279,
+  "2.1.24": 206,
+  "2.0.72": 194,
+  "2.0.32": 93,
+  "2.0.15": 88,
+  "1.1.74": 88,
+  "1.1.76": 73,
+  "2.0.45": 21,
+  "2.0.73": 19,
+  "1.1.72": 16,
+  "2.0.11": 15,
+  "2.1.25": 10,
+  "2.0.76": 9,
+  "1.1.60": 9,
+  "2.0.24": 6,
+  "1.1.32": 6,
+  "2.1.12": 5,
+  "1.1.110": 5,
+  "1.1.14": 4,
+  "2.0.38": 3,
+  "1.1.21": 3,
+  "2.1.0": 2,
+  "2.0.47": 2,
+  "1.1.69": 2,
+  "2.0.510": 1,
+  "2.0.497": 1,
+  "2.0.43": 1,
+  "2.0.39": 1,
+  "2.0.34": 1,
+  "2.0.28": 1,
+  "1.1.88": 1,
+  "1.1.8": 1,
+  "1.1.6": 1,
+  "1.1.34": 1
+ },
+ "by_primary_category_valid": {
+  "science-packs": 1389,
+  "rail-junction": 469,
+  "circuits": 318,
+  "loading-station": 282,
+  "belt-balancer": 276,
+  "misc": 276,
+  "starter-base": 210,
+  "power": 199,
+  "railway": 126,
+  "smelting": 123,
+  "oil-processing": 121,
+  "defense": 98,
+  "robot-logistics": 81,
+  "train-station": 70,
+  "intermediates": 60,
+  "mining": 49,
+  "late-game": 42,
+  "modular": 37,
+  "space-platform": 30,
+  "modules": 28,
+  "circuit-network-art": 22,
+  "rocket": 14,
+  "megabase": 11,
+  "city-block": 7,
+  "mall": 1
+ },
+ "by_category_label_valid": {
+  "robot-logistics": 1854,
+  "science-packs": 1541,
+  "railway": 1095,
+  "intermediates": 929,
+  "smelting": 797,
+  "circuits": 770,
+  "oil-processing": 685,
+  "rail-junction": 577,
+  "train-station": 385,
+  "mall": 376,
+  "loading-station": 315,
+  "power": 292,
+  "belt-balancer": 279,
+  "misc": 276,
+  "modular": 256,
+  "starter-base": 218,
+  "modules": 210,
+  "power-solar": 205,
+  "rocket": 154,
+  "defense": 122,
+  "power-steam": 86,
+  "late-game": 76,
+  "power-nuclear": 55,
+  "mining": 54,
+  "staged-build": 42,
+  "main-bus": 40,
+  "circuit-network-art": 39,
+  "space-platform": 30,
+  "mid-game": 13,
+  "megabase": 11,
+  "city-block": 7
+ },
+ "by_source": {
+  "adelaett-automated-factorio": {
+   "raw": 11,
+   "decoded": 11,
+   "blueprints_in_strings": 11,
+   "unique_norm_blueprints": 11,
+   "unique_static_valid": 9
+  },
+  "brians-blueprints": {
+   "raw": 429,
+   "decoded": 429,
+   "blueprints_in_strings": 417,
+   "unique_norm_blueprints": 412,
+   "unique_static_valid": 187
+  },
+  "christopher-besch-blueprints": {
+   "raw": 8,
+   "decoded": 8,
+   "blueprints_in_strings": 8,
+   "unique_norm_blueprints": 8
+  },
+  "derenderkeks": {
+   "raw": 11,
+   "decoded": 11,
+   "blueprints_in_strings": 154,
+   "unique_norm_blueprints": 123
+  },
+  "draftsman-examples": {
+   "raw": 4,
+   "decoded": 4,
+   "blueprints_in_strings": 571,
+   "unique_norm_blueprints": 521,
+   "unique_static_valid": 447
+  },
+  "fbe-test-blueprints": {
+   "raw": 16,
+   "decoded": 16,
+   "blueprints_in_strings": 372,
+   "unique_norm_blueprints": 368,
+   "unique_static_valid": 337
+  },
+  "fbw": {
+   "raw": 784,
+   "decoded": 784,
+   "blueprints_in_strings": 753,
+   "unique_norm_blueprints": 737,
+   "unique_static_valid": 701
+  },
+  "generated-poc": {
+   "raw": 2,
+   "decoded": 2,
+   "blueprints_in_strings": 2,
+   "unique_norm_blueprints": 2,
+   "unique_static_valid": 1
+  },
+  "nagkumar-command-center": {
+   "raw": 4004,
+   "decoded": 4004,
+   "blueprints_in_strings": 5804,
+   "unique_norm_blueprints": 3080,
+   "unique_static_valid": 2463
+  },
+  "nil-blueprints": {
+   "raw": 1,
+   "decoded": 1,
+   "blueprints_in_strings": 6,
+   "unique_norm_blueprints": 6,
+   "unique_static_valid": 6
+  },
+  "pierre-dejoue-fixtures": {
+   "raw": 7,
+   "decoded": 7,
+   "blueprints_in_strings": 9,
+   "unique_norm_blueprints": 9,
+   "unique_static_valid": 7
+  },
+  "raynquist-balancer": {
+   "raw": 1,
+   "decoded": 1,
+   "blueprints_in_strings": 184,
+   "unique_norm_blueprints": 174,
+   "unique_static_valid": 174
+  },
+  "robinlinde-blueprints": {
+   "raw": 6,
+   "decoded": 6,
+   "blueprints_in_strings": 10,
+   "unique_norm_blueprints": 10,
+   "unique_static_valid": 7
+  },
+  "tactic-blueprints": {
+   "raw": 3,
+   "decoded": 3,
+   "blueprints_in_strings": 15,
+   "unique_norm_blueprints": 15
+  }
+ },
+ "static_fail_reasons": {
+  "unknown prototypes (mod required or invalid)": 877,
+  "unsupported game version 0.15.9 (pre-1.0 data format not sup": 101,
+  "collision": 65,
+  "recipe rocket-control-unit was removed in 2.x": 25,
+  "unsupported game version 0.15.2 (pre-1.0 data format not sup": 21,
+  "recipe satellite was removed in 2.x": 16,
+  "cannot craft recipe": 16,
+  "recipe green-wire was removed in 2.x": 13,
+  "recipe red-wire was removed in 2.x": 13,
+  "unsupported game version 0.16.25 (pre-1.0 data format not su": 13,
+  "unsupported game version 0.17.79 (pre-1.0 data format not su": 10,
+  "unsupported game version 0.16.51 (pre-1.0 data format not su": 8,
+  "recipe discharge-defense-remote was removed in 2.x": 4,
+  "unsupported game version 0.15.28 (pre-1.0 data format not su": 4,
+  "recipe artillery-targeting-remote was removed in 2.x": 3
+ },
+ "game_import": {
+  "FAIL": 26,
+  "NOT_RUN": 3537,
+  "PASS": 913
+ },
+ "dedup": {
+  "entity-pattern-cosine": 105435,
+  "normalized-json": 2002,
+  "rotation-reflection": 514
+ }
+}

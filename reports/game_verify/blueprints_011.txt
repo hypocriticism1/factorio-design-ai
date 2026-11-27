@@ -1,0 +1,5 @@
+book:circuits.txt	0	book	113	-1	
+book:city-blocks.txt	-1	none	-1	-1	
+book:defense.txt	0	book	24	-1	
+book:generated/generated-designs.txt	0	book	2	-1	
+book:intermediates.txt	0	book	130	-1	

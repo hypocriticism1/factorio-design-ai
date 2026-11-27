@@ -1,0 +1,4179 @@
+S	689207087	224
+R	coal	195.5	-94.5	218
+R	coal	197.5	-95.5	74
+R	coal	196.5	-94.5	816
+R	coal	197.5	-94.5	1297
+R	coal	198.5	-95.5	153
+R	coal	198.5	-94.5	1419
+R	coal	199.5	-94.5	1050
+R	coal	200.5	-94.5	250
+R	coal	191.5	-93.5	413
+R	coal	190.5	-92.5	869
+R	coal	191.5	-92.5	1475
+R	coal	192.5	-93.5	598
+R	coal	193.5	-93.5	683
+R	coal	192.5	-92.5	1827
+R	coal	193.5	-92.5	2047
+R	coal	194.5	-93.5	915
+R	coal	195.5	-93.5	1377
+R	coal	194.5	-92.5	2303
+R	coal	195.5	-92.5	2668
+R	coal	196.5	-93.5	1938
+R	coal	197.5	-93.5	2372
+R	coal	196.5	-92.5	3025
+R	coal	197.5	-92.5	3249
+R	coal	198.5	-93.5	2457
+R	coal	199.5	-93.5	2068
+R	coal	198.5	-92.5	3214
+R	coal	199.5	-92.5	2806
+R	coal	200.5	-93.5	1294
+R	coal	201.5	-93.5	383
+R	coal	200.5	-92.5	2111
+R	coal	201.5	-92.5	1303
+R	coal	202.5	-92.5	480
+R	coal	189.5	-91.5	744
+R	coal	188.5	-90.5	136
+R	coal	189.5	-90.5	1369
+R	coal	190.5	-91.5	1757
+R	coal	191.5	-91.5	2509
+R	coal	190.5	-90.5	2451
+R	coal	191.5	-90.5	3355
+R	coal	192.5	-91.5	3061
+R	coal	193.5	-91.5	3461
+R	coal	192.5	-90.5	4102
+R	coal	193.5	-90.5	4692
+R	coal	194.5	-91.5	3750
+R	coal	195.5	-91.5	3949
+R	coal	194.5	-90.5	5039
+R	coal	195.5	-90.5	5112
+R	coal	196.5	-91.5	4050
+R	coal	197.5	-91.5	4015
+R	coal	196.5	-90.5	5001
+R	coal	197.5	-90.5	4745
+R	coal	198.5	-91.5	3797
+R	coal	199.5	-91.5	3376
+R	coal	198.5	-90.5	4373
+R	coal	199.5	-90.5	3958
+R	coal	200.5	-91.5	2801
+R	coal	201.5	-91.5	2121
+R	coal	200.5	-90.5	3495
+R	coal	201.5	-90.5	2929
+R	coal	202.5	-91.5	1373
+R	coal	203.5	-91.5	580
+R	coal	202.5	-90.5	2239
+R	coal	203.5	-90.5	1403
+R	coal	204.5	-90.5	429
+R	coal	188.5	-89.5	613
+R	coal	189.5	-89.5	1788
+R	coal	188.5	-88.5	945
+R	coal	189.5	-88.5	1993
+R	coal	190.5	-89.5	2881
+R	coal	191.5	-89.5	3886
+R	coal	190.5	-88.5	3022
+R	coal	191.5	-88.5	4048
+R	coal	192.5	-89.5	4793
+R	coal	193.5	-89.5	5546
+R	coal	192.5	-88.5	5058
+R	coal	193.5	-88.5	5945
+R	coal	194.5	-89.5	5992
+R	coal	195.5	-89.5	6077
+R	coal	194.5	-88.5	6528
+R	coal	195.5	-88.5	6767
+R	coal	196.5	-89.5	5882
+R	coal	197.5	-89.5	5521
+R	coal	196.5	-88.5	6713
+R	coal	197.5	-88.5	6451
+R	coal	198.5	-89.5	5104
+R	coal	199.5	-89.5	4705
+R	coal	198.5	-88.5	6076
+R	coal	199.5	-88.5	5669
+R	coal	200.5	-89.5	4299
+R	coal	201.5	-89.5	3795
+R	coal	200.5	-88.5	5247
+R	coal	201.5	-88.5	4729
+R	coal	202.5	-89.5	3140
+R	coal	203.5	-89.5	2274
+R	coal	202.5	-88.5	4059
+R	coal	203.5	-88.5	3165
+R	coal	204.5	-89.5	1173
+R	coal	204.5	-88.5	1999
+R	coal	205.5	-88.5	592
+R	coal	187.5	-87.5	207
+R	coal	187.5	-86.5	400
+R	coal	188.5	-87.5	1121
+R	coal	189.5	-87.5	1997
+R	coal	188.5	-86.5	1140
+R	coal	189.5	-86.5	1839
+R	coal	190.5	-87.5	2901
+R	coal	191.5	-87.5	3886
+R	coal	190.5	-86.5	2596
+R	coal	191.5	-86.5	3501
+R	coal	192.5	-87.5	4944
+R	coal	193.5	-87.5	5945
+R	coal	192.5	-86.5	4572
+R	coal	193.5	-86.5	5683
+R	coal	194.5	-87.5	6717
+R	coal	195.5	-87.5	7232
+R	coal	194.5	-86.5	6679
+R	coal	195.5	-86.5	7528
+R	coal	196.5	-87.5	7508
+R	coal	197.5	-87.5	7509
+R	coal	196.5	-86.5	8234
+R	coal	197.5	-86.5	8602
+R	coal	198.5	-87.5	7215
+R	coal	199.5	-87.5	6759
+R	coal	198.5	-86.5	8276
+R	coal	199.5	-86.5	7665
+R	coal	200.5	-87.5	6245
+R	coal	201.5	-87.5	5636
+R	coal	200.5	-86.5	7009
+R	coal	201.5	-86.5	6283
+R	coal	202.5	-87.5	4894
+R	coal	203.5	-87.5	3946
+R	coal	202.5	-86.5	5454
+R	coal	203.5	-86.5	4452
+R	coal	204.5	-87.5	2743
+R	coal	205.5	-87.5	1311
+R	coal	204.5	-86.5	3226
+R	coal	205.5	-86.5	1806
+R	coal	206.5	-86.5	296
+R	coal	187.5	-85.5	319
+R	coal	188.5	-85.5	961
+R	coal	189.5	-85.5	1487
+R	coal	188.5	-84.5	464
+R	coal	189.5	-84.5	922
+R	coal	190.5	-85.5	2080
+R	coal	191.5	-85.5	2897
+R	coal	190.5	-84.5	1443
+R	coal	191.5	-84.5	2211
+R	coal	192.5	-85.5	3956
+R	coal	193.5	-85.5	5149
+R	coal	192.5	-84.5	3246
+R	coal	193.5	-84.5	4465
+R	coal	194.5	-85.5	6346
+R	coal	195.5	-85.5	7491
+R	coal	194.5	-84.5	5760
+R	coal	195.5	-84.5	6984
+R	coal	196.5	-85.5	8574
+R	coal	197.5	-85.5	9609
+R	coal	196.5	-84.5	7988
+R	coal	197.5	-84.5	8506
+R	coal	198.5	-85.5	8759
+R	coal	199.5	-85.5	7971
+R	coal	198.5	-84.5	8198
+R	coal	199.5	-84.5	7532
+R	coal	200.5	-85.5	7213
+R	coal	201.5	-85.5	6408
+R	coal	200.5	-84.5	6799
+R	coal	201.5	-84.5	5991
+R	coal	202.5	-85.5	5524
+R	coal	203.5	-85.5	4507
+R	coal	202.5	-84.5	5082
+R	coal	203.5	-84.5	4108
+R	coal	204.5	-85.5	3328
+R	coal	205.5	-85.5	2015
+R	coal	204.5	-84.5	3075
+R	coal	205.5	-84.5	1944
+R	coal	206.5	-85.5	630
+R	coal	206.5	-84.5	718
+R	coal	189.5	-83.5	262
+R	coal	190.5	-83.5	845
+R	coal	191.5	-83.5	1628
+R	coal	190.5	-82.5	397
+R	coal	191.5	-82.5	1227
+R	coal	192.5	-83.5	2629
+R	coal	193.5	-83.5	3817
+R	coal	192.5	-82.5	2206
+R	coal	193.5	-82.5	3326
+R	coal	194.5	-83.5	5073
+R	coal	195.5	-83.5	6159
+R	coal	194.5	-82.5	4420
+R	coal	195.5	-82.5	5283
+R	coal	196.5	-83.5	6928
+R	coal	197.5	-83.5	7249
+R	coal	196.5	-82.5	5814
+R	coal	197.5	-82.5	5980
+R	coal	198.5	-83.5	7072
+R	coal	199.5	-83.5	6571
+R	coal	198.5	-82.5	5813
+R	coal	199.5	-82.5	5430
+R	coal	200.5	-83.5	5944
+R	coal	201.5	-83.5	5202
+R	coal	200.5	-82.5	4920
+R	coal	201.5	-82.5	4281
+R	coal	202.5	-83.5	4336
+R	coal	203.5	-83.5	3469
+R	coal	202.5	-82.5	3559
+R	coal	203.5	-82.5	2822
+R	coal	204.5	-83.5	2590
+R	coal	205.5	-83.5	1624
+R	coal	204.5	-82.5	2053
+R	coal	205.5	-82.5	1175
+R	coal	206.5	-83.5	533
+R	coal	206.5	-82.5	127
+R	coal	190.5	-81.5	79
+R	coal	191.5	-81.5	965
+R	coal	191.5	-80.5	712
+R	coal	192.5	-81.5	1937
+R	coal	193.5	-81.5	2964
+R	coal	192.5	-80.5	1681
+R	coal	193.5	-80.5	2613
+R	coal	194.5	-81.5	3861
+R	coal	195.5	-81.5	4491
+R	coal	194.5	-80.5	3338
+R	coal	195.5	-80.5	3781
+R	coal	196.5	-81.5	4806
+R	coal	197.5	-81.5	4838
+R	coal	196.5	-80.5	3953
+R	coal	197.5	-80.5	3924
+R	coal	198.5	-81.5	4669
+R	coal	199.5	-81.5	4372
+R	coal	198.5	-80.5	3770
+R	coal	199.5	-80.5	3542
+R	coal	200.5	-81.5	3971
+R	coal	201.5	-81.5	3456
+R	coal	200.5	-80.5	3242
+R	coal	201.5	-80.5	2849
+R	coal	202.5	-81.5	2915
+R	coal	203.5	-81.5	2330
+R	coal	202.5	-80.5	2447
+R	coal	203.5	-80.5	1976
+R	coal	204.5	-81.5	1622
+R	coal	205.5	-81.5	731
+R	coal	204.5	-80.5	1297
+R	coal	205.5	-80.5	300
+R	coal	191.5	-79.5	363
+R	coal	192.5	-79.5	1317
+R	coal	193.5	-79.5	2171
+R	coal	192.5	-78.5	875
+R	coal	193.5	-78.5	1657
+R	coal	194.5	-79.5	2786
+R	coal	195.5	-79.5	3128
+R	coal	194.5	-78.5	2193
+R	coal	195.5	-78.5	2473
+R	coal	196.5	-79.5	3241
+R	coal	197.5	-79.5	3201
+R	coal	196.5	-78.5	2552
+R	coal	197.5	-78.5	2513
+R	coal	198.5	-79.5	3081
+R	coal	199.5	-79.5	2925
+R	coal	198.5	-78.5	2437
+R	coal	199.5	-78.5	2358
+R	coal	200.5	-79.5	2716
+R	coal	201.5	-79.5	2407
+R	coal	200.5	-78.5	2226
+R	coal	201.5	-78.5	1942
+R	coal	202.5	-79.5	2056
+R	coal	203.5	-79.5	1581
+R	coal	202.5	-78.5	1548
+R	coal	203.5	-78.5	987
+R	coal	204.5	-79.5	842
+R	coal	204.5	-78.5	160
+R	coal	192.5	-77.5	331
+R	coal	193.5	-77.5	1009
+R	coal	193.5	-76.5	123
+R	coal	194.5	-77.5	1450
+R	coal	195.5	-77.5	1672
+R	coal	194.5	-76.5	448
+R	coal	195.5	-76.5	603
+R	coal	196.5	-77.5	1740
+R	coal	197.5	-77.5	1736
+R	coal	196.5	-76.5	675
+R	coal	197.5	-76.5	754
+R	coal	198.5	-77.5	1737
+R	coal	199.5	-77.5	1760
+R	coal	198.5	-76.5	875
+R	coal	199.5	-76.5	1019
+R	coal	200.5	-77.5	1706
+R	coal	201.5	-77.5	1426
+R	coal	200.5	-76.5	1045
+R	coal	201.5	-76.5	789
+R	coal	202.5	-77.5	942
+R	coal	203.5	-77.5	238
+R	coal	202.5	-76.5	236
+R	coal	199.5	-75.5	38
+R	coal	200.5	-75.5	135
+R	copper-ore	-40.5	-53.5	32
+R	copper-ore	-41.5	-52.5	56
+R	copper-ore	-40.5	-52.5	237
+R	copper-ore	-39.5	-53.5	113
+R	copper-ore	-38.5	-53.5	133
+R	copper-ore	-39.5	-52.5	346
+R	copper-ore	-38.5	-52.5	389
+R	copper-ore	-37.5	-53.5	56
+R	copper-ore	-37.5	-52.5	335
+R	copper-ore	-36.5	-52.5	184
+R	copper-ore	-35.5	-52.5	2
+R	copper-ore	-30.5	-53.5	1
+R	copper-ore	-31.5	-52.5	115
+R	copper-ore	-30.5	-52.5	225
+R	copper-ore	-29.5	-53.5	73
+R	copper-ore	-28.5	-53.5	76
+R	copper-ore	-29.5	-52.5	273
+R	copper-ore	-28.5	-52.5	237
+R	copper-ore	-27.5	-53.5	12
+R	copper-ore	-27.5	-52.5	123
+R	copper-ore	-41.5	-51.5	144
+R	copper-ore	-40.5	-51.5	337
+R	copper-ore	-41.5	-50.5	134
+R	copper-ore	-40.5	-50.5	338
+R	copper-ore	-39.5	-51.5	481
+R	copper-ore	-38.5	-51.5	557
+R	copper-ore	-39.5	-50.5	516
+R	copper-ore	-38.5	-50.5	632
+R	copper-ore	-37.5	-51.5	541
+R	copper-ore	-36.5	-51.5	417
+R	copper-ore	-37.5	-50.5	653
+R	copper-ore	-36.5	-50.5	572
+R	copper-ore	-35.5	-51.5	245
+R	copper-ore	-34.5	-51.5	116
+R	copper-ore	-35.5	-50.5	431
+R	copper-ore	-34.5	-50.5	317
+R	copper-ore	-33.5	-51.5	103
+R	copper-ore	-32.5	-51.5	204
+R	copper-ore	-33.5	-50.5	297
+R	copper-ore	-32.5	-50.5	380
+R	copper-ore	-31.5	-51.5	335
+R	copper-ore	-30.5	-51.5	433
+R	copper-ore	-31.5	-50.5	507
+R	copper-ore	-30.5	-50.5	599
+R	copper-ore	-29.5	-51.5	450
+R	copper-ore	-28.5	-51.5	355
+R	copper-ore	-29.5	-50.5	586
+R	copper-ore	-28.5	-50.5	441
+R	copper-ore	-27.5	-51.5	180
+R	copper-ore	-26.5	-51.5	1
+R	copper-ore	-27.5	-50.5	221
+R	copper-ore	-26.5	-50.5	10
+R	copper-ore	-41.5	-49.5	79
+R	copper-ore	-40.5	-49.5	281
+R	copper-ore	-41.5	-48.5	42
+R	copper-ore	-40.5	-48.5	227
+R	copper-ore	-39.5	-49.5	485
+R	copper-ore	-38.5	-49.5	641
+R	copper-ore	-39.5	-48.5	445
+R	copper-ore	-38.5	-48.5	633
+R	copper-ore	-37.5	-49.5	698
+R	copper-ore	-36.5	-49.5	655
+R	copper-ore	-37.5	-48.5	724
+R	copper-ore	-36.5	-48.5	712
+R	copper-ore	-35.5	-49.5	557
+R	copper-ore	-34.5	-49.5	466
+R	copper-ore	-35.5	-48.5	638
+R	copper-ore	-34.5	-48.5	555
+R	copper-ore	-33.5	-49.5	437
+R	copper-ore	-32.5	-49.5	498
+R	copper-ore	-33.5	-48.5	518
+R	copper-ore	-32.5	-48.5	564
+R	copper-ore	-31.5	-49.5	618
+R	copper-ore	-30.5	-49.5	707
+R	copper-ore	-31.5	-48.5	677
+R	copper-ore	-30.5	-48.5	768
+R	copper-ore	-29.5	-49.5	682
+R	copper-ore	-28.5	-49.5	522
+R	copper-ore	-29.5	-48.5	747
+R	copper-ore	-28.5	-48.5	605
+R	copper-ore	-27.5	-49.5	286
+R	copper-ore	-26.5	-49.5	60
+R	copper-ore	-27.5	-48.5	389
+R	copper-ore	-26.5	-48.5	166
+R	copper-ore	-25.5	-48.5	6
+R	copper-ore	-22.5	-48.5	23
+R	copper-ore	-21.5	-48.5	88
+R	copper-ore	-20.5	-48.5	136
+R	copper-ore	-19.5	-48.5	116
+R	copper-ore	-45.5	-46.5	7
+R	copper-ore	-44.5	-46.5	32
+R	copper-ore	-43.5	-46.5	10
+R	copper-ore	-42.5	-46.5	2
+R	copper-ore	-41.5	-47.5	43
+R	copper-ore	-40.5	-47.5	210
+R	copper-ore	-41.5	-46.5	62
+R	copper-ore	-40.5	-46.5	211
+R	copper-ore	-39.5	-47.5	433
+R	copper-ore	-38.5	-47.5	642
+R	copper-ore	-39.5	-46.5	431
+R	copper-ore	-38.5	-46.5	649
+R	copper-ore	-37.5	-47.5	755
+R	copper-ore	-36.5	-47.5	760
+R	copper-ore	-37.5	-46.5	780
+R	copper-ore	-36.5	-46.5	803
+R	copper-ore	-35.5	-47.5	691
+R	copper-ore	-34.5	-47.5	607
+R	copper-ore	-35.5	-46.5	746
+R	copper-ore	-34.5	-46.5	666
+R	copper-ore	-33.5	-47.5	565
+R	copper-ore	-32.5	-47.5	602
+R	copper-ore	-33.5	-46.5	616
+R	copper-ore	-32.5	-46.5	641
+R	copper-ore	-31.5	-47.5	710
+R	copper-ore	-30.5	-47.5	803
+R	copper-ore	-31.5	-46.5	735
+R	copper-ore	-30.5	-46.5	826
+R	copper-ore	-29.5	-47.5	796
+R	copper-ore	-28.5	-47.5	681
+R	copper-ore	-29.5	-46.5	836
+R	copper-ore	-28.5	-46.5	749
+R	copper-ore	-27.5	-47.5	497
+R	copper-ore	-26.5	-47.5	304
+R	copper-ore	-27.5	-46.5	600
+R	copper-ore	-26.5	-46.5	442
+R	copper-ore	-25.5	-47.5	163
+R	copper-ore	-24.5	-47.5	111
+R	copper-ore	-25.5	-46.5	321
+R	copper-ore	-24.5	-46.5	274
+R	copper-ore	-23.5	-47.5	138
+R	copper-ore	-22.5	-47.5	186
+R	copper-ore	-23.5	-46.5	291
+R	copper-ore	-22.5	-46.5	321
+R	copper-ore	-21.5	-47.5	245
+R	copper-ore	-20.5	-47.5	271
+R	copper-ore	-21.5	-46.5	350
+R	copper-ore	-20.5	-46.5	337
+R	copper-ore	-19.5	-47.5	213
+R	copper-ore	-18.5	-47.5	50
+R	copper-ore	-19.5	-46.5	235
+R	copper-ore	-18.5	-46.5	34
+R	iron-ore	-65.5	-44.5	23
+R	iron-ore	-64.5	-44.5	82
+R	iron-ore	-63.5	-44.5	89
+R	iron-ore	-62.5	-44.5	60
+R	iron-ore	-61.5	-44.5	19
+R	copper-ore	-45.5	-45.5	95
+R	copper-ore	-44.5	-45.5	124
+R	copper-ore	-45.5	-44.5	88
+R	copper-ore	-44.5	-44.5	158
+R	copper-ore	-43.5	-45.5	95
+R	copper-ore	-42.5	-45.5	72
+R	copper-ore	-43.5	-44.5	170
+R	copper-ore	-42.5	-44.5	170
+R	copper-ore	-41.5	-45.5	111
+R	copper-ore	-40.5	-45.5	241
+R	copper-ore	-41.5	-44.5	209
+R	copper-ore	-40.5	-44.5	319
+R	copper-ore	-39.5	-45.5	441
+R	copper-ore	-38.5	-45.5	652
+R	copper-ore	-39.5	-44.5	483
+R	copper-ore	-38.5	-44.5	667
+R	copper-ore	-37.5	-45.5	800
+R	copper-ore	-36.5	-45.5	854
+R	copper-ore	-37.5	-44.5	823
+R	copper-ore	-36.5	-44.5	899
+R	copper-ore	-35.5	-45.5	821
+R	copper-ore	-34.5	-45.5	738
+R	copper-ore	-35.5	-44.5	883
+R	copper-ore	-34.5	-44.5	815
+R	copper-ore	-33.5	-45.5	671
+R	copper-ore	-32.5	-45.5	677
+R	copper-ore	-33.5	-44.5	749
+R	copper-ore	-32.5	-44.5	742
+R	copper-ore	-31.5	-45.5	753
+R	copper-ore	-30.5	-45.5	839
+R	copper-ore	-31.5	-44.5	799
+R	copper-ore	-30.5	-44.5	874
+R	copper-ore	-29.5	-45.5	868
+R	copper-ore	-28.5	-45.5	814
+R	copper-ore	-29.5	-44.5	915
+R	copper-ore	-28.5	-44.5	875
+R	copper-ore	-27.5	-45.5	693
+R	copper-ore	-26.5	-45.5	542
+R	copper-ore	-27.5	-44.5	750
+R	copper-ore	-26.5	-44.5	585
+R	copper-ore	-25.5	-45.5	417
+R	copper-ore	-24.5	-45.5	356
+R	copper-ore	-25.5	-44.5	440
+R	copper-ore	-24.5	-44.5	354
+R	copper-ore	-23.5	-45.5	350
+R	copper-ore	-22.5	-45.5	352
+R	copper-ore	-23.5	-44.5	316
+R	copper-ore	-22.5	-44.5	286
+R	copper-ore	-21.5	-45.5	349
+R	copper-ore	-20.5	-45.5	306
+R	copper-ore	-21.5	-44.5	249
+R	copper-ore	-20.5	-44.5	191
+R	copper-ore	-19.5	-45.5	187
+R	copper-ore	-19.5	-44.5	91
+R	iron-ore	-65.5	-43.5	40
+R	iron-ore	-64.5	-43.5	133
+R	iron-ore	-65.5	-42.5	14
+R	iron-ore	-64.5	-42.5	139
+R	iron-ore	-63.5	-43.5	184
+R	iron-ore	-62.5	-43.5	198
+R	iron-ore	-63.5	-42.5	233
+R	iron-ore	-62.5	-42.5	292
+R	iron-ore	-61.5	-43.5	176
+R	iron-ore	-60.5	-43.5	126
+R	iron-ore	-61.5	-42.5	296
+R	iron-ore	-60.5	-42.5	245
+R	iron-ore	-59.5	-43.5	61
+R	iron-ore	-59.5	-42.5	163
+R	iron-ore	-58.5	-42.5	73
+R	copper-ore	-45.5	-43.5	15
+R	copper-ore	-44.5	-43.5	162
+R	copper-ore	-44.5	-42.5	166
+R	copper-ore	-43.5	-43.5	248
+R	copper-ore	-42.5	-43.5	300
+R	copper-ore	-43.5	-42.5	343
+R	copper-ore	-42.5	-42.5	462
+R	copper-ore	-41.5	-43.5	359
+R	copper-ore	-40.5	-43.5	451
+R	copper-ore	-41.5	-42.5	547
+R	copper-ore	-40.5	-42.5	615
+R	copper-ore	-39.5	-43.5	568
+R	copper-ore	-38.5	-43.5	706
+R	copper-ore	-39.5	-42.5	685
+R	copper-ore	-38.5	-42.5	774
+R	copper-ore	-37.5	-43.5	849
+R	copper-ore	-36.5	-43.5	926
+R	copper-ore	-37.5	-42.5	871
+R	copper-ore	-36.5	-42.5	943
+R	copper-ore	-35.5	-43.5	933
+R	copper-ore	-34.5	-43.5	905
+R	copper-ore	-35.5	-42.5	988
+R	copper-ore	-34.5	-42.5	1026
+R	copper-ore	-33.5	-43.5	877
+R	copper-ore	-32.5	-43.5	874
+R	copper-ore	-33.5	-42.5	1062
+R	copper-ore	-32.5	-42.5	1086
+R	copper-ore	-31.5	-43.5	912
+R	copper-ore	-30.5	-43.5	971
+R	copper-ore	-31.5	-42.5	1110
+R	copper-ore	-30.5	-42.5	1145
+R	copper-ore	-29.5	-43.5	1003
+R	copper-ore	-28.5	-43.5	945
+R	copper-ore	-29.5	-42.5	1142
+R	copper-ore	-28.5	-42.5	1051
+R	copper-ore	-27.5	-43.5	797
+R	copper-ore	-26.5	-43.5	605
+R	copper-ore	-27.5	-42.5	873
+R	copper-ore	-26.5	-42.5	649
+R	copper-ore	-25.5	-43.5	430
+R	copper-ore	-24.5	-43.5	313
+R	copper-ore	-25.5	-42.5	440
+R	copper-ore	-24.5	-42.5	284
+R	copper-ore	-23.5	-43.5	237
+R	copper-ore	-22.5	-43.5	177
+R	copper-ore	-23.5	-42.5	176
+R	copper-ore	-22.5	-42.5	87
+R	copper-ore	-21.5	-43.5	113
+R	copper-ore	-20.5	-43.5	50
+R	copper-ore	-21.5	-42.5	6
+R	iron-ore	-64.5	-41.5	114
+R	iron-ore	-64.5	-40.5	85
+R	iron-ore	-63.5	-41.5	242
+R	iron-ore	-62.5	-41.5	337
+R	iron-ore	-63.5	-40.5	231
+R	iron-ore	-62.5	-40.5	348
+R	iron-ore	-61.5	-41.5	365
+R	iron-ore	-60.5	-41.5	320
+R	iron-ore	-61.5	-40.5	391
+R	iron-ore	-60.5	-40.5	352
+R	iron-ore	-59.5	-41.5	229
+R	iron-ore	-58.5	-41.5	127
+R	iron-ore	-59.5	-40.5	257
+R	iron-ore	-58.5	-40.5	149
+R	iron-ore	-57.5	-41.5	48
+R	iron-ore	-56.5	-41.5	17
+R	iron-ore	-57.5	-40.5	68
+R	iron-ore	-56.5	-40.5	43
+R	iron-ore	-55.5	-41.5	25
+R	iron-ore	-54.5	-41.5	23
+R	iron-ore	-55.5	-40.5	64
+R	iron-ore	-54.5	-40.5	76
+R	iron-ore	-53.5	-40.5	26
+R	copper-ore	-44.5	-41.5	199
+R	copper-ore	-44.5	-40.5	280
+R	copper-ore	-43.5	-41.5	454
+R	copper-ore	-42.5	-41.5	632
+R	copper-ore	-43.5	-40.5	564
+R	copper-ore	-42.5	-40.5	756
+R	copper-ore	-41.5	-41.5	728
+R	copper-ore	-40.5	-41.5	773
+R	copper-ore	-41.5	-40.5	852
+R	copper-ore	-40.5	-40.5	884
+R	copper-ore	-39.5	-41.5	808
+R	copper-ore	-38.5	-41.5	853
+R	copper-ore	-39.5	-40.5	901
+R	copper-ore	-38.5	-40.5	920
+R	copper-ore	-37.5	-41.5	900
+R	copper-ore	-36.5	-41.5	962
+R	copper-ore	-37.5	-40.5	941
+R	copper-ore	-36.5	-40.5	1000
+R	copper-ore	-35.5	-41.5	1057
+R	copper-ore	-34.5	-41.5	1181
+R	copper-ore	-35.5	-40.5	1138
+R	copper-ore	-34.5	-40.5	1356
+R	copper-ore	-33.5	-41.5	1297
+R	copper-ore	-32.5	-41.5	1358
+R	copper-ore	-33.5	-40.5	1568
+R	copper-ore	-32.5	-40.5	1647
+R	copper-ore	-31.5	-41.5	1371
+R	copper-ore	-30.5	-41.5	1375
+R	copper-ore	-31.5	-40.5	1640
+R	copper-ore	-30.5	-40.5	1611
+R	copper-ore	-29.5	-41.5	1330
+R	copper-ore	-28.5	-41.5	1204
+R	copper-ore	-29.5	-40.5	1534
+R	copper-ore	-28.5	-40.5	1382
+R	copper-ore	-27.5	-41.5	997
+R	copper-ore	-26.5	-41.5	748
+R	copper-ore	-27.5	-40.5	1160
+R	copper-ore	-26.5	-40.5	898
+R	copper-ore	-25.5	-41.5	507
+R	copper-ore	-24.5	-41.5	317
+R	copper-ore	-25.5	-40.5	642
+R	copper-ore	-24.5	-40.5	432
+R	copper-ore	-23.5	-41.5	183
+R	copper-ore	-22.5	-41.5	72
+R	copper-ore	-23.5	-40.5	282
+R	copper-ore	-22.5	-40.5	154
+R	copper-ore	-21.5	-40.5	30
+R	iron-ore	-64.5	-39.5	69
+R	iron-ore	-64.5	-38.5	62
+R	iron-ore	-63.5	-39.5	217
+R	iron-ore	-62.5	-39.5	343
+R	iron-ore	-63.5	-38.5	200
+R	iron-ore	-62.5	-38.5	327
+R	iron-ore	-61.5	-39.5	393
+R	iron-ore	-60.5	-39.5	357
+R	iron-ore	-61.5	-38.5	384
+R	iron-ore	-60.5	-38.5	356
+R	iron-ore	-59.5	-39.5	262
+R	iron-ore	-58.5	-39.5	150
+R	iron-ore	-59.5	-38.5	265
+R	iron-ore	-58.5	-38.5	153
+R	iron-ore	-57.5	-39.5	66
+R	iron-ore	-56.5	-39.5	38
+R	iron-ore	-57.5	-38.5	63
+R	iron-ore	-56.5	-38.5	26
+R	iron-ore	-55.5	-39.5	61
+R	iron-ore	-54.5	-39.5	79
+R	iron-ore	-55.5	-38.5	42
+R	iron-ore	-54.5	-38.5	62
+R	iron-ore	-53.5	-39.5	41
+R	iron-ore	-53.5	-38.5	42
+R	copper-ore	-45.5	-39.5	44
+R	copper-ore	-44.5	-39.5	368
+R	copper-ore	-45.5	-38.5	96
+R	copper-ore	-44.5	-38.5	397
+R	copper-ore	-43.5	-39.5	637
+R	copper-ore	-42.5	-39.5	813
+R	copper-ore	-43.5	-38.5	641
+R	copper-ore	-42.5	-38.5	802
+R	copper-ore	-41.5	-39.5	899
+R	copper-ore	-40.5	-39.5	929
+R	copper-ore	-41.5	-38.5	885
+R	copper-ore	-40.5	-38.5	927
+R	copper-ore	-39.5	-39.5	946
+R	copper-ore	-38.5	-39.5	962
+R	copper-ore	-39.5	-38.5	963
+R	copper-ore	-38.5	-38.5	996
+R	copper-ore	-37.5	-39.5	985
+R	copper-ore	-36.5	-39.5	1060
+R	copper-ore	-37.5	-38.5	1036
+R	copper-ore	-36.5	-38.5	1128
+R	copper-ore	-35.5	-39.5	1233
+R	copper-ore	-34.5	-39.5	1514
+R	copper-ore	-35.5	-38.5	1312
+R	copper-ore	-34.5	-38.5	1582
+R	copper-ore	-33.5	-39.5	1873
+R	copper-ore	-32.5	-39.5	1873
+R	copper-ore	-33.5	-38.5	1847
+R	copper-ore	-32.5	-38.5	1969
+R	copper-ore	-31.5	-39.5	1848
+R	copper-ore	-30.5	-39.5	1803
+R	copper-ore	-31.5	-38.5	1979
+R	copper-ore	-30.5	-38.5	1936
+R	copper-ore	-29.5	-39.5	1710
+R	copper-ore	-28.5	-39.5	1551
+R	copper-ore	-29.5	-38.5	1835
+R	copper-ore	-28.5	-38.5	1670
+R	copper-ore	-27.5	-39.5	1328
+R	copper-ore	-26.5	-39.5	1069
+R	copper-ore	-27.5	-38.5	1452
+R	copper-ore	-26.5	-38.5	1204
+R	copper-ore	-25.5	-39.5	815
+R	copper-ore	-24.5	-39.5	606
+R	copper-ore	-25.5	-38.5	964
+R	copper-ore	-24.5	-38.5	765
+R	copper-ore	-23.5	-39.5	451
+R	copper-ore	-22.5	-39.5	308
+R	copper-ore	-23.5	-38.5	610
+R	copper-ore	-22.5	-38.5	451
+R	copper-ore	-21.5	-39.5	147
+R	copper-ore	-21.5	-38.5	255
+R	copper-ore	-20.5	-38.5	17
+R	iron-ore	-69.5	-36.5	19
+R	iron-ore	-68.5	-36.5	40
+R	iron-ore	-67.5	-36.5	38
+R	iron-ore	-66.5	-36.5	33
+R	iron-ore	-64.5	-37.5	66
+R	iron-ore	-65.5	-36.5	47
+R	iron-ore	-64.5	-36.5	98
+R	iron-ore	-63.5	-37.5	181
+R	iron-ore	-62.5	-37.5	297
+R	iron-ore	-63.5	-36.5	178
+R	iron-ore	-62.5	-36.5	269
+R	iron-ore	-61.5	-37.5	362
+R	iron-ore	-60.5	-37.5	352
+R	iron-ore	-61.5	-36.5	334
+R	iron-ore	-60.5	-36.5	338
+R	iron-ore	-59.5	-37.5	276
+R	iron-ore	-58.5	-37.5	160
+R	iron-ore	-59.5	-36.5	274
+R	iron-ore	-58.5	-36.5	167
+R	iron-ore	-57.5	-37.5	55
+R	iron-ore	-56.5	-37.5	2
+R	iron-ore	-57.5	-36.5	57
+R	iron-ore	-55.5	-37.5	4
+R	iron-ore	-54.5	-37.5	21
+R	iron-ore	-53.5	-37.5	19
+R	copper-ore	-45.5	-37.5	30
+R	copper-ore	-44.5	-37.5	312
+R	copper-ore	-44.5	-36.5	96
+R	copper-ore	-43.5	-37.5	547
+R	copper-ore	-42.5	-37.5	705
+R	copper-ore	-43.5	-36.5	325
+R	copper-ore	-42.5	-36.5	511
+R	copper-ore	-41.5	-37.5	806
+R	copper-ore	-40.5	-37.5	888
+R	copper-ore	-41.5	-36.5	662
+R	copper-ore	-40.5	-36.5	810
+R	copper-ore	-39.5	-37.5	968
+R	copper-ore	-38.5	-37.5	1038
+R	copper-ore	-39.5	-36.5	952
+R	copper-ore	-38.5	-36.5	1076
+R	copper-ore	-37.5	-37.5	1106
+R	copper-ore	-36.5	-37.5	1207
+R	copper-ore	-37.5	-36.5	1187
+R	copper-ore	-36.5	-36.5	1300
+R	copper-ore	-35.5	-37.5	1376
+R	copper-ore	-34.5	-37.5	1616
+R	copper-ore	-35.5	-36.5	1448
+R	copper-ore	-34.5	-36.5	1643
+R	copper-ore	-33.5	-37.5	1857
+R	copper-ore	-32.5	-37.5	2013
+R	copper-ore	-33.5	-36.5	1857
+R	copper-ore	-32.5	-36.5	2017
+R	copper-ore	-31.5	-37.5	2061
+R	copper-ore	-30.5	-37.5	2029
+R	copper-ore	-31.5	-36.5	2089
+R	copper-ore	-30.5	-36.5	2066
+R	copper-ore	-29.5	-37.5	1916
+R	copper-ore	-28.5	-37.5	1730
+R	copper-ore	-29.5	-36.5	1943
+R	copper-ore	-28.5	-36.5	1739
+R	copper-ore	-27.5	-37.5	1499
+R	copper-ore	-26.5	-37.5	1259
+R	copper-ore	-27.5	-36.5	1489
+R	copper-ore	-26.5	-36.5	1232
+R	copper-ore	-25.5	-37.5	1033
+R	copper-ore	-24.5	-37.5	841
+R	copper-ore	-25.5	-36.5	1008
+R	copper-ore	-24.5	-36.5	818
+R	copper-ore	-23.5	-37.5	677
+R	copper-ore	-22.5	-37.5	499
+R	copper-ore	-23.5	-36.5	631
+R	copper-ore	-22.5	-36.5	425
+R	copper-ore	-21.5	-37.5	280
+R	copper-ore	-20.5	-37.5	13
+R	copper-ore	-21.5	-36.5	193
+R	iron-ore	-68.5	-35.5	55
+R	iron-ore	-68.5	-34.5	72
+R	iron-ore	-67.5	-35.5	97
+R	iron-ore	-66.5	-35.5	122
+R	iron-ore	-67.5	-34.5	167
+R	iron-ore	-66.5	-34.5	234
+R	iron-ore	-65.5	-35.5	144
+R	iron-ore	-64.5	-35.5	171
+R	iron-ore	-65.5	-34.5	272
+R	iron-ore	-64.5	-34.5	283
+R	iron-ore	-63.5	-35.5	210
+R	iron-ore	-62.5	-35.5	263
+R	iron-ore	-63.5	-34.5	284
+R	iron-ore	-62.5	-34.5	295
+R	iron-ore	-61.5	-35.5	313
+R	iron-ore	-60.5	-35.5	318
+R	iron-ore	-61.5	-34.5	312
+R	iron-ore	-60.5	-34.5	313
+R	iron-ore	-59.5	-35.5	269
+R	iron-ore	-58.5	-35.5	186
+R	iron-ore	-59.5	-34.5	285
+R	iron-ore	-58.5	-34.5	239
+R	iron-ore	-57.5	-35.5	96
+R	iron-ore	-56.5	-35.5	24
+R	iron-ore	-57.5	-34.5	183
+R	iron-ore	-56.5	-34.5	123
+R	iron-ore	-55.5	-34.5	73
+R	iron-ore	-54.5	-34.5	49
+R	iron-ore	-53.5	-34.5	28
+R	copper-ore	-43.5	-35.5	14
+R	copper-ore	-42.5	-35.5	237
+R	copper-ore	-41.5	-35.5	464
+R	copper-ore	-40.5	-35.5	690
+R	copper-ore	-41.5	-34.5	239
+R	copper-ore	-40.5	-34.5	532
+R	copper-ore	-39.5	-35.5	901
+R	copper-ore	-38.5	-35.5	1089
+R	copper-ore	-39.5	-34.5	808
+R	copper-ore	-38.5	-34.5	1059
+R	copper-ore	-37.5	-35.5	1248
+R	copper-ore	-36.5	-35.5	1377
+R	copper-ore	-37.5	-34.5	1260
+R	copper-ore	-36.5	-34.5	1397
+R	copper-ore	-35.5	-35.5	1500
+R	copper-ore	-34.5	-35.5	1642
+R	copper-ore	-35.5	-34.5	1492
+R	copper-ore	-34.5	-34.5	1575
+R	copper-ore	-33.5	-35.5	1801
+R	copper-ore	-32.5	-35.5	1947
+R	copper-ore	-33.5	-34.5	1670
+R	copper-ore	-32.5	-34.5	1788
+R	copper-ore	-31.5	-35.5	2034
+R	copper-ore	-30.5	-35.5	2024
+R	copper-ore	-31.5	-34.5	1883
+R	copper-ore	-30.5	-34.5	1890
+R	copper-ore	-29.5	-35.5	1903
+R	copper-ore	-28.5	-35.5	1699
+R	copper-ore	-29.5	-34.5	1800
+R	copper-ore	-28.5	-34.5	1623
+R	copper-ore	-27.5	-35.5	1441
+R	copper-ore	-26.5	-35.5	1169
+R	copper-ore	-27.5	-34.5	1382
+R	copper-ore	-26.5	-34.5	1110
+R	copper-ore	-25.5	-35.5	926
+R	copper-ore	-24.5	-35.5	719
+R	copper-ore	-25.5	-34.5	843
+R	copper-ore	-24.5	-34.5	586
+R	copper-ore	-23.5	-35.5	495
+R	copper-ore	-22.5	-35.5	255
+R	copper-ore	-23.5	-34.5	321
+R	copper-ore	-22.5	-34.5	46
+R	copper-ore	-21.5	-35.5	15
+R	iron-ore	-68.5	-33.5	120
+R	iron-ore	-69.5	-32.5	61
+R	iron-ore	-68.5	-32.5	223
+R	iron-ore	-67.5	-33.5	262
+R	iron-ore	-66.5	-33.5	366
+R	iron-ore	-67.5	-32.5	379
+R	iron-ore	-66.5	-32.5	493
+R	iron-ore	-65.5	-33.5	415
+R	iron-ore	-64.5	-33.5	415
+R	iron-ore	-65.5	-32.5	546
+R	iron-ore	-64.5	-32.5	543
+R	iron-ore	-63.5	-33.5	390
+R	iron-ore	-62.5	-33.5	367
+R	iron-ore	-63.5	-32.5	506
+R	iron-ore	-62.5	-32.5	464
+R	iron-ore	-61.5	-33.5	349
+R	iron-ore	-60.5	-33.5	340
+R	iron-ore	-61.5	-32.5	429
+R	iron-ore	-60.5	-32.5	416
+R	iron-ore	-59.5	-33.5	336
+R	iron-ore	-58.5	-33.5	331
+R	iron-ore	-59.5	-32.5	428
+R	iron-ore	-58.5	-32.5	458
+R	iron-ore	-57.5	-33.5	316
+R	iron-ore	-56.5	-33.5	279
+R	iron-ore	-57.5	-32.5	480
+R	iron-ore	-56.5	-32.5	470
+R	iron-ore	-55.5	-33.5	228
+R	iron-ore	-54.5	-33.5	187
+R	iron-ore	-55.5	-32.5	424
+R	iron-ore	-54.5	-32.5	371
+R	iron-ore	-53.5	-33.5	145
+R	iron-ore	-52.5	-33.5	85
+R	iron-ore	-53.5	-32.5	313
+R	iron-ore	-52.5	-32.5	240
+R	iron-ore	-51.5	-32.5	145
+R	iron-ore	-50.5	-32.5	29
+R	copper-ore	-41.5	-33.5	21
+R	copper-ore	-40.5	-33.5	351
+R	copper-ore	-40.5	-32.5	171
+R	copper-ore	-39.5	-33.5	677
+R	copper-ore	-38.5	-33.5	978
+R	copper-ore	-39.5	-32.5	522
+R	copper-ore	-38.5	-32.5	849
+R	copper-ore	-37.5	-33.5	1205
+R	copper-ore	-36.5	-33.5	1341
+R	copper-ore	-37.5	-32.5	1085
+R	copper-ore	-36.5	-32.5	1209
+R	copper-ore	-35.5	-33.5	1403
+R	copper-ore	-34.5	-33.5	1430
+R	copper-ore	-35.5	-32.5	1242
+R	copper-ore	-34.5	-32.5	1232
+R	copper-ore	-33.5	-33.5	1472
+R	copper-ore	-32.5	-33.5	1557
+R	copper-ore	-33.5	-32.5	1235
+R	copper-ore	-32.5	-32.5	1290
+R	copper-ore	-31.5	-33.5	1652
+R	copper-ore	-30.5	-33.5	1685
+R	copper-ore	-31.5	-32.5	1381
+R	copper-ore	-30.5	-32.5	1444
+R	copper-ore	-29.5	-33.5	1649
+R	copper-ore	-28.5	-33.5	1534
+R	copper-ore	-29.5	-32.5	1469
+R	copper-ore	-28.5	-32.5	1433
+R	copper-ore	-27.5	-33.5	1338
+R	copper-ore	-26.5	-33.5	1082
+R	copper-ore	-27.5	-32.5	1305
+R	copper-ore	-26.5	-32.5	1072
+R	copper-ore	-25.5	-33.5	785
+R	copper-ore	-24.5	-33.5	476
+R	copper-ore	-25.5	-32.5	764
+R	copper-ore	-24.5	-32.5	425
+R	copper-ore	-23.5	-33.5	171
+R	copper-ore	-23.5	-32.5	93
+R	iron-ore	-72.5	-30.5	40
+R	iron-ore	-70.5	-31.5	72
+R	iron-ore	-71.5	-30.5	131
+R	iron-ore	-70.5	-30.5	215
+R	iron-ore	-69.5	-31.5	201
+R	iron-ore	-68.5	-31.5	355
+R	iron-ore	-69.5	-30.5	328
+R	iron-ore	-68.5	-30.5	463
+R	iron-ore	-67.5	-31.5	498
+R	iron-ore	-66.5	-31.5	602
+R	iron-ore	-67.5	-30.5	590
+R	iron-ore	-66.5	-30.5	683
+R	iron-ore	-65.5	-31.5	651
+R	iron-ore	-64.5	-31.5	649
+R	iron-ore	-65.5	-30.5	734
+R	iron-ore	-64.5	-30.5	746
+R	iron-ore	-63.5	-31.5	616
+R	iron-ore	-62.5	-31.5	573
+R	iron-ore	-63.5	-30.5	728
+R	iron-ore	-62.5	-30.5	699
+R	iron-ore	-61.5	-31.5	543
+R	iron-ore	-60.5	-31.5	541
+R	iron-ore	-61.5	-30.5	682
+R	iron-ore	-60.5	-30.5	698
+R	iron-ore	-59.5	-31.5	571
+R	iron-ore	-58.5	-31.5	621
+R	iron-ore	-59.5	-30.5	748
+R	iron-ore	-58.5	-30.5	813
+R	iron-ore	-57.5	-31.5	665
+R	iron-ore	-56.5	-31.5	672
+R	iron-ore	-57.5	-30.5	864
+R	iron-ore	-56.5	-30.5	875
+R	iron-ore	-55.5	-31.5	632
+R	iron-ore	-54.5	-31.5	571
+R	iron-ore	-55.5	-30.5	834
+R	iron-ore	-54.5	-30.5	765
+R	iron-ore	-53.5	-31.5	501
+R	iron-ore	-52.5	-31.5	419
+R	iron-ore	-53.5	-30.5	682
+R	iron-ore	-52.5	-30.5	589
+R	iron-ore	-51.5	-31.5	321
+R	iron-ore	-50.5	-31.5	205
+R	iron-ore	-51.5	-30.5	485
+R	iron-ore	-50.5	-30.5	370
+R	iron-ore	-49.5	-31.5	76
+R	iron-ore	-49.5	-30.5	245
+R	iron-ore	-48.5	-30.5	118
+R	copper-ore	-40.5	-31.5	10
+R	copper-ore	-39.5	-31.5	358
+R	copper-ore	-38.5	-31.5	687
+R	copper-ore	-39.5	-30.5	176
+R	copper-ore	-38.5	-30.5	494
+R	copper-ore	-37.5	-31.5	917
+R	copper-ore	-36.5	-31.5	1026
+R	copper-ore	-37.5	-30.5	720
+R	copper-ore	-36.5	-30.5	820
+R	copper-ore	-35.5	-31.5	1037
+R	copper-ore	-34.5	-31.5	1003
+R	copper-ore	-35.5	-30.5	816
+R	copper-ore	-34.5	-30.5	764
+R	copper-ore	-33.5	-31.5	982
+R	copper-ore	-32.5	-31.5	1018
+R	copper-ore	-33.5	-30.5	733
+R	copper-ore	-32.5	-30.5	765
+R	copper-ore	-31.5	-31.5	1107
+R	copper-ore	-30.5	-31.5	1193
+R	copper-ore	-31.5	-30.5	853
+R	copper-ore	-30.5	-30.5	940
+R	copper-ore	-29.5	-31.5	1264
+R	copper-ore	-28.5	-31.5	1288
+R	copper-ore	-29.5	-30.5	1027
+R	copper-ore	-28.5	-30.5	1083
+R	copper-ore	-27.5	-31.5	1219
+R	copper-ore	-26.5	-31.5	1036
+R	copper-ore	-27.5	-30.5	1064
+R	copper-ore	-26.5	-30.5	937
+R	copper-ore	-25.5	-31.5	756
+R	copper-ore	-24.5	-31.5	426
+R	copper-ore	-25.5	-30.5	712
+R	copper-ore	-24.5	-30.5	423
+R	copper-ore	-23.5	-31.5	88
+R	copper-ore	-23.5	-30.5	105
+R	iron-ore	-73.5	-29.5	31
+R	iron-ore	-72.5	-29.5	155
+R	iron-ore	-73.5	-28.5	111
+R	iron-ore	-72.5	-28.5	210
+R	iron-ore	-71.5	-29.5	234
+R	iron-ore	-70.5	-29.5	300
+R	iron-ore	-71.5	-28.5	269
+R	iron-ore	-70.5	-28.5	310
+R	iron-ore	-69.5	-29.5	389
+R	iron-ore	-68.5	-29.5	507
+R	iron-ore	-69.5	-28.5	367
+R	iron-ore	-68.5	-28.5	468
+R	iron-ore	-67.5	-29.5	629
+R	iron-ore	-66.5	-29.5	734
+R	iron-ore	-67.5	-28.5	606
+R	iron-ore	-66.5	-28.5	748
+R	iron-ore	-65.5	-29.5	808
+R	iron-ore	-64.5	-29.5	851
+R	iron-ore	-65.5	-28.5	863
+R	iron-ore	-64.5	-28.5	945
+R	iron-ore	-63.5	-29.5	863
+R	iron-ore	-62.5	-29.5	854
+R	iron-ore	-63.5	-28.5	991
+R	iron-ore	-62.5	-28.5	1007
+R	iron-ore	-61.5	-29.5	852
+R	iron-ore	-60.5	-29.5	880
+R	iron-ore	-61.5	-28.5	1023
+R	iron-ore	-60.5	-28.5	1062
+R	iron-ore	-59.5	-29.5	934
+R	iron-ore	-58.5	-29.5	996
+R	iron-ore	-59.5	-28.5	1112
+R	iron-ore	-58.5	-28.5	1136
+R	iron-ore	-57.5	-29.5	1042
+R	iron-ore	-56.5	-29.5	1050
+R	iron-ore	-57.5	-28.5	1156
+R	iron-ore	-56.5	-28.5	1159
+R	iron-ore	-55.5	-29.5	1010
+R	iron-ore	-54.5	-29.5	935
+R	iron-ore	-55.5	-28.5	1128
+R	iron-ore	-54.5	-28.5	1057
+R	iron-ore	-53.5	-29.5	837
+R	iron-ore	-52.5	-29.5	725
+R	iron-ore	-53.5	-28.5	949
+R	iron-ore	-52.5	-28.5	811
+R	iron-ore	-51.5	-29.5	602
+R	iron-ore	-50.5	-29.5	475
+R	iron-ore	-51.5	-28.5	650
+R	iron-ore	-50.5	-28.5	494
+R	iron-ore	-49.5	-29.5	351
+R	iron-ore	-48.5	-29.5	236
+R	iron-ore	-49.5	-28.5	371
+R	iron-ore	-48.5	-28.5	276
+R	iron-ore	-47.5	-29.5	123
+R	iron-ore	-47.5	-28.5	184
+R	iron-ore	-46.5	-28.5	76
+R	copper-ore	-38.5	-29.5	244
+R	copper-ore	-37.5	-29.5	475
+R	copper-ore	-36.5	-29.5	590
+R	copper-ore	-37.5	-28.5	198
+R	copper-ore	-36.5	-28.5	347
+R	copper-ore	-35.5	-29.5	604
+R	copper-ore	-34.5	-29.5	572
+R	copper-ore	-35.5	-28.5	421
+R	copper-ore	-34.5	-28.5	450
+R	copper-ore	-33.5	-29.5	557
+R	copper-ore	-32.5	-29.5	600
+R	copper-ore	-33.5	-28.5	475
+R	copper-ore	-32.5	-28.5	534
+R	copper-ore	-31.5	-29.5	685
+R	copper-ore	-30.5	-29.5	756
+R	copper-ore	-31.5	-28.5	609
+R	copper-ore	-30.5	-28.5	654
+R	copper-ore	-29.5	-29.5	821
+R	copper-ore	-28.5	-29.5	867
+R	copper-ore	-29.5	-28.5	676
+R	copper-ore	-28.5	-28.5	693
+R	copper-ore	-27.5	-29.5	868
+R	copper-ore	-26.5	-29.5	802
+R	copper-ore	-27.5	-28.5	698
+R	copper-ore	-26.5	-28.5	667
+R	copper-ore	-25.5	-29.5	653
+R	copper-ore	-24.5	-29.5	425
+R	copper-ore	-25.5	-28.5	576
+R	copper-ore	-24.5	-28.5	407
+R	copper-ore	-23.5	-29.5	141
+R	copper-ore	-23.5	-28.5	160
+R	iron-ore	-76.5	-26.5	20
+R	iron-ore	-74.5	-27.5	66
+R	iron-ore	-75.5	-26.5	85
+R	iron-ore	-74.5	-26.5	136
+R	iron-ore	-73.5	-27.5	149
+R	iron-ore	-72.5	-27.5	210
+R	iron-ore	-73.5	-26.5	164
+R	iron-ore	-72.5	-26.5	180
+R	iron-ore	-71.5	-27.5	242
+R	iron-ore	-70.5	-27.5	257
+R	iron-ore	-71.5	-26.5	181
+R	iron-ore	-70.5	-26.5	171
+R	iron-ore	-69.5	-27.5	285
+R	iron-ore	-68.5	-27.5	373
+R	iron-ore	-69.5	-26.5	184
+R	iron-ore	-68.5	-26.5	259
+R	iron-ore	-67.5	-27.5	525
+R	iron-ore	-66.5	-27.5	706
+R	iron-ore	-67.5	-26.5	413
+R	iron-ore	-66.5	-26.5	617
+R	iron-ore	-65.5	-27.5	872
+R	iron-ore	-64.5	-27.5	993
+R	iron-ore	-65.5	-26.5	821
+R	iron-ore	-64.5	-26.5	972
+R	iron-ore	-63.5	-27.5	1069
+R	iron-ore	-62.5	-27.5	1111
+R	iron-ore	-63.5	-26.5	1068
+R	iron-ore	-62.5	-26.5	1130
+R	iron-ore	-61.5	-27.5	1140
+R	iron-ore	-60.5	-27.5	1178
+R	iron-ore	-61.5	-26.5	1159
+R	iron-ore	-60.5	-26.5	1163
+R	iron-ore	-59.5	-27.5	1254
+R	iron-ore	-58.5	-27.5	1192
+R	iron-ore	-59.5	-26.5	1154
+R	iron-ore	-58.5	-26.5	1117
+R	iron-ore	-57.5	-27.5	1175
+R	iron-ore	-56.5	-27.5	1176
+R	iron-ore	-57.5	-26.5	1096
+R	iron-ore	-56.5	-26.5	1106
+R	iron-ore	-55.5	-27.5	1163
+R	iron-ore	-54.5	-27.5	1110
+R	iron-ore	-55.5	-26.5	1117
+R	iron-ore	-54.5	-26.5	1092
+R	iron-ore	-53.5	-27.5	1001
+R	iron-ore	-52.5	-27.5	833
+R	iron-ore	-53.5	-26.5	991
+R	iron-ore	-52.5	-26.5	807
+R	iron-ore	-51.5	-27.5	635
+R	iron-ore	-50.5	-27.5	452
+R	iron-ore	-51.5	-26.5	588
+R	iron-ore	-50.5	-26.5	390
+R	iron-ore	-49.5	-27.5	323
+R	iron-ore	-48.5	-27.5	248
+R	iron-ore	-49.5	-26.5	253
+R	iron-ore	-48.5	-26.5	183
+R	iron-ore	-47.5	-27.5	182
+R	iron-ore	-46.5	-27.5	101
+R	iron-ore	-47.5	-26.5	143
+R	iron-ore	-46.5	-26.5	91
+R	iron-ore	-45.5	-26.5	3
+R	copper-ore	-36.5	-27.5	130
+R	copper-ore	-35.5	-27.5	269
+R	copper-ore	-34.5	-27.5	366
+R	copper-ore	-35.5	-26.5	134
+R	copper-ore	-34.5	-26.5	280
+R	copper-ore	-33.5	-27.5	443
+R	copper-ore	-32.5	-27.5	517
+R	copper-ore	-33.5	-26.5	397
+R	copper-ore	-32.5	-26.5	476
+R	copper-ore	-31.5	-27.5	575
+R	copper-ore	-30.5	-27.5	597
+R	copper-ore	-31.5	-26.5	517
+R	copper-ore	-30.5	-26.5	519
+R	copper-ore	-29.5	-27.5	579
+R	copper-ore	-28.5	-27.5	565
+R	copper-ore	-29.5	-26.5	486
+R	copper-ore	-28.5	-26.5	442
+R	copper-ore	-27.5	-27.5	555
+R	copper-ore	-26.5	-27.5	526
+R	copper-ore	-27.5	-26.5	400
+R	copper-ore	-26.5	-26.5	347
+R	copper-ore	-25.5	-27.5	453
+R	copper-ore	-24.5	-27.5	320
+R	copper-ore	-25.5	-26.5	263
+R	copper-ore	-24.5	-26.5	135
+R	copper-ore	-23.5	-27.5	105
+R	iron-ore	-77.5	-25.5	4
+R	iron-ore	-76.5	-25.5	102
+R	iron-ore	-76.5	-24.5	129
+R	iron-ore	-75.5	-25.5	166
+R	iron-ore	-74.5	-25.5	190
+R	iron-ore	-75.5	-24.5	215
+R	iron-ore	-74.5	-24.5	239
+R	iron-ore	-73.5	-25.5	180
+R	iron-ore	-72.5	-25.5	155
+R	iron-ore	-73.5	-24.5	212
+R	iron-ore	-72.5	-24.5	161
+R	iron-ore	-71.5	-25.5	125
+R	iron-ore	-70.5	-25.5	94
+R	iron-ore	-71.5	-24.5	109
+R	iron-ore	-70.5	-24.5	63
+R	iron-ore	-69.5	-25.5	98
+R	iron-ore	-68.5	-25.5	165
+R	iron-ore	-69.5	-24.5	54
+R	iron-ore	-68.5	-24.5	110
+R	iron-ore	-67.5	-25.5	309
+R	iron-ore	-66.5	-25.5	511
+R	iron-ore	-67.5	-24.5	235
+R	iron-ore	-66.5	-24.5	408
+R	iron-ore	-65.5	-25.5	718
+R	iron-ore	-64.5	-25.5	880
+R	iron-ore	-65.5	-24.5	591
+R	iron-ore	-64.5	-24.5	743
+R	iron-ore	-63.5	-25.5	986
+R	iron-ore	-62.5	-25.5	1058
+R	iron-ore	-63.5	-24.5	847
+R	iron-ore	-62.5	-24.5	919
+R	iron-ore	-61.5	-25.5	1081
+R	iron-ore	-60.5	-25.5	1060
+R	iron-ore	-61.5	-24.5	938
+R	iron-ore	-60.5	-24.5	911
+R	iron-ore	-59.5	-25.5	1016
+R	iron-ore	-58.5	-25.5	974
+R	iron-ore	-59.5	-24.5	864
+R	iron-ore	-58.5	-24.5	827
+R	iron-ore	-57.5	-25.5	962
+R	iron-ore	-56.5	-25.5	985
+R	iron-ore	-57.5	-24.5	824
+R	iron-ore	-56.5	-24.5	861
+R	iron-ore	-55.5	-25.5	1021
+R	iron-ore	-54.5	-25.5	1025
+R	iron-ore	-55.5	-24.5	915
+R	iron-ore	-54.5	-24.5	944
+R	iron-ore	-53.5	-25.5	944
+R	iron-ore	-52.5	-25.5	771
+R	iron-ore	-53.5	-24.5	889
+R	iron-ore	-52.5	-24.5	745
+R	iron-ore	-51.5	-25.5	552
+R	iron-ore	-50.5	-25.5	348
+R	iron-ore	-51.5	-24.5	547
+R	iron-ore	-50.5	-24.5	344
+R	iron-ore	-49.5	-25.5	200
+R	iron-ore	-48.5	-25.5	125
+R	iron-ore	-49.5	-24.5	188
+R	iron-ore	-48.5	-24.5	111
+R	iron-ore	-47.5	-25.5	103
+R	iron-ore	-46.5	-25.5	79
+R	iron-ore	-47.5	-24.5	99
+R	iron-ore	-46.5	-24.5	95
+R	iron-ore	-45.5	-25.5	17
+R	iron-ore	-45.5	-24.5	58
+R	copper-ore	-34.5	-25.5	152
+R	copper-ore	-33.5	-25.5	274
+R	copper-ore	-32.5	-25.5	348
+R	copper-ore	-33.5	-24.5	47
+R	copper-ore	-32.5	-24.5	104
+R	copper-ore	-31.5	-25.5	377
+R	copper-ore	-30.5	-25.5	366
+R	copper-ore	-31.5	-24.5	122
+R	copper-ore	-30.5	-24.5	107
+R	copper-ore	-29.5	-25.5	331
+R	copper-ore	-28.5	-25.5	274
+R	copper-ore	-29.5	-24.5	72
+R	copper-ore	-28.5	-24.5	16
+R	copper-ore	-27.5	-25.5	199
+R	copper-ore	-26.5	-25.5	109
+R	iron-ore	-76.5	-23.5	100
+R	iron-ore	-76.5	-22.5	29
+R	iron-ore	-75.5	-23.5	216
+R	iron-ore	-74.5	-23.5	265
+R	iron-ore	-75.5	-22.5	171
+R	iron-ore	-74.5	-22.5	248
+R	iron-ore	-73.5	-23.5	250
+R	iron-ore	-72.5	-23.5	198
+R	iron-ore	-73.5	-22.5	254
+R	iron-ore	-72.5	-22.5	215
+R	iron-ore	-71.5	-23.5	137
+R	iron-ore	-70.5	-23.5	82
+R	iron-ore	-71.5	-22.5	160
+R	iron-ore	-70.5	-22.5	108
+R	iron-ore	-69.5	-23.5	58
+R	iron-ore	-68.5	-23.5	86
+R	iron-ore	-69.5	-22.5	75
+R	iron-ore	-68.5	-22.5	81
+R	iron-ore	-67.5	-23.5	175
+R	iron-ore	-66.5	-23.5	311
+R	iron-ore	-67.5	-22.5	134
+R	iron-ore	-66.5	-22.5	227
+R	iron-ore	-65.5	-23.5	461
+R	iron-ore	-64.5	-23.5	590
+R	iron-ore	-65.5	-22.5	335
+R	iron-ore	-64.5	-22.5	431
+R	iron-ore	-63.5	-23.5	682
+R	iron-ore	-62.5	-23.5	750
+R	iron-ore	-63.5	-22.5	507
+R	iron-ore	-62.5	-22.5	576
+R	iron-ore	-61.5	-23.5	770
+R	iron-ore	-60.5	-23.5	749
+R	iron-ore	-61.5	-22.5	609
+R	iron-ore	-60.5	-22.5	605
+R	iron-ore	-59.5	-23.5	714
+R	iron-ore	-58.5	-23.5	695
+R	iron-ore	-59.5	-22.5	588
+R	iron-ore	-58.5	-22.5	586
+R	iron-ore	-57.5	-23.5	710
+R	iron-ore	-56.5	-23.5	760
+R	iron-ore	-57.5	-22.5	614
+R	iron-ore	-56.5	-22.5	672
+R	iron-ore	-55.5	-23.5	828
+R	iron-ore	-54.5	-23.5	874
+R	iron-ore	-55.5	-22.5	745
+R	iron-ore	-54.5	-22.5	800
+R	iron-ore	-53.5	-23.5	840
+R	iron-ore	-52.5	-23.5	718
+R	iron-ore	-53.5	-22.5	781
+R	iron-ore	-52.5	-22.5	680
+R	iron-ore	-51.5	-23.5	541
+R	iron-ore	-50.5	-23.5	357
+R	iron-ore	-51.5	-22.5	527
+R	iron-ore	-50.5	-22.5	365
+R	iron-ore	-49.5	-23.5	213
+R	iron-ore	-48.5	-23.5	143
+R	iron-ore	-49.5	-22.5	238
+R	iron-ore	-48.5	-22.5	175
+R	iron-ore	-47.5	-23.5	137
+R	iron-ore	-46.5	-23.5	142
+R	iron-ore	-47.5	-22.5	172
+R	stone	-46.5	-22.5	186
+R	stone	-45.5	-23.5	140
+R	stone	-44.5	-23.5	290
+R	stone	-45.5	-22.5	435
+R	stone	-44.5	-22.5	608
+R	stone	-43.5	-23.5	350
+R	stone	-42.5	-23.5	338
+R	stone	-43.5	-22.5	699
+R	stone	-42.5	-22.5	722
+R	stone	-41.5	-23.5	295
+R	stone	-40.5	-23.5	265
+R	stone	-41.5	-22.5	714
+R	stone	-40.5	-22.5	708
+R	stone	-39.5	-23.5	265
+R	stone	-38.5	-23.5	253
+R	stone	-39.5	-22.5	710
+R	stone	-38.5	-22.5	676
+R	stone	-37.5	-23.5	211
+R	stone	-36.5	-23.5	142
+R	stone	-37.5	-22.5	587
+R	stone	-36.5	-22.5	448
+R	stone	-35.5	-23.5	50
+R	stone	-35.5	-22.5	272
+R	stone	-34.5	-22.5	78
+R	iron-ore	-75.5	-21.5	89
+R	iron-ore	-74.5	-21.5	174
+R	iron-ore	-74.5	-20.5	45
+R	iron-ore	-73.5	-21.5	192
+R	iron-ore	-72.5	-21.5	168
+R	iron-ore	-73.5	-20.5	71
+R	iron-ore	-72.5	-20.5	65
+R	iron-ore	-71.5	-21.5	129
+R	iron-ore	-70.5	-21.5	94
+R	iron-ore	-71.5	-20.5	51
+R	iron-ore	-70.5	-20.5	45
+R	iron-ore	-69.5	-21.5	76
+R	iron-ore	-68.5	-21.5	82
+R	iron-ore	-69.5	-20.5	55
+R	iron-ore	-68.5	-20.5	71
+R	iron-ore	-67.5	-21.5	112
+R	iron-ore	-66.5	-21.5	157
+R	iron-ore	-67.5	-20.5	81
+R	iron-ore	-66.5	-20.5	89
+R	iron-ore	-65.5	-21.5	212
+R	iron-ore	-64.5	-21.5	270
+R	iron-ore	-65.5	-20.5	104
+R	iron-ore	-64.5	-20.5	133
+R	iron-ore	-63.5	-21.5	333
+R	iron-ore	-62.5	-21.5	413
+R	iron-ore	-63.5	-20.5	193
+R	iron-ore	-62.5	-20.5	287
+R	iron-ore	-61.5	-21.5	473
+R	iron-ore	-60.5	-21.5	499
+R	iron-ore	-61.5	-20.5	381
+R	iron-ore	-60.5	-20.5	437
+R	iron-ore	-59.5	-21.5	503
+R	iron-ore	-58.5	-21.5	510
+R	iron-ore	-59.5	-20.5	454
+R	iron-ore	-58.5	-20.5	462
+R	iron-ore	-57.5	-21.5	541
+R	iron-ore	-56.5	-21.5	599
+R	iron-ore	-57.5	-20.5	489
+R	iron-ore	-56.5	-20.5	542
+R	iron-ore	-55.5	-21.5	672
+R	iron-ore	-54.5	-21.5	733
+R	iron-ore	-55.5	-20.5	615
+R	iron-ore	-54.5	-20.5	680
+R	iron-ore	-53.5	-21.5	729
+R	iron-ore	-52.5	-21.5	644
+R	iron-ore	-53.5	-20.5	691
+R	iron-ore	-52.5	-20.5	614
+R	iron-ore	-51.5	-21.5	502
+R	iron-ore	-50.5	-21.5	347
+R	iron-ore	-51.5	-20.5	461
+R	iron-ore	-50.5	-20.5	292
+R	iron-ore	-49.5	-21.5	226
+R	iron-ore	-48.5	-21.5	167
+R	iron-ore	-49.5	-20.5	169
+R	iron-ore	-48.5	-20.5	115
+R	iron-ore	-47.5	-21.5	162
+R	stone	-46.5	-21.5	399
+R	stone	-47.5	-20.5	239
+R	stone	-46.5	-20.5	542
+R	stone	-45.5	-21.5	658
+R	stone	-44.5	-21.5	855
+R	stone	-45.5	-20.5	809
+R	stone	-44.5	-20.5	1033
+R	stone	-43.5	-21.5	983
+R	stone	-42.5	-21.5	1057
+R	stone	-43.5	-20.5	1213
+R	stone	-42.5	-20.5	1342
+R	stone	-41.5	-21.5	1096
+R	stone	-40.5	-21.5	1119
+R	stone	-41.5	-20.5	1426
+R	stone	-40.5	-20.5	1469
+R	stone	-39.5	-21.5	1116
+R	stone	-38.5	-21.5	1051
+R	stone	-39.5	-20.5	1446
+R	stone	-38.5	-20.5	1340
+R	stone	-37.5	-21.5	917
+R	stone	-36.5	-21.5	720
+R	stone	-37.5	-20.5	1163
+R	stone	-36.5	-20.5	928
+R	stone	-35.5	-21.5	482
+R	stone	-34.5	-21.5	232
+R	stone	-35.5	-20.5	665
+R	stone	-34.5	-20.5	404
+R	stone	-33.5	-20.5	161
+R	iron-ore	-69.5	-19.5	23
+R	iron-ore	-68.5	-19.5	44
+R	iron-ore	-68.5	-18.5	15
+R	iron-ore	-67.5	-19.5	42
+R	iron-ore	-66.5	-19.5	32
+R	iron-ore	-67.5	-18.5	11
+R	iron-ore	-65.5	-19.5	28
+R	iron-ore	-64.5	-19.5	48
+R	iron-ore	-64.5	-18.5	26
+R	iron-ore	-63.5	-19.5	116
+R	iron-ore	-62.5	-19.5	224
+R	iron-ore	-63.5	-18.5	108
+R	iron-ore	-62.5	-18.5	226
+R	iron-ore	-61.5	-19.5	341
+R	iron-ore	-60.5	-19.5	411
+R	iron-ore	-61.5	-18.5	338
+R	iron-ore	-60.5	-18.5	402
+R	iron-ore	-59.5	-19.5	430
+R	iron-ore	-58.5	-19.5	430
+R	iron-ore	-59.5	-18.5	411
+R	iron-ore	-58.5	-18.5	395
+R	iron-ore	-57.5	-19.5	445
+R	iron-ore	-56.5	-19.5	494
+R	iron-ore	-57.5	-18.5	395
+R	iron-ore	-56.5	-18.5	442
+R	iron-ore	-55.5	-19.5	569
+R	iron-ore	-54.5	-19.5	638
+R	iron-ore	-55.5	-18.5	524
+R	iron-ore	-54.5	-18.5	598
+R	iron-ore	-53.5	-19.5	657
+R	iron-ore	-52.5	-19.5	574
+R	iron-ore	-53.5	-18.5	611
+R	iron-ore	-52.5	-18.5	522
+R	iron-ore	-51.5	-19.5	408
+R	iron-ore	-50.5	-19.5	224
+R	iron-ore	-51.5	-18.5	351
+R	iron-ore	-50.5	-18.5	161
+R	iron-ore	-49.5	-19.5	91
+R	iron-ore	-48.5	-19.5	37
+R	iron-ore	-49.5	-18.5	19
+R	stone	-48.5	-18.5	90
+R	stone	-47.5	-19.5	332
+R	stone	-46.5	-19.5	644
+R	stone	-47.5	-18.5	410
+R	stone	-46.5	-18.5	737
+R	stone	-45.5	-19.5	927
+R	stone	-44.5	-19.5	1189
+R	stone	-45.5	-18.5	1056
+R	stone	-44.5	-18.5	1359
+R	stone	-43.5	-19.5	1417
+R	stone	-42.5	-19.5	1591
+R	stone	-43.5	-18.5	1625
+R	stone	-42.5	-18.5	1828
+R	stone	-41.5	-19.5	1705
+R	stone	-40.5	-19.5	1747
+R	stone	-41.5	-18.5	1949
+R	stone	-40.5	-18.5	1960
+R	stone	-39.5	-19.5	1684
+R	stone	-38.5	-19.5	1527
+R	stone	-39.5	-18.5	1845
+R	stone	-38.5	-18.5	1629
+R	stone	-37.5	-19.5	1311
+R	stone	-36.5	-19.5	1056
+R	stone	-37.5	-18.5	1365
+R	stone	-36.5	-18.5	1097
+R	stone	-35.5	-19.5	796
+R	stone	-34.5	-19.5	560
+R	stone	-35.5	-18.5	860
+R	stone	-34.5	-18.5	670
+R	stone	-33.5	-19.5	352
+R	stone	-32.5	-19.5	163
+R	stone	-33.5	-18.5	517
+R	stone	-32.5	-18.5	363
+R	stone	-31.5	-18.5	198
+R	stone	-30.5	-18.5	25
+R	iron-ore	-69.5	-16.5	17
+R	iron-ore	-68.5	-16.5	14
+R	iron-ore	-64.5	-17.5	48
+R	iron-ore	-65.5	-16.5	11
+R	iron-ore	-64.5	-16.5	82
+R	iron-ore	-63.5	-17.5	147
+R	iron-ore	-62.5	-17.5	267
+R	iron-ore	-63.5	-16.5	192
+R	iron-ore	-62.5	-16.5	306
+R	iron-ore	-61.5	-17.5	354
+R	iron-ore	-60.5	-17.5	386
+R	iron-ore	-61.5	-16.5	363
+R	iron-ore	-60.5	-16.5	353
+R	iron-ore	-59.5	-17.5	370
+R	iron-ore	-58.5	-17.5	335
+R	iron-ore	-59.5	-16.5	301
+R	iron-ore	-58.5	-16.5	250
+R	iron-ore	-57.5	-17.5	327
+R	iron-ore	-56.5	-17.5	375
+R	iron-ore	-57.5	-16.5	236
+R	iron-ore	-56.5	-16.5	282
+R	iron-ore	-55.5	-17.5	464
+R	iron-ore	-54.5	-17.5	543
+R	iron-ore	-55.5	-16.5	377
+R	iron-ore	-54.5	-16.5	461
+R	iron-ore	-53.5	-17.5	548
+R	iron-ore	-52.5	-17.5	457
+R	iron-ore	-53.5	-16.5	468
+R	iron-ore	-52.5	-16.5	383
+R	iron-ore	-51.5	-17.5	293
+R	iron-ore	-50.5	-17.5	109
+R	iron-ore	-51.5	-16.5	232
+R	iron-ore	-50.5	-16.5	64
+R	stone	-48.5	-17.5	167
+R	stone	-49.5	-16.5	12
+R	stone	-48.5	-16.5	258
+R	stone	-47.5	-17.5	496
+R	stone	-46.5	-17.5	846
+R	stone	-47.5	-16.5	599
+R	stone	-46.5	-16.5	971
+R	stone	-45.5	-17.5	1208
+R	stone	-44.5	-17.5	1556
+R	stone	-45.5	-16.5	1366
+R	stone	-44.5	-16.5	1748
+R	stone	-43.5	-17.5	1851
+R	stone	-42.5	-17.5	2067
+R	stone	-43.5	-16.5	2063
+R	stone	-42.5	-16.5	2276
+R	stone	-41.5	-17.5	2174
+R	stone	-40.5	-17.5	2142
+R	stone	-41.5	-16.5	2380
+R	stone	-40.5	-16.5	2338
+R	stone	-39.5	-17.5	1966
+R	stone	-38.5	-17.5	1684
+R	stone	-39.5	-16.5	2082
+R	stone	-38.5	-16.5	1723
+R	stone	-37.5	-17.5	1364
+R	stone	-36.5	-17.5	1075
+R	stone	-37.5	-16.5	1353
+R	stone	-36.5	-16.5	1034
+R	stone	-35.5	-17.5	857
+R	stone	-34.5	-17.5	712
+R	stone	-35.5	-16.5	807
+R	stone	-34.5	-16.5	669
+R	stone	-33.5	-17.5	602
+R	stone	-32.5	-17.5	484
+R	stone	-33.5	-16.5	580
+R	stone	-32.5	-16.5	487
+R	stone	-31.5	-17.5	339
+R	stone	-30.5	-17.5	170
+R	stone	-31.5	-16.5	358
+R	stone	-30.5	-16.5	193
+R	iron-ore	-70.5	-15.5	52
+R	iron-ore	-71.5	-14.5	47
+R	iron-ore	-70.5	-14.5	113
+R	iron-ore	-69.5	-15.5	76
+R	iron-ore	-68.5	-15.5	57
+R	iron-ore	-69.5	-14.5	130
+R	iron-ore	-68.5	-14.5	101
+R	iron-ore	-67.5	-15.5	22
+R	iron-ore	-66.5	-15.5	4
+R	iron-ore	-67.5	-14.5	56
+R	iron-ore	-66.5	-14.5	28
+R	iron-ore	-65.5	-15.5	27
+R	iron-ore	-64.5	-15.5	102
+R	iron-ore	-65.5	-14.5	41
+R	iron-ore	-64.5	-14.5	106
+R	iron-ore	-63.5	-15.5	214
+R	iron-ore	-62.5	-15.5	317
+R	iron-ore	-63.5	-14.5	208
+R	iron-ore	-62.5	-14.5	300
+R	iron-ore	-61.5	-15.5	351
+R	iron-ore	-60.5	-15.5	311
+R	iron-ore	-61.5	-14.5	321
+R	iron-ore	-60.5	-14.5	263
+R	iron-ore	-59.5	-15.5	231
+R	iron-ore	-58.5	-15.5	155
+R	iron-ore	-59.5	-14.5	160
+R	iron-ore	-58.5	-14.5	63
+R	iron-ore	-57.5	-15.5	126
+R	iron-ore	-56.5	-15.5	166
+R	iron-ore	-57.5	-14.5	19
+R	iron-ore	-56.5	-14.5	51
+R	iron-ore	-55.5	-15.5	262
+R	iron-ore	-54.5	-15.5	350
+R	iron-ore	-55.5	-14.5	140
+R	iron-ore	-54.5	-14.5	224
+R	iron-ore	-53.5	-15.5	366
+R	iron-ore	-52.5	-15.5	295
+R	iron-ore	-53.5	-14.5	244
+R	iron-ore	-52.5	-14.5	190
+R	iron-ore	-51.5	-15.5	165
+R	iron-ore	-50.5	-15.5	17
+R	iron-ore	-51.5	-14.5	82
+R	stone	-49.5	-15.5	88
+R	stone	-48.5	-15.5	351
+R	stone	-49.5	-14.5	131
+R	stone	-48.5	-14.5	410
+R	stone	-47.5	-15.5	704
+R	stone	-46.5	-15.5	1085
+R	stone	-47.5	-14.5	763
+R	stone	-46.5	-14.5	1131
+R	stone	-45.5	-15.5	1485
+R	stone	-44.5	-15.5	1863
+R	stone	-45.5	-14.5	1508
+R	stone	-44.5	-14.5	1855
+R	stone	-43.5	-15.5	2167
+R	stone	-42.5	-15.5	2369
+R	stone	-43.5	-14.5	2121
+R	stone	-42.5	-14.5	2283
+R	stone	-41.5	-15.5	2485
+R	stone	-40.5	-15.5	2558
+R	stone	-41.5	-14.5	2339
+R	stone	-40.5	-14.5	2263
+R	stone	-39.5	-15.5	2142
+R	stone	-38.5	-15.5	1732
+R	stone	-39.5	-14.5	1996
+R	stone	-38.5	-14.5	1642
+R	stone	-37.5	-15.5	1335
+R	stone	-36.5	-15.5	991
+R	stone	-37.5	-14.5	1274
+R	stone	-36.5	-14.5	939
+R	stone	-35.5	-15.5	737
+R	stone	-34.5	-15.5	576
+R	stone	-35.5	-14.5	675
+R	stone	-34.5	-14.5	492
+R	stone	-33.5	-15.5	477
+R	stone	-32.5	-15.5	385
+R	stone	-33.5	-14.5	362
+R	stone	-32.5	-14.5	242
+R	stone	-31.5	-15.5	261
+R	stone	-30.5	-15.5	101
+R	stone	-31.5	-14.5	106
+R	iron-ore	-71.5	-13.5	58
+R	iron-ore	-70.5	-13.5	111
+R	iron-ore	-70.5	-12.5	27
+R	iron-ore	-69.5	-13.5	123
+R	iron-ore	-68.5	-13.5	98
+R	iron-ore	-69.5	-12.5	31
+R	iron-ore	-68.5	-12.5	6
+R	iron-ore	-67.5	-13.5	54
+R	iron-ore	-66.5	-13.5	12
+R	iron-ore	-65.5	-13.5	4
+R	iron-ore	-64.5	-13.5	49
+R	iron-ore	-63.5	-13.5	133
+R	iron-ore	-62.5	-13.5	212
+R	iron-ore	-62.5	-12.5	48
+R	iron-ore	-61.5	-13.5	231
+R	iron-ore	-60.5	-13.5	177
+R	iron-ore	-61.5	-12.5	72
+R	iron-ore	-60.5	-12.5	42
+R	iron-ore	-59.5	-13.5	79
+R	iron-ore	-55.5	-13.5	36
+R	iron-ore	-54.5	-13.5	99
+R	iron-ore	-53.5	-13.5	112
+R	iron-ore	-52.5	-13.5	64
+R	stone	-49.5	-13.5	119
+R	stone	-48.5	-13.5	400
+R	stone	-49.5	-12.5	51
+R	stone	-48.5	-12.5	317
+R	stone	-47.5	-13.5	732
+R	stone	-46.5	-13.5	1061
+R	stone	-47.5	-12.5	602
+R	stone	-46.5	-12.5	873
+R	stone	-45.5	-13.5	1390
+R	stone	-44.5	-13.5	1695
+R	stone	-45.5	-12.5	1136
+R	stone	-44.5	-12.5	1384
+R	stone	-43.5	-13.5	1921
+R	stone	-42.5	-13.5	2028
+R	stone	-43.5	-12.5	1568
+R	stone	-42.5	-12.5	1649
+R	stone	-41.5	-13.5	2018
+R	stone	-40.5	-13.5	1906
+R	stone	-41.5	-12.5	1621
+R	stone	-40.5	-12.5	1516
+R	stone	-39.5	-13.5	1701
+R	stone	-38.5	-13.5	1433
+R	stone	-39.5	-12.5	1354
+R	stone	-38.5	-12.5	1160
+R	stone	-37.5	-13.5	1144
+R	stone	-36.5	-13.5	867
+R	stone	-37.5	-12.5	960
+R	stone	-36.5	-12.5	753
+R	stone	-35.5	-13.5	624
+R	stone	-34.5	-13.5	413
+R	stone	-35.5	-12.5	537
+R	stone	-34.5	-12.5	316
+R	stone	-33.5	-13.5	230
+R	stone	-32.5	-13.5	63
+R	stone	-33.5	-12.5	91
+R	stone	-48.5	-11.5	175
+R	stone	-47.5	-11.5	396
+R	stone	-46.5	-11.5	600
+R	stone	-47.5	-10.5	151
+R	stone	-46.5	-10.5	289
+R	stone	-45.5	-11.5	791
+R	stone	-44.5	-11.5	975
+R	stone	-45.5	-10.5	422
+R	stone	-44.5	-10.5	559
+R	stone	-43.5	-11.5	1127
+R	stone	-42.5	-11.5	1216
+R	stone	-43.5	-10.5	699
+R	stone	-42.5	-10.5	818
+R	stone	-41.5	-11.5	1223
+R	stone	-40.5	-11.5	1150
+R	stone	-41.5	-10.5	881
+R	stone	-40.5	-10.5	851
+R	stone	-39.5	-11.5	1024
+R	stone	-38.5	-11.5	883
+R	stone	-39.5	-10.5	755
+R	stone	-38.5	-10.5	652
+R	stone	-37.5	-11.5	754
+R	stone	-36.5	-11.5	600
+R	stone	-37.5	-10.5	551
+R	stone	-36.5	-10.5	432
+R	stone	-35.5	-11.5	414
+R	stone	-34.5	-11.5	201
+R	stone	-35.5	-10.5	276
+R	stone	-34.5	-10.5	86
+R	coal	-48.5	-9.5	58
+R	coal	-49.5	-8.5	109
+R	coal	-48.5	-8.5	231
+R	coal	-47.5	-9.5	85
+R	coal	-46.5	-9.5	90
+R	coal	-47.5	-8.5	244
+R	coal	-46.5	-8.5	234
+R	coal	-45.5	-9.5	113
+R	stone	-44.5	-9.5	214
+R	coal	-45.5	-8.5	264
+R	coal	-44.5	-8.5	360
+R	stone	-43.5	-9.5	364
+R	stone	-42.5	-9.5	519
+R	coal	-43.5	-8.5	511
+R	coal	-42.5	-8.5	674
+R	stone	-41.5	-9.5	623
+R	stone	-40.5	-9.5	633
+R	coal	-41.5	-8.5	789
+R	coal	-40.5	-8.5	806
+R	stone	-39.5	-9.5	567
+R	stone	-38.5	-9.5	483
+R	coal	-39.5	-8.5	728
+R	coal	-38.5	-8.5	620
+R	stone	-37.5	-9.5	384
+R	stone	-36.5	-9.5	269
+R	coal	-37.5	-8.5	491
+R	coal	-36.5	-8.5	351
+R	stone	-35.5	-9.5	136
+R	coal	-35.5	-8.5	217
+R	coal	-34.5	-8.5	99
+R	coal	-50.5	-7.5	2
+R	coal	-50.5	-6.5	125
+R	coal	-49.5	-7.5	290
+R	coal	-48.5	-7.5	440
+R	coal	-49.5	-6.5	459
+R	coal	-48.5	-6.5	645
+R	coal	-47.5	-7.5	466
+R	coal	-46.5	-7.5	464
+R	coal	-47.5	-6.5	698
+R	coal	-46.5	-6.5	720
+R	coal	-45.5	-7.5	516
+R	coal	-44.5	-7.5	645
+R	coal	-45.5	-6.5	799
+R	coal	-44.5	-6.5	963
+R	coal	-43.5	-7.5	835
+R	coal	-42.5	-7.5	1040
+R	coal	-43.5	-6.5	1192
+R	coal	-42.5	-6.5	1435
+R	coal	-41.5	-7.5	1195
+R	coal	-40.5	-7.5	1241
+R	coal	-41.5	-6.5	1623
+R	coal	-40.5	-6.5	1690
+R	coal	-39.5	-7.5	1170
+R	coal	-38.5	-7.5	1044
+R	coal	-39.5	-6.5	1622
+R	coal	-38.5	-6.5	1477
+R	coal	-37.5	-7.5	885
+R	coal	-36.5	-7.5	715
+R	coal	-37.5	-6.5	1291
+R	coal	-36.5	-6.5	1096
+R	coal	-35.5	-7.5	561
+R	coal	-34.5	-7.5	435
+R	coal	-35.5	-6.5	923
+R	coal	-34.5	-6.5	782
+R	coal	-33.5	-7.5	332
+R	coal	-32.5	-7.5	234
+R	coal	-33.5	-6.5	666
+R	coal	-32.5	-6.5	555
+R	coal	-31.5	-7.5	123
+R	coal	-30.5	-7.5	13
+R	coal	-31.5	-6.5	430
+R	coal	-30.5	-6.5	295
+R	coal	-29.5	-6.5	185
+R	coal	-28.5	-6.5	74
+R	coal	-50.5	-5.5	248
+R	coal	-50.5	-4.5	390
+R	coal	-49.5	-5.5	620
+R	coal	-48.5	-5.5	834
+R	coal	-49.5	-4.5	769
+R	coal	-48.5	-4.5	989
+R	coal	-47.5	-5.5	914
+R	coal	-46.5	-5.5	961
+R	coal	-47.5	-4.5	1091
+R	coal	-46.5	-4.5	1161
+R	coal	-45.5	-5.5	1064
+R	coal	-44.5	-5.5	1263
+R	coal	-45.5	-4.5	1279
+R	coal	-44.5	-4.5	1514
+R	coal	-43.5	-5.5	1541
+R	coal	-42.5	-5.5	1836
+R	coal	-43.5	-4.5	1859
+R	coal	-42.5	-4.5	2217
+R	coal	-41.5	-5.5	2058
+R	coal	-40.5	-5.5	2135
+R	coal	-41.5	-4.5	2463
+R	coal	-40.5	-4.5	2527
+R	coal	-39.5	-5.5	2057
+R	coal	-38.5	-5.5	1884
+R	coal	-39.5	-4.5	2424
+R	coal	-38.5	-4.5	2210
+R	coal	-37.5	-5.5	1661
+R	coal	-36.5	-5.5	1433
+R	coal	-37.5	-4.5	1938
+R	coal	-36.5	-4.5	1668
+R	coal	-35.5	-5.5	1232
+R	coal	-34.5	-5.5	1062
+R	coal	-35.5	-4.5	1430
+R	coal	-34.5	-4.5	1224
+R	coal	-33.5	-5.5	911
+R	coal	-32.5	-5.5	765
+R	coal	-33.5	-4.5	1032
+R	coal	-32.5	-4.5	839
+R	coal	-31.5	-5.5	607
+R	coal	-30.5	-5.5	434
+R	coal	-31.5	-4.5	634
+R	coal	-30.5	-4.5	412
+R	coal	-29.5	-5.5	285
+R	coal	-28.5	-5.5	153
+R	coal	-29.5	-4.5	210
+R	coal	-28.5	-4.5	61
+R	coal	-27.5	-5.5	1
+R	coal	-51.5	-3.5	86
+R	coal	-50.5	-3.5	548
+R	coal	-51.5	-2.5	308
+R	coal	-50.5	-2.5	707
+R	coal	-49.5	-3.5	890
+R	coal	-48.5	-3.5	1098
+R	coal	-49.5	-2.5	983
+R	coal	-48.5	-2.5	1164
+R	coal	-47.5	-3.5	1217
+R	coal	-46.5	-3.5	1306
+R	coal	-47.5	-2.5	1288
+R	coal	-46.5	-2.5	1392
+R	coal	-45.5	-3.5	1441
+R	coal	-44.5	-3.5	1720
+R	coal	-45.5	-2.5	1566
+R	coal	-44.5	-2.5	1882
+R	coal	-43.5	-3.5	2121
+R	coal	-42.5	-3.5	2526
+R	coal	-43.5	-2.5	2316
+R	coal	-42.5	-2.5	2747
+R	coal	-41.5	-3.5	2788
+R	coal	-40.5	-3.5	2823
+R	coal	-41.5	-2.5	3013
+R	coal	-40.5	-2.5	3014
+R	coal	-39.5	-3.5	2676
+R	coal	-38.5	-3.5	2409
+R	coal	-39.5	-2.5	2799
+R	coal	-38.5	-2.5	2472
+R	coal	-37.5	-3.5	2086
+R	coal	-36.5	-3.5	1775
+R	coal	-37.5	-2.5	2113
+R	coal	-36.5	-2.5	1781
+R	coal	-35.5	-3.5	1506
+R	coal	-34.5	-3.5	1275
+R	coal	-35.5	-2.5	1503
+R	coal	-34.5	-2.5	1265
+R	coal	-33.5	-3.5	1054
+R	coal	-32.5	-3.5	812
+R	coal	-33.5	-2.5	1028
+R	coal	-32.5	-2.5	747
+R	coal	-31.5	-3.5	550
+R	coal	-30.5	-3.5	278
+R	coal	-31.5	-2.5	428
+R	coal	-30.5	-2.5	108
+R	coal	-29.5	-3.5	27
+R	coal	-52.5	-1.5	107
+R	coal	-52.5	-0.5	321
+R	coal	-51.5	-1.5	533
+R	coal	-50.5	-1.5	851
+R	coal	-51.5	-0.5	714
+R	coal	-50.5	-0.5	979
+R	coal	-49.5	-1.5	1062
+R	coal	-48.5	-1.5	1205
+R	coal	-49.5	-0.5	1134
+R	coal	-48.5	-0.5	1233
+R	coal	-47.5	-1.5	1318
+R	coal	-46.5	-1.5	1431
+R	coal	-47.5	-0.5	1325
+R	coal	-46.5	-0.5	1440
+R	coal	-45.5	-1.5	1644
+R	coal	-44.5	-1.5	1995
+R	coal	-45.5	-0.5	1668
+R	coal	-44.5	-0.5	2034
+R	coal	-43.5	-1.5	2445
+R	coal	-42.5	-1.5	2897
+R	coal	-43.5	-0.5	2488
+R	coal	-42.5	-0.5	2951
+R	coal	-41.5	-1.5	3177
+R	coal	-40.5	-1.5	3111
+R	coal	-41.5	-0.5	3339
+R	coal	-40.5	-0.5	3098
+R	coal	-39.5	-1.5	2808
+R	coal	-38.5	-1.5	2426
+R	coal	-39.5	-0.5	2723
+R	coal	-38.5	-0.5	2313
+R	coal	-37.5	-1.5	2057
+R	coal	-36.5	-1.5	1741
+R	coal	-37.5	-0.5	1961
+R	coal	-36.5	-0.5	1692
+R	coal	-35.5	-1.5	1483
+R	coal	-34.5	-1.5	1259
+R	coal	-35.5	-0.5	1485
+R	coal	-34.5	-0.5	1290
+R	coal	-33.5	-1.5	1015
+R	coal	-32.5	-1.5	708
+R	coal	-33.5	-0.5	1055
+R	coal	-32.5	-0.5	741
+R	coal	-31.5	-1.5	344
+R	coal	-31.5	-0.5	353
+R	coal	-52.5	0.5	441
+R	coal	-53.5	1.5	18
+R	coal	-52.5	1.5	463
+R	coal	-51.5	0.5	813
+R	coal	-50.5	0.5	1050
+R	coal	-51.5	1.5	806
+R	coal	-50.5	1.5	1019
+R	coal	-49.5	0.5	1172
+R	coal	-48.5	0.5	1242
+R	coal	-49.5	1.5	1126
+R	coal	-48.5	1.5	1191
+R	coal	-47.5	0.5	1317
+R	coal	-46.5	0.5	1424
+R	coal	-47.5	1.5	1269
+R	coal	-46.5	1.5	1375
+R	coal	-45.5	0.5	1644
+R	coal	-44.5	0.5	1990
+R	coal	-45.5	1.5	1579
+R	coal	-44.5	1.5	1889
+R	coal	-43.5	0.5	2411
+R	coal	-42.5	0.5	2810
+R	coal	-43.5	1.5	2251
+R	coal	-42.5	1.5	2567
+R	coal	-41.5	0.5	3028
+R	coal	-40.5	0.5	2906
+R	coal	-41.5	1.5	2718
+R	coal	-40.5	1.5	2624
+R	coal	-39.5	0.5	2556
+R	coal	-38.5	0.5	2163
+R	coal	-39.5	1.5	2328
+R	coal	-38.5	1.5	1977
+R	coal	-37.5	0.5	1844
+R	coal	-36.5	0.5	1624
+R	coal	-37.5	1.5	1697
+R	coal	-36.5	1.5	1523
+R	coal	-35.5	0.5	1472
+R	coal	-34.5	0.5	1331
+R	coal	-35.5	1.5	1427
+R	coal	-34.5	1.5	1338
+R	coal	-33.5	0.5	1135
+R	coal	-32.5	0.5	837
+R	coal	-33.5	1.5	1179
+R	coal	-32.5	1.5	902
+R	coal	-31.5	0.5	445
+R	coal	-30.5	0.5	43
+R	coal	-31.5	1.5	518
+R	coal	-30.5	1.5	112
+R	coal	-52.5	2.5	360
+R	coal	-52.5	3.5	110
+R	coal	-51.5	2.5	674
+R	coal	-50.5	2.5	862
+R	coal	-51.5	3.5	380
+R	coal	-50.5	3.5	569
+R	coal	-49.5	2.5	964
+R	coal	-48.5	2.5	1051
+R	coal	-49.5	3.5	704
+R	coal	-48.5	3.5	845
+R	coal	-47.5	2.5	1160
+R	coal	-46.5	2.5	1288
+R	coal	-47.5	3.5	1008
+R	coal	-46.5	3.5	1183
+R	coal	-45.5	2.5	1488
+R	coal	-44.5	2.5	1766
+R	coal	-45.5	3.5	1399
+R	coal	-44.5	3.5	1653
+R	coal	-43.5	2.5	2069
+R	coal	-42.5	2.5	2321
+R	coal	-43.5	3.5	1903
+R	coal	-42.5	3.5	2098
+R	coal	-41.5	2.5	2437
+R	coal	-40.5	2.5	2359
+R	coal	-41.5	3.5	2187
+R	coal	-40.5	3.5	2133
+R	coal	-39.5	2.5	2120
+R	coal	-38.5	2.5	1827
+R	coal	-39.5	3.5	1964
+R	coal	-38.5	3.5	1742
+R	coal	-37.5	2.5	1583
+R	coal	-36.5	2.5	1432
+R	coal	-37.5	3.5	1533
+R	coal	-36.5	3.5	1369
+R	coal	-35.5	2.5	1346
+R	coal	-34.5	2.5	1262
+R	coal	-35.5	3.5	1226
+R	coal	-34.5	3.5	1078
+R	coal	-33.5	2.5	1110
+R	coal	-32.5	2.5	844
+R	coal	-33.5	3.5	898
+R	coal	-32.5	3.5	642
+R	coal	-31.5	2.5	483
+R	coal	-30.5	2.5	101
+R	coal	-31.5	3.5	324
+R	coal	-50.5	4.5	182
+R	coal	-49.5	4.5	396
+R	coal	-48.5	4.5	616
+R	coal	-49.5	5.5	95
+R	coal	-48.5	5.5	400
+R	coal	-47.5	4.5	846
+R	coal	-46.5	4.5	1085
+R	coal	-47.5	5.5	697
+R	coal	-46.5	5.5	999
+R	coal	-45.5	4.5	1327
+R	coal	-44.5	4.5	1558
+R	coal	-45.5	5.5	1264
+R	coal	-44.5	5.5	1465
+R	coal	-43.5	4.5	1754
+R	coal	-42.5	4.5	1891
+R	coal	-43.5	5.5	1601
+R	coal	-42.5	5.5	1675
+R	coal	-41.5	4.5	1949
+R	coal	-40.5	4.5	1926
+R	coal	-41.5	5.5	1700
+R	coal	-40.5	5.5	1711
+R	coal	-39.5	4.5	1839
+R	coal	-38.5	4.5	1700
+R	coal	-39.5	5.5	1703
+R	coal	-38.5	5.5	1642
+R	coal	-37.5	4.5	1518
+R	coal	-36.5	4.5	1304
+R	coal	-37.5	5.5	1483
+R	coal	-36.5	5.5	1213
+R	coal	-35.5	4.5	1069
+R	coal	-34.5	4.5	826
+R	coal	-35.5	5.5	884
+R	coal	-34.5	5.5	541
+R	coal	-33.5	4.5	579
+R	coal	-32.5	4.5	330
+R	coal	-33.5	5.5	226
+R	coal	-31.5	4.5	73
+R	coal	-48.5	6.5	214
+R	coal	-48.5	7.5	64
+R	coal	-47.5	6.5	571
+R	coal	-46.5	6.5	917
+R	coal	-47.5	7.5	461
+R	coal	-46.5	7.5	821
+R	coal	-45.5	6.5	1185
+R	coal	-44.5	6.5	1346
+R	coal	-45.5	7.5	1070
+R	coal	-44.5	7.5	1181
+R	coal	-43.5	6.5	1415
+R	coal	-42.5	6.5	1425
+R	coal	-43.5	7.5	1185
+R	coal	-42.5	7.5	1143
+R	coal	-41.5	6.5	1426
+R	coal	-40.5	6.5	1460
+R	coal	-41.5	7.5	1118
+R	coal	-40.5	7.5	1152
+R	coal	-39.5	6.5	1510
+R	coal	-38.5	6.5	1508
+R	coal	-39.5	7.5	1234
+R	coal	-38.5	7.5	1266
+R	coal	-37.5	6.5	1370
+R	coal	-36.5	6.5	1076
+R	coal	-37.5	7.5	1147
+R	coal	-36.5	7.5	864
+R	coal	-35.5	6.5	681
+R	coal	-34.5	6.5	267
+R	coal	-35.5	7.5	470
+R	coal	-34.5	7.5	54
+R	coal	-47.5	8.5	349
+R	coal	-46.5	8.5	699
+R	coal	-47.5	9.5	239
+R	coal	-46.5	9.5	565
+R	coal	-45.5	8.5	918
+R	coal	-44.5	8.5	982
+R	coal	-45.5	9.5	745
+R	coal	-44.5	9.5	765
+R	coal	-43.5	8.5	933
+R	coal	-42.5	8.5	840
+R	coal	-43.5	9.5	670
+R	coal	-42.5	9.5	534
+R	coal	-41.5	8.5	778
+R	coal	-40.5	8.5	796
+R	coal	-41.5	9.5	433
+R	coal	-40.5	9.5	424
+R	coal	-39.5	8.5	884
+R	coal	-38.5	8.5	934
+R	coal	-39.5	9.5	502
+R	coal	-38.5	9.5	564
+R	coal	-37.5	8.5	841
+R	coal	-36.5	8.5	598
+R	coal	-37.5	9.5	510
+R	coal	-36.5	9.5	321
+R	coal	-35.5	8.5	255
+R	coal	-35.5	9.5	38
+R	coal	-47.5	10.5	162
+R	coal	-46.5	10.5	449
+R	coal	-47.5	11.5	81
+R	coal	-46.5	11.5	319
+R	coal	-45.5	10.5	585
+R	coal	-44.5	10.5	552
+R	coal	-45.5	11.5	417
+R	coal	-44.5	11.5	338
+R	coal	-43.5	10.5	400
+R	coal	-42.5	10.5	208
+R	coal	-43.5	11.5	120
+R	coal	-41.5	10.5	61
+R	coal	-40.5	10.5	22
+R	coal	-39.5	10.5	81
+R	coal	-38.5	10.5	148
+R	coal	-37.5	10.5	140
+R	coal	-36.5	10.5	21
+R	coal	-46.5	12.5	116
+R	coal	-45.5	12.5	181
+R	coal	-44.5	12.5	72
+W	203	-224
+W	204	-224
+W	205	-224
+W	206	-224
+W	207	-224
+W	208	-224
+W	209	-224
+W	210	-224
+W	211	-224
+W	212	-224
+W	213	-224
+W	214	-224
+W	215	-224
+W	216	-224
+W	217	-224
+W	218	-224
+W	219	-224
+W	220	-224
+W	221	-224
+W	222	-224
+W	223	-224
+W	203	-223
+W	204	-223
+W	205	-223
+W	206	-223
+W	207	-223
+W	208	-223
+W	209	-223
+W	210	-223
+W	211	-223
+W	212	-223
+W	213	-223
+W	214	-223
+W	215	-223
+W	216	-223
+W	217	-223
+W	218	-223
+W	219	-223
+W	220	-223
+W	221	-223
+W	222	-223
+W	223	-223
+W	204	-222
+W	205	-222
+W	206	-222
+W	207	-222
+W	208	-222
+W	209	-222
+W	210	-222
+W	211	-222
+W	212	-222
+W	213	-222
+W	214	-222
+W	215	-222
+W	216	-222
+W	217	-222
+W	218	-222
+W	219	-222
+W	220	-222
+W	221	-222
+W	222	-222
+W	223	-222
+W	204	-221
+W	205	-221
+W	206	-221
+W	207	-221
+W	208	-221
+W	209	-221
+W	210	-221
+W	211	-221
+W	212	-221
+W	213	-221
+W	214	-221
+W	215	-221
+W	216	-221
+W	217	-221
+W	218	-221
+W	219	-221
+W	220	-221
+W	221	-221
+W	222	-221
+W	223	-221
+W	204	-220
+W	205	-220
+W	206	-220
+W	207	-220
+W	208	-220
+W	209	-220
+W	210	-220
+W	211	-220
+W	212	-220
+W	213	-220
+W	214	-220
+W	215	-220
+W	216	-220
+W	217	-220
+W	218	-220
+W	219	-220
+W	220	-220
+W	221	-220
+W	222	-220
+W	223	-220
+W	204	-219
+W	205	-219
+W	206	-219
+W	207	-219
+W	208	-219
+W	209	-219
+W	210	-219
+W	211	-219
+W	212	-219
+W	213	-219
+W	214	-219
+W	215	-219
+W	216	-219
+W	217	-219
+W	218	-219
+W	219	-219
+W	220	-219
+W	221	-219
+W	222	-219
+W	223	-219
+W	204	-218
+W	205	-218
+W	206	-218
+W	207	-218
+W	208	-218
+W	209	-218
+W	210	-218
+W	211	-218
+W	212	-218
+W	213	-218
+W	214	-218
+W	215	-218
+W	216	-218
+W	217	-218
+W	218	-218
+W	219	-218
+W	220	-218
+W	221	-218
+W	222	-218
+W	223	-218
+W	205	-217
+W	206	-217
+W	207	-217
+W	208	-217
+W	209	-217
+W	210	-217
+W	211	-217
+W	212	-217
+W	213	-217
+W	214	-217
+W	215	-217
+W	216	-217
+W	217	-217
+W	218	-217
+W	219	-217
+W	220	-217
+W	221	-217
+W	222	-217
+W	223	-217
+W	205	-216
+W	206	-216
+W	207	-216
+W	208	-216
+W	209	-216
+W	210	-216
+W	211	-216
+W	212	-216
+W	213	-216
+W	214	-216
+W	215	-216
+W	216	-216
+W	217	-216
+W	218	-216
+W	219	-216
+W	220	-216
+W	221	-216
+W	222	-216
+W	223	-216
+W	204	-215
+W	205	-215
+W	206	-215
+W	207	-215
+W	208	-215
+W	209	-215
+W	210	-215
+W	211	-215
+W	212	-215
+W	213	-215
+W	214	-215
+W	215	-215
+W	216	-215
+W	217	-215
+W	218	-215
+W	219	-215
+W	220	-215
+W	221	-215
+W	222	-215
+W	223	-215
+W	204	-214
+W	205	-214
+W	206	-214
+W	207	-214
+W	208	-214
+W	209	-214
+W	210	-214
+W	211	-214
+W	212	-214
+W	213	-214
+W	214	-214
+W	215	-214
+W	216	-214
+W	217	-214
+W	218	-214
+W	219	-214
+W	220	-214
+W	221	-214
+W	222	-214
+W	223	-214
+W	204	-213
+W	205	-213
+W	206	-213
+W	207	-213
+W	208	-213
+W	209	-213
+W	210	-213
+W	211	-213
+W	212	-213
+W	213	-213
+W	214	-213
+W	215	-213
+W	216	-213
+W	217	-213
+W	218	-213
+W	219	-213
+W	220	-213
+W	221	-213
+W	222	-213
+W	223	-213
+W	204	-212
+W	205	-212
+W	206	-212
+W	207	-212
+W	208	-212
+W	209	-212
+W	210	-212
+W	211	-212
+W	212	-212
+W	213	-212
+W	214	-212
+W	215	-212
+W	216	-212
+W	217	-212
+W	218	-212
+W	219	-212
+W	220	-212
+W	221	-212
+W	222	-212
+W	223	-212
+W	203	-211
+W	204	-211
+W	205	-211
+W	206	-211
+W	207	-211
+W	208	-211
+W	209	-211
+W	210	-211
+W	211	-211
+W	212	-211
+W	213	-211
+W	214	-211
+W	215	-211
+W	216	-211
+W	217	-211
+W	218	-211
+W	219	-211
+W	220	-211
+W	221	-211
+W	222	-211
+W	223	-211
+W	203	-210
+W	204	-210
+W	205	-210
+W	206	-210
+W	207	-210
+W	208	-210
+W	209	-210
+W	210	-210
+W	211	-210
+W	212	-210
+W	213	-210
+W	214	-210
+W	215	-210
+W	216	-210
+W	217	-210
+W	218	-210
+W	219	-210
+W	220	-210
+W	221	-210
+W	222	-210
+W	223	-210
+W	203	-209
+W	204	-209
+W	205	-209
+W	206	-209
+W	207	-209
+W	208	-209
+W	209	-209
+W	210	-209
+W	211	-209
+W	212	-209
+W	213	-209
+W	214	-209
+W	215	-209
+W	216	-209
+W	217	-209
+W	218	-209
+W	219	-209
+W	220	-209
+W	221	-209
+W	222	-209
+W	223	-209
+W	203	-208
+W	204	-208
+W	205	-208
+W	206	-208
+W	207	-208
+W	208	-208
+W	209	-208
+W	210	-208
+W	211	-208
+W	212	-208
+W	213	-208
+W	214	-208
+W	215	-208
+W	216	-208
+W	217	-208
+W	218	-208
+W	219	-208
+W	220	-208
+W	221	-208
+W	222	-208
+W	223	-208
+W	203	-207
+W	204	-207
+W	205	-207
+W	206	-207
+W	207	-207
+W	208	-207
+W	209	-207
+W	210	-207
+W	211	-207
+W	212	-207
+W	213	-207
+W	214	-207
+W	215	-207
+W	216	-207
+W	217	-207
+W	218	-207
+W	219	-207
+W	220	-207
+W	221	-207
+W	222	-207
+W	223	-207
+W	204	-206
+W	205	-206
+W	206	-206
+W	207	-206
+W	208	-206
+W	209	-206
+W	210	-206
+W	211	-206
+W	212	-206
+W	213	-206
+W	214	-206
+W	215	-206
+W	216	-206
+W	217	-206
+W	218	-206
+W	219	-206
+W	220	-206
+W	221	-206
+W	222	-206
+W	223	-206
+W	204	-205
+W	205	-205
+W	206	-205
+W	207	-205
+W	208	-205
+W	209	-205
+W	210	-205
+W	211	-205
+W	212	-205
+W	213	-205
+W	214	-205
+W	215	-205
+W	216	-205
+W	217	-205
+W	218	-205
+W	219	-205
+W	220	-205
+W	221	-205
+W	222	-205
+W	223	-205
+W	205	-204
+W	206	-204
+W	207	-204
+W	208	-204
+W	209	-204
+W	210	-204
+W	211	-204
+W	212	-204
+W	213	-204
+W	214	-204
+W	215	-204
+W	216	-204
+W	217	-204
+W	218	-204
+W	219	-204
+W	220	-204
+W	221	-204
+W	222	-204
+W	223	-204
+W	205	-203
+W	206	-203
+W	207	-203
+W	208	-203
+W	209	-203
+W	210	-203
+W	211	-203
+W	212	-203
+W	213	-203
+W	214	-203
+W	215	-203
+W	216	-203
+W	217	-203
+W	218	-203
+W	219	-203
+W	220	-203
+W	221	-203
+W	222	-203
+W	223	-203
+W	206	-202
+W	207	-202
+W	208	-202
+W	209	-202
+W	210	-202
+W	211	-202
+W	212	-202
+W	213	-202
+W	214	-202
+W	215	-202
+W	216	-202
+W	217	-202
+W	218	-202
+W	219	-202
+W	220	-202
+W	221	-202
+W	222	-202
+W	223	-202
+W	206	-201
+W	207	-201
+W	208	-201
+W	209	-201
+W	210	-201
+W	211	-201
+W	212	-201
+W	213	-201
+W	214	-201
+W	215	-201
+W	216	-201
+W	217	-201
+W	218	-201
+W	219	-201
+W	220	-201
+W	221	-201
+W	222	-201
+W	223	-201
+W	207	-200
+W	208	-200
+W	209	-200
+W	210	-200
+W	211	-200
+W	212	-200
+W	213	-200
+W	214	-200
+W	215	-200
+W	216	-200
+W	217	-200
+W	218	-200
+W	219	-200
+W	220	-200
+W	221	-200
+W	222	-200
+W	223	-200
+W	207	-199
+W	208	-199
+W	209	-199
+W	210	-199
+W	211	-199
+W	212	-199
+W	213	-199
+W	214	-199
+W	215	-199
+W	216	-199
+W	217	-199
+W	218	-199
+W	219	-199
+W	220	-199
+W	221	-199
+W	222	-199
+W	223	-199
+W	208	-198
+W	209	-198
+W	210	-198
+W	211	-198
+W	212	-198
+W	213	-198
+W	214	-198
+W	215	-198
+W	216	-198
+W	217	-198
+W	218	-198
+W	219	-198
+W	220	-198
+W	221	-198
+W	222	-198
+W	223	-198
+W	209	-197
+W	210	-197
+W	211	-197
+W	212	-197
+W	213	-197
+W	214	-197
+W	215	-197
+W	216	-197
+W	217	-197
+W	218	-197
+W	219	-197
+W	220	-197
+W	221	-197
+W	222	-197
+W	223	-197
+W	210	-196
+W	211	-196
+W	212	-196
+W	213	-196
+W	214	-196
+W	215	-196
+W	216	-196
+W	217	-196
+W	218	-196
+W	219	-196
+W	220	-196
+W	221	-196
+W	222	-196
+W	223	-196
+W	211	-195
+W	212	-195
+W	213	-195
+W	214	-195
+W	215	-195
+W	216	-195
+W	217	-195
+W	218	-195
+W	219	-195
+W	220	-195
+W	221	-195
+W	222	-195
+W	223	-195
+W	212	-194
+W	213	-194
+W	214	-194
+W	215	-194
+W	216	-194
+W	217	-194
+W	218	-194
+W	219	-194
+W	220	-194
+W	221	-194
+W	222	-194
+W	223	-194
+W	213	-193
+W	214	-193
+W	215	-193
+W	216	-193
+W	217	-193
+W	218	-193
+W	219	-193
+W	220	-193
+W	221	-193
+W	222	-193
+W	223	-193
+W	214	-192
+W	215	-192
+W	216	-192
+W	217	-192
+W	218	-192
+W	219	-192
+W	220	-192
+W	221	-192
+W	222	-192
+W	223	-192
+W	215	-191
+W	216	-191
+W	217	-191
+W	218	-191
+W	219	-191
+W	220	-191
+W	221	-191
+W	222	-191
+W	223	-191
+W	216	-190
+W	217	-190
+W	218	-190
+W	219	-190
+W	220	-190
+W	221	-190
+W	222	-190
+W	223	-190
+W	218	-189
+W	219	-189
+W	220	-189
+W	221	-189
+W	222	-189
+W	223	-189
+W	219	-188
+W	220	-188
+W	221	-188
+W	222	-188
+W	223	-188
+W	220	-187
+W	221	-187
+W	222	-187
+W	223	-187
+W	221	-186
+W	222	-186
+W	223	-186
+W	222	-185
+W	223	-185
+W	223	-184
+W	14	42
+W	15	42
+W	16	42
+W	17	42
+W	6	43
+W	7	43
+W	14	43
+W	15	43
+W	16	43
+W	17	43
+W	18	43
+W	19	43
+W	5	44
+W	6	44
+W	7	44
+W	14	44
+W	15	44
+W	16	44
+W	17	44
+W	18	44
+W	19	44
+W	2	45
+W	3	45
+W	4	45
+W	5	45
+W	6	45
+W	7	45
+W	15	45
+W	16	45
+W	17	45
+W	18	45
+W	19	45
+W	-1	46
+W	0	46
+W	1	46
+W	2	46
+W	3	46
+W	4	46
+W	5	46
+W	6	46
+W	7	46
+W	16	46
+W	17	46
+W	18	46
+W	19	46
+W	20	46
+W	-6	47
+W	-5	47
+W	-4	47
+W	-3	47
+W	-2	47
+W	-1	47
+W	0	47
+W	1	47
+W	2	47
+W	3	47
+W	4	47
+W	5	47
+W	6	47
+W	7	47
+W	16	47
+W	17	47
+W	18	47
+W	19	47
+W	20	47
+W	-7	48
+W	-6	48
+W	-5	48
+W	-4	48
+W	-3	48
+W	-2	48
+W	-1	48
+W	0	48
+W	1	48
+W	2	48
+W	3	48
+W	4	48
+W	5	48
+W	6	48
+W	7	48
+W	16	48
+W	17	48
+W	18	48
+W	19	48
+W	20	48
+W	-8	49
+W	-7	49
+W	-6	49
+W	-5	49
+W	-4	49
+W	-3	49
+W	-2	49
+W	-1	49
+W	0	49
+W	1	49
+W	2	49
+W	3	49
+W	4	49
+W	5	49
+W	6	49
+W	7	49
+W	16	49
+W	17	49
+W	18	49
+W	19	49
+W	20	49
+W	21	49
+W	-10	50
+W	-9	50
+W	-8	50
+W	-7	50
+W	-6	50
+W	-5	50
+W	-4	50
+W	-3	50
+W	-2	50
+W	-1	50
+W	0	50
+W	1	50
+W	2	50
+W	3	50
+W	4	50
+W	5	50
+W	6	50
+W	7	50
+W	8	50
+W	16	50
+W	17	50
+W	18	50
+W	19	50
+W	20	50
+W	21	50
+W	-11	51
+W	-10	51
+W	-9	51
+W	-8	51
+W	-7	51
+W	-6	51
+W	-5	51
+W	-4	51
+W	-3	51
+W	-2	51
+W	-1	51
+W	0	51
+W	1	51
+W	2	51
+W	3	51
+W	4	51
+W	5	51
+W	6	51
+W	7	51
+W	8	51
+W	9	51
+W	15	51
+W	16	51
+W	17	51
+W	18	51
+W	19	51
+W	20	51
+W	-11	52
+W	-10	52
+W	-9	52
+W	-8	52
+W	-7	52
+W	-6	52
+W	-5	52
+W	-4	52
+W	-3	52
+W	-2	52
+W	-1	52
+W	0	52
+W	1	52
+W	2	52
+W	3	52
+W	4	52
+W	5	52
+W	6	52
+W	7	52
+W	8	52
+W	9	52
+W	10	52
+W	11	52
+W	12	52
+W	13	52
+W	14	52
+W	15	52
+W	16	52
+W	17	52
+W	-11	53
+W	-10	53
+W	-9	53
+W	-8	53
+W	-7	53
+W	-6	53
+W	-5	53
+W	-4	53
+W	-3	53
+W	-2	53
+W	-1	53
+W	0	53
+W	1	53
+W	2	53
+W	3	53
+W	4	53
+W	5	53
+W	6	53
+W	7	53
+W	8	53
+W	9	53
+W	10	53
+W	11	53
+W	12	53
+W	13	53
+W	14	53
+W	15	53
+W	16	53
+W	-11	54
+W	-10	54
+W	-9	54
+W	-8	54
+W	-7	54
+W	-6	54
+W	-5	54
+W	-4	54
+W	-3	54
+W	-2	54
+W	-1	54
+W	0	54
+W	1	54
+W	2	54
+W	3	54
+W	4	54
+W	5	54
+W	6	54
+W	7	54
+W	8	54
+W	9	54
+W	10	54
+W	11	54
+W	12	54
+W	13	54
+W	14	54
+W	15	54
+W	-18	55
+W	-17	55
+W	-11	55
+W	-10	55
+W	-9	55
+W	-8	55
+W	-7	55
+W	-6	55
+W	-5	55
+W	-4	55
+W	-3	55
+W	-2	55
+W	-1	55
+W	0	55
+W	1	55
+W	2	55
+W	3	55
+W	4	55
+W	5	55
+W	6	55
+W	7	55
+W	8	55
+W	9	55
+W	10	55
+W	11	55
+W	12	55
+W	13	55
+W	14	55
+W	15	55
+W	-19	56
+W	-18	56
+W	-17	56
+W	-16	56
+W	-11	56
+W	-10	56
+W	-9	56
+W	-8	56
+W	-7	56
+W	-6	56
+W	-5	56
+W	-4	56
+W	-3	56
+W	-2	56
+W	-1	56
+W	0	56
+W	1	56
+W	2	56
+W	3	56
+W	4	56
+W	5	56
+W	6	56
+W	7	56
+W	8	56
+W	9	56
+W	10	56
+W	11	56
+W	12	56
+W	13	56
+W	14	56
+W	15	56
+W	-19	57
+W	-18	57
+W	-17	57
+W	-16	57
+W	-15	57
+W	-10	57
+W	-9	57
+W	-8	57
+W	-7	57
+W	-6	57
+W	-5	57
+W	-4	57
+W	-3	57
+W	-2	57
+W	-1	57
+W	0	57
+W	1	57
+W	2	57
+W	3	57
+W	4	57
+W	5	57
+W	6	57
+W	7	57
+W	8	57
+W	9	57
+W	10	57
+W	11	57
+W	12	57
+W	13	57
+W	14	57
+W	15	57
+W	16	57
+W	-20	58
+W	-19	58
+W	-18	58
+W	-17	58
+W	-16	58
+W	-15	58
+W	-14	58
+W	-6	58
+W	-5	58
+W	-4	58
+W	-3	58
+W	-2	58
+W	-1	58
+W	0	58
+W	1	58
+W	2	58
+W	3	58
+W	4	58
+W	5	58
+W	6	58
+W	7	58
+W	8	58
+W	9	58
+W	10	58
+W	11	58
+W	12	58
+W	13	58
+W	14	58
+W	15	58
+W	16	58
+W	-21	59
+W	-20	59
+W	-19	59
+W	-18	59
+W	-17	59
+W	-16	59
+W	-15	59
+W	-14	59
+W	-6	59
+W	-5	59
+W	-4	59
+W	-3	59
+W	-2	59
+W	-1	59
+W	0	59
+W	1	59
+W	2	59
+W	3	59
+W	4	59
+W	5	59
+W	6	59
+W	7	59
+W	8	59
+W	9	59
+W	10	59
+W	11	59
+W	12	59
+W	13	59
+W	14	59
+W	15	59
+W	16	59
+W	-22	60
+W	-21	60
+W	-20	60
+W	-19	60
+W	-18	60
+W	-17	60
+W	-16	60
+W	-15	60
+W	-14	60
+W	-13	60
+W	-5	60
+W	-4	60
+W	-3	60
+W	-2	60
+W	-1	60
+W	0	60
+W	1	60
+W	2	60
+W	3	60
+W	4	60
+W	5	60
+W	6	60
+W	7	60
+W	8	60
+W	9	60
+W	10	60
+W	11	60
+W	12	60
+W	13	60
+W	14	60
+W	15	60
+W	16	60
+W	17	60
+W	-23	61
+W	-22	61
+W	-21	61
+W	-20	61
+W	-19	61
+W	-18	61
+W	-17	61
+W	-16	61
+W	-15	61
+W	-14	61
+W	-13	61
+W	-5	61
+W	-4	61
+W	-3	61
+W	-2	61
+W	-1	61
+W	0	61
+W	1	61
+W	2	61
+W	3	61
+W	4	61
+W	5	61
+W	6	61
+W	7	61
+W	8	61
+W	9	61
+W	10	61
+W	11	61
+W	12	61
+W	13	61
+W	14	61
+W	15	61
+W	16	61
+W	17	61
+W	18	61
+W	19	61
+W	20	61
+W	21	61
+W	-23	62
+W	-22	62
+W	-21	62
+W	-20	62
+W	-19	62
+W	-14	62
+W	-13	62
+W	-12	62
+W	-5	62
+W	-4	62
+W	-3	62
+W	-2	62
+W	-1	62
+W	0	62
+W	1	62
+W	2	62
+W	3	62
+W	4	62
+W	5	62
+W	6	62
+W	7	62
+W	8	62
+W	9	62
+W	10	62
+W	11	62
+W	12	62
+W	13	62
+W	14	62
+W	15	62
+W	16	62
+W	17	62
+W	18	62
+W	19	62
+W	20	62
+W	21	62
+W	22	62
+W	-24	63
+W	-23	63
+W	-22	63
+W	-21	63
+W	-20	63
+W	-14	63
+W	-13	63
+W	-12	63
+W	-11	63
+W	-5	63
+W	-4	63
+W	-3	63
+W	-2	63
+W	-1	63
+W	0	63
+W	1	63
+W	2	63
+W	3	63
+W	4	63
+W	5	63
+W	6	63
+W	7	63
+W	8	63
+W	9	63
+W	10	63
+W	11	63
+W	12	63
+W	13	63
+W	14	63
+W	15	63
+W	16	63
+W	17	63
+W	18	63
+W	19	63
+W	20	63
+W	21	63
+W	22	63
+W	23	63
+W	-24	64
+W	-23	64
+W	-22	64
+W	-21	64
+W	-20	64
+W	-14	64
+W	-13	64
+W	-12	64
+W	-11	64
+W	-4	64
+W	-3	64
+W	-2	64
+W	-1	64
+W	0	64
+W	1	64
+W	2	64
+W	3	64
+W	4	64
+W	5	64
+W	6	64
+W	7	64
+W	8	64
+W	9	64
+W	10	64
+W	11	64
+W	12	64
+W	13	64
+W	14	64
+W	15	64
+W	16	64
+W	17	64
+W	18	64
+W	19	64
+W	20	64
+W	21	64
+W	22	64
+W	23	64
+W	24	64
+W	-23	65
+W	-22	65
+W	-21	65
+W	-20	65
+W	-14	65
+W	-13	65
+W	-12	65
+W	-11	65
+W	-4	65
+W	-3	65
+W	-2	65
+W	-1	65
+W	0	65
+W	1	65
+W	2	65
+W	3	65
+W	4	65
+W	5	65
+W	6	65
+W	7	65
+W	8	65
+W	9	65
+W	10	65
+W	11	65
+W	12	65
+W	13	65
+W	14	65
+W	15	65
+W	16	65
+W	17	65
+W	18	65
+W	19	65
+W	20	65
+W	21	65
+W	22	65
+W	23	65
+W	24	65
+W	25	65
+W	-22	66
+W	-21	66
+W	-20	66
+W	-15	66
+W	-14	66
+W	-13	66
+W	-12	66
+W	-11	66
+W	-4	66
+W	-3	66
+W	-2	66
+W	-1	66
+W	0	66
+W	1	66
+W	2	66
+W	3	66
+W	4	66
+W	5	66
+W	6	66
+W	7	66
+W	8	66
+W	9	66
+W	10	66
+W	11	66
+W	12	66
+W	13	66
+W	14	66
+W	15	66
+W	16	66
+W	17	66
+W	18	66
+W	19	66
+W	20	66
+W	21	66
+W	22	66
+W	23	66
+W	24	66
+W	25	66
+W	34	66
+W	35	66
+W	-15	67
+W	-14	67
+W	-13	67
+W	-12	67
+W	-4	67
+W	-3	67
+W	-2	67
+W	-1	67
+W	0	67
+W	1	67
+W	2	67
+W	3	67
+W	4	67
+W	5	67
+W	6	67
+W	7	67
+W	8	67
+W	9	67
+W	10	67
+W	11	67
+W	12	67
+W	13	67
+W	14	67
+W	15	67
+W	16	67
+W	17	67
+W	18	67
+W	19	67
+W	20	67
+W	21	67
+W	22	67
+W	23	67
+W	24	67
+W	25	67
+W	26	67
+W	34	67
+W	35	67
+W	-15	68
+W	-14	68
+W	-13	68
+W	-5	68
+W	-4	68
+W	-3	68
+W	-2	68
+W	-1	68
+W	0	68
+W	1	68
+W	2	68
+W	3	68
+W	4	68
+W	5	68
+W	6	68
+W	7	68
+W	8	68
+W	9	68
+W	10	68
+W	11	68
+W	12	68
+W	13	68
+W	14	68
+W	15	68
+W	16	68
+W	17	68
+W	18	68
+W	19	68
+W	20	68
+W	21	68
+W	22	68
+W	23	68
+W	24	68
+W	25	68
+W	26	68
+W	33	68
+W	34	68
+W	35	68
+W	-5	69
+W	-4	69
+W	-3	69
+W	-2	69
+W	-1	69
+W	0	69
+W	1	69
+W	2	69
+W	3	69
+W	4	69
+W	5	69
+W	6	69
+W	7	69
+W	8	69
+W	9	69
+W	10	69
+W	11	69
+W	12	69
+W	13	69
+W	14	69
+W	15	69
+W	16	69
+W	17	69
+W	18	69
+W	19	69
+W	20	69
+W	21	69
+W	22	69
+W	23	69
+W	24	69
+W	25	69
+W	26	69
+W	32	69
+W	33	69
+W	34	69
+W	35	69
+W	-12	70
+W	-11	70
+W	-5	70
+W	-4	70
+W	-3	70
+W	-2	70
+W	-1	70
+W	0	70
+W	1	70
+W	2	70
+W	3	70
+W	4	70
+W	5	70
+W	6	70
+W	7	70
+W	8	70
+W	9	70
+W	10	70
+W	11	70
+W	12	70
+W	13	70
+W	14	70
+W	15	70
+W	16	70
+W	17	70
+W	18	70
+W	19	70
+W	20	70
+W	21	70
+W	22	70
+W	23	70
+W	24	70
+W	25	70
+W	26	70
+W	31	70
+W	32	70
+W	33	70
+W	34	70
+W	35	70
+W	-12	71
+W	-11	71
+W	-10	71
+W	-9	71
+W	-5	71
+W	-4	71
+W	-3	71
+W	-2	71
+W	-1	71
+W	0	71
+W	1	71
+W	2	71
+W	3	71
+W	4	71
+W	5	71
+W	6	71
+W	7	71
+W	8	71
+W	9	71
+W	10	71
+W	11	71
+W	12	71
+W	13	71
+W	14	71
+W	15	71
+W	16	71
+W	17	71
+W	18	71
+W	19	71
+W	20	71
+W	21	71
+W	22	71
+W	23	71
+W	24	71
+W	25	71
+W	26	71
+W	27	71
+W	31	71
+W	32	71
+W	33	71
+W	34	71
+W	35	71
+W	-12	72
+W	-11	72
+W	-10	72
+W	-9	72
+W	-8	72
+W	-7	72
+W	-6	72
+W	-5	72
+W	-4	72
+W	-3	72
+W	-2	72
+W	-1	72
+W	0	72
+W	1	72
+W	2	72
+W	3	72
+W	4	72
+W	5	72
+W	6	72
+W	7	72
+W	8	72
+W	9	72
+W	10	72
+W	11	72
+W	12	72
+W	13	72
+W	14	72
+W	15	72
+W	16	72
+W	17	72
+W	18	72
+W	19	72
+W	20	72
+W	21	72
+W	22	72
+W	23	72
+W	24	72
+W	25	72
+W	26	72
+W	27	72
+W	31	72
+W	32	72
+W	33	72
+W	34	72
+W	35	72
+W	-12	73
+W	-11	73
+W	-10	73
+W	-9	73
+W	-8	73
+W	-7	73
+W	-6	73
+W	-5	73
+W	-4	73
+W	-3	73
+W	-2	73
+W	-1	73
+W	0	73
+W	1	73
+W	2	73
+W	3	73
+W	4	73
+W	5	73
+W	6	73
+W	7	73
+W	8	73
+W	9	73
+W	10	73
+W	11	73
+W	12	73
+W	13	73
+W	14	73
+W	15	73
+W	16	73
+W	17	73
+W	18	73
+W	19	73
+W	20	73
+W	21	73
+W	22	73
+W	23	73
+W	24	73
+W	25	73
+W	26	73
+W	27	73
+W	28	73
+W	30	73
+W	31	73
+W	32	73
+W	33	73
+W	34	73
+W	35	73
+W	-11	74
+W	-10	74
+W	-9	74
+W	-8	74
+W	-7	74
+W	-6	74
+W	-5	74
+W	-4	74
+W	-3	74
+W	-2	74
+W	-1	74
+W	0	74
+W	1	74
+W	2	74
+W	3	74
+W	4	74
+W	5	74
+W	6	74
+W	7	74
+W	8	74
+W	9	74
+W	10	74
+W	11	74
+W	12	74
+W	13	74
+W	14	74
+W	15	74
+W	16	74
+W	17	74
+W	18	74
+W	19	74
+W	20	74
+W	21	74
+W	22	74
+W	23	74
+W	24	74
+W	25	74
+W	26	74
+W	27	74
+W	28	74
+W	29	74
+W	30	74
+W	31	74
+W	32	74
+W	33	74
+W	34	74
+W	-11	75
+W	-10	75
+W	-9	75
+W	-8	75
+W	-7	75
+W	-6	75
+W	-5	75
+W	-4	75
+W	-3	75
+W	-2	75
+W	-1	75
+W	0	75
+W	1	75
+W	2	75
+W	3	75
+W	4	75
+W	5	75
+W	6	75
+W	7	75
+W	8	75
+W	9	75
+W	10	75
+W	11	75
+W	12	75
+W	13	75
+W	14	75
+W	15	75
+W	16	75
+W	17	75
+W	18	75
+W	19	75
+W	20	75
+W	21	75
+W	22	75
+W	23	75
+W	24	75
+W	25	75
+W	26	75
+W	27	75
+W	28	75
+W	29	75
+W	30	75
+W	31	75
+W	-10	76
+W	-9	76
+W	-8	76
+W	-7	76
+W	-6	76
+W	-5	76
+W	-4	76
+W	-3	76
+W	-2	76
+W	-1	76
+W	0	76
+W	1	76
+W	2	76
+W	3	76
+W	4	76
+W	5	76
+W	6	76
+W	7	76
+W	8	76
+W	9	76
+W	10	76
+W	11	76
+W	12	76
+W	13	76
+W	14	76
+W	15	76
+W	16	76
+W	17	76
+W	18	76
+W	19	76
+W	20	76
+W	21	76
+W	22	76
+W	23	76
+W	24	76
+W	25	76
+W	26	76
+W	27	76
+W	28	76
+W	29	76
+W	-10	77
+W	-9	77
+W	-8	77
+W	-7	77
+W	-6	77
+W	-5	77
+W	-4	77
+W	-3	77
+W	-2	77
+W	-1	77
+W	0	77
+W	1	77
+W	2	77
+W	3	77
+W	4	77
+W	5	77
+W	6	77
+W	7	77
+W	8	77
+W	9	77
+W	10	77
+W	11	77
+W	12	77
+W	13	77
+W	14	77
+W	15	77
+W	16	77
+W	17	77
+W	18	77
+W	19	77
+W	20	77
+W	21	77
+W	22	77
+W	23	77
+W	24	77
+W	25	77
+W	26	77
+W	27	77
+W	28	77
+W	29	77
+W	-10	78
+W	-9	78
+W	-8	78
+W	-7	78
+W	-6	78
+W	-5	78
+W	-4	78
+W	-3	78
+W	-2	78
+W	-1	78
+W	0	78
+W	1	78
+W	2	78
+W	3	78
+W	4	78
+W	5	78
+W	6	78
+W	7	78
+W	8	78
+W	9	78
+W	10	78
+W	11	78
+W	12	78
+W	13	78
+W	14	78
+W	15	78
+W	16	78
+W	17	78
+W	18	78
+W	19	78
+W	20	78
+W	21	78
+W	22	78
+W	23	78
+W	24	78
+W	25	78
+W	26	78
+W	27	78
+W	28	78
+W	29	78
+W	-10	79
+W	-9	79
+W	-8	79
+W	-7	79
+W	-6	79
+W	-5	79
+W	-4	79
+W	-3	79
+W	-2	79
+W	-1	79
+W	0	79
+W	1	79
+W	2	79
+W	3	79
+W	4	79
+W	5	79
+W	6	79
+W	7	79
+W	8	79
+W	9	79
+W	10	79
+W	11	79
+W	12	79
+W	13	79
+W	14	79
+W	15	79
+W	16	79
+W	17	79
+W	18	79
+W	19	79
+W	20	79
+W	21	79
+W	22	79
+W	23	79
+W	24	79
+W	25	79
+W	26	79
+W	27	79
+W	28	79
+W	29	79
+W	-9	80
+W	-8	80
+W	-7	80
+W	-6	80
+W	-5	80
+W	-4	80
+W	-3	80
+W	-2	80
+W	-1	80
+W	0	80
+W	1	80
+W	2	80
+W	3	80
+W	4	80
+W	5	80
+W	6	80
+W	7	80
+W	8	80
+W	9	80
+W	10	80
+W	11	80
+W	12	80
+W	13	80
+W	14	80
+W	15	80
+W	16	80
+W	17	80
+W	18	80
+W	19	80
+W	20	80
+W	21	80
+W	22	80
+W	23	80
+W	24	80
+W	25	80
+W	26	80
+W	27	80
+W	28	80
+W	-9	81
+W	-8	81
+W	-7	81
+W	-6	81
+W	-5	81
+W	-4	81
+W	-3	81
+W	-2	81
+W	-1	81
+W	0	81
+W	1	81
+W	2	81
+W	3	81
+W	4	81
+W	5	81
+W	6	81
+W	7	81
+W	8	81
+W	9	81
+W	10	81
+W	11	81
+W	12	81
+W	13	81
+W	14	81
+W	15	81
+W	16	81
+W	17	81
+W	18	81
+W	19	81
+W	20	81
+W	21	81
+W	22	81
+W	23	81
+W	24	81
+W	25	81
+W	26	81
+W	27	81
+W	28	81
+W	-9	82
+W	-8	82
+W	-7	82
+W	-6	82
+W	-5	82
+W	-4	82
+W	-3	82
+W	-2	82
+W	-1	82
+W	0	82
+W	1	82
+W	2	82
+W	3	82
+W	4	82
+W	5	82
+W	6	82
+W	7	82
+W	8	82
+W	9	82
+W	10	82
+W	11	82
+W	12	82
+W	13	82
+W	14	82
+W	15	82
+W	16	82
+W	17	82
+W	18	82
+W	19	82
+W	20	82
+W	21	82
+W	22	82
+W	23	82
+W	24	82
+W	25	82
+W	26	82
+W	27	82
+W	-9	83
+W	-8	83
+W	-7	83
+W	-6	83
+W	-5	83
+W	-4	83
+W	-3	83
+W	2	83
+W	3	83
+W	4	83
+W	5	83
+W	6	83
+W	7	83
+W	8	83
+W	9	83
+W	10	83
+W	11	83
+W	12	83
+W	13	83
+W	14	83
+W	15	83
+W	16	83
+W	17	83
+W	18	83
+W	19	83
+W	20	83
+W	21	83
+W	22	83
+W	23	83
+W	24	83
+W	25	83
+W	26	83
+W	-10	84
+W	-9	84
+W	-8	84
+W	-7	84
+W	-6	84
+W	-5	84
+W	-4	84
+W	6	84
+W	7	84
+W	8	84
+W	9	84
+W	10	84
+W	11	84
+W	12	84
+W	13	84
+W	14	84
+W	15	84
+W	19	84
+W	20	84
+W	21	84
+W	22	84
+W	23	84
+W	24	84
+W	-10	85
+W	-9	85
+W	-8	85
+W	-7	85
+W	-6	85
+W	-5	85
+W	11	85
+W	12	85
+W	13	85
+W	20	85
+W	21	85
+W	22	85
+W	23	85
+W	-9	86
+W	-8	86
+W	-7	86
+W	-6	86
+W	21	86
+W	22	86

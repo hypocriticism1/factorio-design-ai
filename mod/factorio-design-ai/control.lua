@@ -1,0 +1,237 @@
+-- Factorio Design AI: scan the map around the player, plan an electronic-circuit factory
+-- (mining -> smelting -> circuits, belts, poles, optional solar power), preview it, and place it
+-- as ghosts (or instantly when cheats/editor or the map setting allow it).
+local planner = require("scripts.planner")
+local applier = require("scripts.apply")
+
+local DEFAULT_RADIUS = 128
+local COLORS = {
+  ["transport-belt"] = {0.9, 0.75, 0.1}, ["electric-mining-drill"] = {0.2, 0.6, 1.0},
+  ["electric-furnace"] = {1.0, 0.4, 0.2}, ["assembling-machine-2"] = {0.3, 0.9, 0.3},
+  ["fast-inserter"] = {0.6, 0.6, 1.0}, ["medium-electric-pole"] = {0.8, 0.8, 0.8},
+  ["substation"] = {0.8, 0.8, 0.8}, ["solar-panel"] = {0.3, 0.3, 0.6}, ["accumulator"] = {0.5, 0.5, 0.5},
+  ["iron-chest"] = {0.7, 0.5, 0.3},
+}
+
+local function pstate(index)
+  storage.players = storage.players or {}
+  local s = storage.players[index]
+  if not s then
+    s = {radius = DEFAULT_RADIUS, solar = true, mode = "ghost", render = {}}
+    storage.players[index] = s
+  end
+  return s
+end
+
+local function instant_allowed(player)
+  if player.cheat_mode or player.controller_type == defines.controllers.editor then return true end
+  local st = settings.global["fda-allow-instant-build"]
+  return st and st.value or false
+end
+
+---------------------------------------------------------------------------- core (shared by GUI, commands, remote)
+local function make_plan(surface, force, center, radius, solar)
+  surface.request_to_generate_chunks(center, math.ceil((radius + 100) / 32))
+  surface.force_generate_chunk_requests()
+  local sc = planner.scan(surface, center, radius, force)
+  local p, err = planner.plan_circuit_factory(sc, {solar = solar})
+  if not p then return nil, err end
+  local ents = {}
+  for i, e in ipairs(p.ents) do
+    ents[i] = {name = e.name, x = e.x, y = e.y, w = e.w, h = e.h, dir = e.dir, recipe = e.recipe}
+  end
+  local x1, y1, x2, y2 = math.huge, math.huge, -math.huge, -math.huge
+  for _, e in ipairs(ents) do
+    x1 = math.min(x1, e.x - e.w / 2); y1 = math.min(y1, e.y - e.h / 2)
+    x2 = math.max(x2, e.x + e.w / 2); y2 = math.max(y2, e.y + e.h / 2)
+  end
+  return {surface = surface.index, entities = ents, wires = p.wire_list or {}, notes = p.notes,
+          block_at = p.block_at, area = {{x1, y1}, {x2, y2}}, enemies = sc.enemies, removable = sc.removable}
+end
+
+local function clear_preview(s)
+  for _, r in pairs(s.render or {}) do if r.valid then r.destroy() end end
+  s.render = {}
+end
+
+local function draw_preview(player, s)
+  clear_preview(s)
+  local plan = s.plan
+  if not plan then return end
+  local surface = game.surfaces[plan.surface]
+  for _, e in ipairs(plan.entities) do
+    local c = COLORS[e.name] or {1, 1, 1}
+    s.render[#s.render + 1] = rendering.draw_rectangle{
+      color = {c[1] * 0.5, c[2] * 0.5, c[3] * 0.5, 0.5}, filled = true, surface = surface, players = {player},
+      left_top = {e.x - e.w / 2 + 0.1, e.y - e.h / 2 + 0.1}, right_bottom = {e.x + e.w / 2 - 0.1, e.y + e.h / 2 - 0.1}}
+  end
+  s.render[#s.render + 1] = rendering.draw_rectangle{color = {0, 1, 0, 1}, width = 3, filled = false,
+    surface = surface, players = {player}, left_top = plan.area[1], right_bottom = plan.area[2]}
+end
+
+---------------------------------------------------------------------------- GUI
+local function set_status(player, lines)
+  local f = player.gui.screen.fda_frame
+  if f and f.valid then f.fda_status.caption = table.concat(lines, "\n") end
+end
+
+local function build_gui(player)
+  local s = pstate(player.index)
+  if player.gui.screen.fda_frame then player.gui.screen.fda_frame.destroy() end
+  local f = player.gui.screen.add{type = "frame", name = "fda_frame", direction = "vertical",
+                                   caption = {"fda.title"}}
+  f.auto_center = true
+  local t = f.add{type = "table", column_count = 2}
+  t.add{type = "label", caption = {"fda.target"}}
+  t.add{type = "label", caption = {"fda.target-value"}}
+  t.add{type = "label", caption = {"fda.radius"}}
+  t.add{type = "textfield", name = "fda_radius", text = tostring(s.radius), numeric = true,
+        allow_decimal = false, allow_negative = false}.style.width = 80
+  t.add{type = "label", caption = {"fda.power"}}
+  t.add{type = "checkbox", name = "fda_solar", state = s.solar, caption = {"fda.solar"}}
+  t.add{type = "label", caption = {"fda.mode"}}
+  local allowed = instant_allowed(player)
+  if not allowed and s.mode == "instant" then s.mode = "ghost" end
+  t.add{type = "drop-down", name = "fda_mode", items = {{"fda.mode-ghost"}, {"fda.mode-instant"}},
+        selected_index = s.mode == "instant" and 2 or 1}.enabled = allowed
+  local b = f.add{type = "flow", name = "fda_buttons", direction = "horizontal"}
+  b.add{type = "button", name = "fda_plan", caption = {"fda.plan"}}
+  b.add{type = "button", name = "fda_apply", caption = {"fda.apply"}, enabled = s.plan ~= nil}
+  b.add{type = "button", name = "fda_clear", caption = {"fda.clear"}}
+  b.add{type = "button", name = "fda_close", caption = {"fda.close"}}
+  local l = f.add{type = "label", name = "fda_status", caption = {"fda.hint"}}
+  l.style.single_line = false
+  l.style.maximal_width = 420
+end
+
+local function toggle_gui(player)
+  if player.gui.screen.fda_frame then player.gui.screen.fda_frame.destroy() else build_gui(player) end
+end
+
+local function do_plan(player)
+  local s = pstate(player.index)
+  local ok, plan, err = pcall(make_plan, player.surface, player.force, player.position, s.radius, s.solar)
+  if not ok then plan, err = nil, plan end
+  if not plan then
+    s.plan = nil
+    clear_preview(s)
+    player.print({"fda.plan-failed", tostring(err)})
+    set_status(player, {"Plan failed: " .. tostring(err)})
+    return
+  end
+  s.plan = plan
+  draw_preview(player, s)
+  local lines = {string.format("%d entities, %d wires", #plan.entities, #plan.wires)}
+  for _, n in ipairs(plan.notes) do lines[#lines + 1] = n end
+  if plan.enemies > 0 then lines[#lines + 1] = "warning: " .. plan.enemies .. " enemy entities within the scan radius" end
+  set_status(player, lines)
+  player.print({"fda.planned", #plan.entities})
+  local f = player.gui.screen.fda_frame
+  if f then f.fda_buttons.fda_apply.enabled = true end
+end
+
+local function do_apply(player)
+  local s = pstate(player.index)
+  if not s.plan then player.print({"fda.no-plan"}) return end
+  local mode = s.mode
+  if mode == "instant" and not instant_allowed(player) then mode = "ghost" end
+  local r = applier.apply(game.surfaces[s.plan.surface], player.force, s.plan, {mode = mode, player = player})
+  clear_preview(s)
+  local msg = string.format("%s: placed %d, failed %d, wires %d (failed %d), cleared %d trees/rocks",
+                            mode, r.placed, r.failed, r.wires, r.wires_failed, r.cleared)
+  player.print(msg)
+  for _, e in ipairs(r.errors) do player.print("  " .. e) end
+  set_status(player, {msg})
+  s.plan = nil
+end
+
+script.on_event(defines.events.on_gui_click, function(event)
+  local el = event.element
+  if not (el and el.valid) then return end
+  local player = game.get_player(event.player_index)
+  local s = pstate(player.index)
+  if el.name == "fda_plan" then do_plan(player)
+  elseif el.name == "fda_apply" then do_apply(player)
+  elseif el.name == "fda_clear" then s.plan = nil; clear_preview(s); set_status(player, {"cleared"})
+  elseif el.name == "fda_close" then player.gui.screen.fda_frame.destroy()
+  end
+end)
+
+script.on_event(defines.events.on_gui_text_changed, function(event)
+  if event.element.name ~= "fda_radius" then return end
+  local v = tonumber(event.element.text)
+  if v then pstate(event.player_index).radius = math.max(48, math.min(256, v)) end
+end)
+
+script.on_event(defines.events.on_gui_checked_state_changed, function(event)
+  if event.element.name == "fda_solar" then pstate(event.player_index).solar = event.element.state end
+end)
+
+script.on_event(defines.events.on_gui_selection_state_changed, function(event)
+  if event.element.name == "fda_mode" then
+    pstate(event.player_index).mode = event.element.selected_index == 2 and "instant" or "ghost"
+  end
+end)
+
+script.on_event(defines.events.on_lua_shortcut, function(event)
+  if event.prototype_name == "fda-toggle" then toggle_gui(game.get_player(event.player_index)) end
+end)
+
+script.on_event("fda-toggle", function(event) toggle_gui(game.get_player(event.player_index)) end)
+
+for _, ev in ipairs({defines.events.on_built_entity, defines.events.on_robot_built_entity,
+                     defines.events.script_raised_revive, defines.events.script_raised_built}) do
+  script.on_event(ev, applier.on_built)
+end
+
+---------------------------------------------------------------------------- commands
+commands.add_command("fda-plan", {"fda.cmd-plan"}, function(cmd)
+  local player = game.get_player(cmd.player_index)
+  if not player then return end
+  local r = tonumber(cmd.parameter or "")
+  if r then pstate(player.index).radius = math.max(48, math.min(256, r)) end
+  do_plan(player)
+end)
+
+commands.add_command("fda-apply", {"fda.cmd-apply"}, function(cmd)
+  local player = game.get_player(cmd.player_index)
+  if player then do_apply(player) end
+end)
+
+---------------------------------------------------------------------------- remote interface
+-- remote.call("factorio-design-ai", "plan", surface_index, {x=,y=}, radius, solar) -> plan table, or {error = msg}
+-- remote.call("factorio-design-ai", "apply", plan, force_name, mode)                -> result counts
+-- remote.call("factorio-design-ai", "revive_ghosts", surface_index, force_name, area) -> count
+-- A plan is {entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}}; external tools can
+-- build one themselves and pass it to "apply".
+remote.add_interface("factorio-design-ai", {
+  version = function() return script.active_mods["factorio-design-ai"] end,
+  plan = function(surface_index, center, radius, solar)
+    local surface = game.surfaces[surface_index or 1]
+    local ok, plan, err = pcall(make_plan, surface, game.forces.player, center or {x = 0, y = 0},
+                                radius or DEFAULT_RADIUS, solar ~= false)
+    if not ok then return {error = tostring(plan)} end
+    return plan or {error = tostring(err)}
+  end,
+  apply = function(plan, force_name, mode)
+    local surface = game.surfaces[plan.surface or 1]
+    local force = game.forces[force_name or "player"]
+    if plan.entities and not plan.entities[1].w then
+      for _, e in ipairs(plan.entities) do
+        local p = prototypes.entity[e.name]
+        e.w, e.h = p.tile_width, p.tile_height
+        if e.dir == 4 or e.dir == 12 then e.w, e.h = e.h, e.w end
+      end
+    end
+    return applier.apply(surface, force, plan, {mode = mode or "ghost"})
+  end,
+  revive_ghosts = function(surface_index, force_name, area)
+    return applier.revive_ghosts(game.surfaces[surface_index or 1], game.forces[force_name or "player"], area)
+  end,
+})
+
+script.on_configuration_changed(function()
+  for _, player in pairs(game.players) do
+    if player.gui.screen.fda_frame then build_gui(player) end
+  end
+end)

@@ -1,0 +1,7 @@
+iron-ore: mining column x=69 y=29..38 (6 drills), 5 electric furnaces down to y=53
+copper-ore: mining column x=24 y=43..58 (10 drills), 8 electric furnaces down to y=82
+site search: order=iron,copper rank=0
+circuit block at (52,67) 9x11 + 3-chest sink
+belts: iron 39 tiles, copper 27 tiles
+solar field at (63,72) 54x54: 142 panels, 120 accumulators, 9 substations; estimated load 5934 kW
+60 poles, 177 wires, networks=1

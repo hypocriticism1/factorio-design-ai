@@ -1,0 +1,2 @@
+{"name": "fda-modtest", "version": "0.1.0", "title": "Factorio Design AI - automated test harness",
+ "author": "hypocriticism1", "factorio_version": "2.1", "dependencies": ["base", "factorio-design-ai"]}

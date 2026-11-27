@@ -1,0 +1,59 @@
+SETUP	bp-fd47f26f021d327fd95f	ok	failed=0	modules=36	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-397d67b59bc934eda983	ok	failed=0	modules=36	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-c5567c8d967b34955fc6	ok	failed=0	modules=20	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-9e044bb60f76164e9925	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-040abf202e71cd44c2b3	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-71a30c824fc9070db4b1	ok	failed=0	modules=62	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-cfa254ddb96aed75665c	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-a31e3a8f02bdcd2a89aa	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=4	missing=0
+SETUP	bp-2a0fd80f204fadf03b8b	ok	failed=0	modules=54	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-41fe6f7eb1fc7d21f13b	ok	failed=0	modules=54	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-380a81f90bff994eb799	ok	failed=0	modules=40	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-3500dc9fca7f2d43c756	ok	failed=0	modules=40	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-d3c13b72e0e922c47fee	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=2	missing=0
+SETUP	bp-0ff3135f1fde8d868a9f	ok	failed=0	modules=26	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-67a3f4a064330c30617f	ok	failed=0	modules=60	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-aea260ed129e070e3218	ok	failed=0	modules=60	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-256d168ddc83fd8f66b5	lua: LuaEntity API call when LuaEntity was invalid.	failed=nil	modules=nil	powered=nil	pole=nil	ins=0	outs=0	missing=nil
+SETUP	bp-b390083546b9fa8e593e	ok	failed=0	modules=168	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-185aa663fc1f8763b78f	ok	failed=0	modules=168	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-158f8cdc78dd4e9fcf7b	ok	failed=0	modules=102	powered=true	pole=true	ins=7	outs=4	missing=0
+SETUP	bp-197335f9a9c9ad8ec060	lua: LuaEntity API call when LuaEntity was invalid.	failed=nil	modules=nil	powered=nil	pole=nil	ins=0	outs=0	missing=nil
+W	bp-fd47f26f021d327fd95f	iron-gear-wheel=3252	iron-gear-wheel=3180	working=10,item_ingredient_shortage=2
+W	bp-397d67b59bc934eda983	iron-gear-wheel=3244	iron-gear-wheel=3136	working=12
+W	bp-c5567c8d967b34955fc6	automation-science-pack=82,iron-gear-wheel=809	iron-gear-wheel=674,automation-science-pack=80	working=10
+W	bp-9e044bb60f76164e9925	logistic-science-pack=65,transport-belt=208	logistic-science-pack=60,transport-belt=81,inserter=8	working=14,item_ingredient_shortage=2
+W	bp-040abf202e71cd44c2b3	logistic-science-pack=101,transport-belt=264	logistic-science-pack=94,inserter=21,transport-belt=89	working=14,item_ingredient_shortage=2
+W	bp-71a30c824fc9070db4b1	rail=6250	rail=6026	working=3,item_ingredient_shortage=2
+W	bp-cfa254ddb96aed75665c	electronic-circuit=452	electronic-circuit=420	working=10
+W	bp-a31e3a8f02bdcd2a89aa	automation-science-pack=74,logistic-science-pack=0	copper-cable=351,iron-gear-wheel=178,iron-plate=376,copper-plate=145,automation-science-pack=66	working=8,full_output=1,item_ingredient_shortage=8
+W	bp-2a0fd80f204fadf03b8b	iron-gear-wheel=4900	iron-gear-wheel=4746	working=16,item_ingredient_shortage=2
+W	bp-41fe6f7eb1fc7d21f13b	iron-gear-wheel=4974	iron-gear-wheel=4832	working=18
+W	bp-380a81f90bff994eb799	iron-gear-wheel=3276	iron-gear-wheel=3114	working=20
+W	bp-3500dc9fca7f2d43c756	iron-gear-wheel=3274	iron-gear-wheel=3110	working=20
+W	bp-d3c13b72e0e922c47fee	low-density-structure=64	steel-plate=978,plastic-bar=794,low-density-structure=64	working=18,item_ingredient_shortage=2
+W	bp-0ff3135f1fde8d868a9f	logistic-science-pack=59	transport-belt=495,iron-gear-wheel=207,inserter=280,electronic-circuit=128,logistic-science-pack=47	item_ingredient_shortage=3,working=9,full_output=1
+W	bp-67a3f4a064330c30617f	iron-gear-wheel=4930	iron-gear-wheel=4700	working=30
+W	bp-aea260ed129e070e3218	iron-gear-wheel=4929	iron-gear-wheel=4709	working=29,item_ingredient_shortage=1
+W	bp-b390083546b9fa8e593e	nuclear-fuel=13	nuclear-fuel=6	working=70,item_ingredient_shortage=14
+W	bp-185aa663fc1f8763b78f	nuclear-fuel=13	nuclear-fuel=2	working=70,item_ingredient_shortage=14
+W	bp-158f8cdc78dd4e9fcf7b	firearm-magazine=0,piercing-rounds-magazine=0	transport-belt=176,copper-plate=94,pipe=123,steel-plate=125,inserter=118,electronic-circuit=21,iron-gear-wheel=13	item_ingredient_shortage=35,working=4,full_output=12
+M	bp-fd47f26f021d327fd95f	iron-gear-wheel=8352	iron-gear-wheel=8280	working=10,item_ingredient_shortage=2
+M	bp-397d67b59bc934eda983	iron-gear-wheel=8344	iron-gear-wheel=8236	working=12
+M	bp-c5567c8d967b34955fc6	automation-science-pack=217,iron-gear-wheel=2114	iron-gear-wheel=1843,automation-science-pack=215	working=10
+M	bp-9e044bb60f76164e9925	logistic-science-pack=215,transport-belt=568	logistic-science-pack=210,transport-belt=290,inserter=38	working=14,item_ingredient_shortage=2
+M	bp-040abf202e71cd44c2b3	logistic-science-pack=326,transport-belt=714	logistic-science-pack=318,inserter=66,transport-belt=319	working=14,item_ingredient_shortage=2
+M	bp-71a30c824fc9070db4b1	rail=16622	rail=16332	item_ingredient_shortage=3,working=2
+M	bp-cfa254ddb96aed75665c	electronic-circuit=1172	electronic-circuit=1140	working=10
+M	bp-a31e3a8f02bdcd2a89aa	automation-science-pack=209,logistic-science-pack=0	copper-cable=891,iron-gear-wheel=582,iron-plate=1051,copper-plate=415,automation-science-pack=201	working=8,full_output=1,item_ingredient_shortage=8
+M	bp-2a0fd80f204fadf03b8b	iron-gear-wheel=12550	iron-gear-wheel=12396	working=16,item_ingredient_shortage=2
+M	bp-41fe6f7eb1fc7d21f13b	iron-gear-wheel=12774	iron-gear-wheel=12632	working=18
+M	bp-380a81f90bff994eb799	iron-gear-wheel=8542	iron-gear-wheel=8378	working=20
+M	bp-3500dc9fca7f2d43c756	iron-gear-wheel=8540	iron-gear-wheel=8376	working=20
+M	bp-d3c13b72e0e922c47fee	low-density-structure=232	steel-plate=2602,plastic-bar=2169,low-density-structure=232,copper-plate=17	working=19,item_ingredient_shortage=1
+M	bp-0ff3135f1fde8d868a9f	logistic-science-pack=172	transport-belt=1432,iron-gear-wheel=459,inserter=847,electronic-circuit=532,logistic-science-pack=161,iron-plate=3	item_ingredient_shortage=1,working=8,full_output=4
+M	bp-67a3f4a064330c30617f	iron-gear-wheel=12828	iron-gear-wheel=12596	working=30
+M	bp-aea260ed129e070e3218	iron-gear-wheel=12834	iron-gear-wheel=12614	working=29,item_ingredient_shortage=1
+M	bp-b390083546b9fa8e593e	nuclear-fuel=166	nuclear-fuel=129	working=83,item_ingredient_shortage=1
+M	bp-185aa663fc1f8763b78f	nuclear-fuel=166	nuclear-fuel=122	working=83,item_ingredient_shortage=1
+M	bp-158f8cdc78dd4e9fcf7b	firearm-magazine=0,piercing-rounds-magazine=0	transport-belt=607,copper-plate=347,pipe=461,steel-plate=463,inserter=446,electronic-circuit=110,iron-gear-wheel=143	item_ingredient_shortage=35,working=3,full_output=13

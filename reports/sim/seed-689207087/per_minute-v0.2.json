@@ -1,0 +1,82 @@
+[
+ {
+  "iron-ore": 174,
+  "copper-ore": 290,
+  "iron-plate": 147,
+  "copper-plate": 222,
+  "copper-cable": 138,
+  "electronic-circuit": 42
+ },
+ {
+  "iron-ore": 180,
+  "copper-ore": 300,
+  "iron-plate": 179,
+  "copper-plate": 300,
+  "copper-cable": 540,
+  "electronic-circuit": 180
+ },
+ {
+  "iron-ore": 180,
+  "copper-ore": 300,
+  "iron-plate": 181,
+  "copper-plate": 300,
+  "copper-cable": 540,
+  "electronic-circuit": 180
+ },
+ {
+  "iron-ore": 180,
+  "copper-ore": 300,
+  "iron-plate": 179,
+  "copper-plate": 300,
+  "copper-cable": 540,
+  "electronic-circuit": 180
+ },
+ {
+  "iron-ore": 180,
+  "copper-ore": 300,
+  "iron-plate": 181,
+  "copper-plate": 300,
+  "copper-cable": 540,
+  "electronic-circuit": 180
+ },
+ {
+  "iron-ore": 180,
+  "copper-ore": 300,
+  "iron-plate": 179,
+  "copper-plate": 300,
+  "copper-cable": 540,
+  "electronic-circuit": 180
+ },
+ {
+  "iron-ore": 180,
+  "copper-ore": 300,
+  "iron-plate": 181,
+  "copper-plate": 300,
+  "copper-cable": 540,
+  "electronic-circuit": 180
+ },
+ {
+  "iron-ore": 180,
+  "copper-ore": 300,
+  "iron-plate": 179,
+  "copper-plate": 270,
+  "copper-cable": 540,
+  "electronic-circuit": 180
+ },
+ {
+  "iron-ore": 180,
+  "copper-ore": 300,
+  "iron-plate": 181,
+  "copper-plate": 270,
+  "copper-cable": 540,
+  "electronic-circuit": 180
+ },
+ {
+  "iron-ore": 180,
+  "copper-ore": 294,
+  "iron-plate": 179,
+  "copper-plate": 270,
+  "copper-cable": 540,
+  "electronic-circuit": 180
+ }
+]

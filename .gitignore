@@ -1,0 +1,14 @@
+# local caches and rebuildable data (run `factorio-design pipeline` to regenerate)
+.cache/
+.local/
+build/
+inbox/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/normalized/
+data/catalog/catalog.sqlite
+# per-run outputs of the Windows test packages
+**/wd/
+**/results/

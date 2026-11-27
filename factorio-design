@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Run the CLI without installing: ./factorio-design <command>
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PYTHONPATH="$DIR/src${PYTHONPATH:+:$PYTHONPATH}" FDA_HOME="${FDA_HOME:-$DIR}" exec python3 -m factorio_design.cli "$@"

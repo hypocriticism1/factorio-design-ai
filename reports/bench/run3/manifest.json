@@ -1,0 +1,8521 @@
+[
+ {
+  "id": "bp-042e4cdccb22875efc5d",
+  "ref": [
+   -21.5,
+   -140.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -11,
+     -135
+    ],
+    "items": [
+     "uranium-238"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -22,
+     -141
+    ]
+   },
+   {
+    "t": [
+     -18,
+     -135
+    ]
+   },
+   {
+    "t": [
+     -12,
+     -135
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -22,
+    -135
+   ]
+  ],
+  "expect": {
+   "uranium-235": 4.0
+  }
+ },
+ {
+  "id": "bp-12175faab46114a2b1e8",
+  "ref": [
+   -75.5,
+   76.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -76,
+     77
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -76,
+     83
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -73,
+     76
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -62,
+     76
+    ]
+   },
+   {
+    "t": [
+     -62,
+     84
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -62,
+    77
+   ],
+   [
+    -62,
+    83
+   ]
+  ],
+  "expect": {
+   "piercing-rounds-magazine": 45.0
+  }
+ },
+ {
+  "id": "bp-a3fc1615889559832227",
+  "ref": [
+   -14.5,
+   -4.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -15,
+     -3
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -15,
+     3
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     14,
+     3
+    ]
+   }
+  ],
+  "drains": [],
+  "expect": {
+   "low-density-structure": 263.2
+  }
+ },
+ {
+  "id": "bp-395a8bf2bb2b1e378158",
+  "ref": [
+   -194.5,
+   114.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -193,
+     139
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -183,
+     139
+    ],
+    "items": [
+     "copper-cable",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -184,
+     139
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -193,
+    116
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 2566.8
+  }
+ },
+ {
+  "id": "bp-76299b04292095ad8bbd",
+  "ref": [
+   -470.5,
+   84.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -445,
+     86
+    ],
+    "items": [
+     "uranium-ore"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -471,
+     92
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -464,
+    86
+   ]
+  ],
+  "expect": {
+   "uranium-235": 225.6,
+   "uranium-238": 225.6
+  }
+ },
+ {
+  "id": "bp-a327ab0a3ec187ff9b07",
+  "ref": [
+   19.5,
+   423.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     19,
+     440
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     36,
+     440
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     27,
+     423
+    ]
+   },
+   {
+    "t": [
+     28,
+     423
+    ]
+   }
+  ],
+  "drains": [
+   [
+    19,
+    423
+   ],
+   [
+    36,
+    423
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 720.0
+  }
+ },
+ {
+  "id": "bp-3c673e727a204fc23359",
+  "ref": [
+   -1.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -2,
+     1
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     6
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     0
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -2,
+     7
+    ]
+   },
+   {
+    "t": [
+     33,
+     0
+    ]
+   }
+  ],
+  "drains": [
+   [
+    33,
+    6
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 90.0
+  }
+ },
+ {
+  "id": "bp-fdbcf092bc15001e6ab5",
+  "ref": [
+   -4.5,
+   -23.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     3,
+     23
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -3,
+     -18
+    ]
+   },
+   {
+    "t": [
+     3,
+     -24
+    ]
+   }
+  ],
+  "drains": [
+   [
+    3,
+    -18
+   ],
+   [
+    3,
+    17
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 924.0,
+   "copper-cable": 636.0
+  }
+ },
+ {
+  "id": "bp-af75aa8eace96cadc86d",
+  "ref": [
+   -75.5,
+   88.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -76,
+     89
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     -76,
+     94
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -76,
+     95
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -73,
+     88
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -41,
+     88
+    ]
+   },
+   {
+    "t": [
+     -41,
+     94
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -66,
+    94
+   ],
+   [
+    -41,
+    95
+   ]
+  ],
+  "expect": {
+   "firearm-magazine": 5.0,
+   "piercing-rounds-magazine": 400.0
+  }
+ },
+ {
+  "id": "bp-990068001b83928ac531",
+  "ref": [
+   -1.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -2,
+     0
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     13
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     14
+    ],
+    "items": [
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -2,
+     7
+    ]
+   },
+   {
+    "t": [
+     0,
+     6
+    ]
+   },
+   {
+    "t": [
+     12,
+     8
+    ]
+   },
+   {
+    "t": [
+     16,
+     6
+    ]
+   }
+  ],
+  "drains": [],
+  "expect": {
+   "military-science-pack": 45.0,
+   "piercing-rounds-magazine": 7.5,
+   "stone-wall": 15.0
+  }
+ },
+ {
+  "id": "bp-ebe47fa244f0236f419b",
+  "ref": [
+   -179.5,
+   -338.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -142,
+     -337
+    ],
+    "items": [
+     "uranium-ore"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -180,
+     -331
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -173,
+    -337
+   ]
+  ],
+  "expect": {
+   "uranium-235": 338.4,
+   "uranium-238": 338.4
+  }
+ },
+ {
+  "id": "bp-85f6a5f39578685bd13d",
+  "ref": [
+   24.5,
+   -378.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     24,
+     -376
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     24,
+     -373
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     27,
+     -372
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     73,
+     -377
+    ]
+   },
+   {
+    "t": [
+     73,
+     -376
+    ]
+   }
+  ],
+  "drains": [
+   [
+    36,
+    -376
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 90.0,
+   "logistic-science-pack": 90.0
+  }
+ },
+ {
+  "id": "bp-c62b4a4f21afe21213d2",
+  "ref": [
+   -190.5,
+   239.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -174,
+     254
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -173,
+     239
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -173,
+     255
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -173,
+     256
+    ],
+    "items": [
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -191,
+     240
+    ]
+   },
+   {
+    "t": [
+     -188,
+     247
+    ]
+   },
+   {
+    "t": [
+     -175,
+     246
+    ]
+   },
+   {
+    "t": [
+     -174,
+     247
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -191,
+    239
+   ],
+   [
+    -191,
+    254
+   ],
+   [
+    -191,
+    255
+   ],
+   [
+    -191,
+    256
+   ],
+   [
+    -189,
+    245
+   ],
+   [
+    -186,
+    255
+   ]
+  ],
+  "expect": {
+   "firearm-magazine": 15.0,
+   "military-science-pack": 45.0,
+   "piercing-rounds-magazine": 7.5,
+   "stone-wall": 45.0
+  }
+ },
+ {
+  "id": "bp-b763799ae847b324ee76",
+  "ref": [
+   -1.5,
+   1.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -2,
+     8
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     -2,
+     13
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     15
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     16
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     9
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -2,
+     4
+    ]
+   },
+   {
+    "t": [
+     2,
+     5
+    ]
+   },
+   {
+    "t": [
+     2,
+     6
+    ]
+   },
+   {
+    "t": [
+     16,
+     9
+    ]
+   }
+  ],
+  "drains": [],
+  "expect": {
+   "iron-stick": 60.0,
+   "production-science-pack": 45.0,
+   "rail": 30.0
+  }
+ },
+ {
+  "id": "bp-34605349ca659902277c",
+  "ref": [
+   -2.5,
+   1.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -3,
+     5
+    ],
+    "items": [
+     "advanced-circuit",
+     "sulfur"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     11
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     2,
+     11
+    ],
+    "items": [
+     "steel-plate"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     35,
+     4
+    ],
+    "items": [
+     "advanced-circuit",
+     "sulfur"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -3,
+     4
+    ]
+   },
+   {
+    "t": [
+     35,
+     10
+    ]
+   }
+  ],
+  "drains": [
+   [
+    35,
+    5
+   ],
+   [
+    35,
+    11
+   ]
+  ],
+  "expect": {
+   "chemical-science-pack": 45.0,
+   "iron-gear-wheel": 45.0
+  }
+ },
+ {
+  "id": "bp-311134414a76fd909baa",
+  "ref": [
+   -2.5,
+   -30.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -2,
+     31
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -1,
+     31
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -3,
+     31
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -2,
+    -31
+   ],
+   [
+    -1,
+    -31
+   ]
+  ],
+  "expect": {
+   "low-density-structure": 60.0
+  }
+ },
+ {
+  "id": "bp-e8786d4641d512effe8b",
+  "ref": [
+   -93.5,
+   -99.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -71,
+     -100
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -71,
+     -90
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -71,
+     -84
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -71,
+     -83
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -93,
+     -93
+    ]
+   },
+   {
+    "t": [
+     -92,
+     -92
+    ]
+   },
+   {
+    "t": [
+     -71,
+     -99
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -94,
+    -100
+   ],
+   [
+    -94,
+    -90
+   ],
+   [
+    -94,
+    -84
+   ],
+   [
+    -94,
+    -83
+   ]
+  ],
+  "expect": {
+   "electric-furnace": 3.0,
+   "production-science-pack": 45.0,
+   "rail": 18.0
+  }
+ },
+ {
+  "id": "bp-826de1213b14fbd2902f",
+  "ref": [
+   -1.5,
+   -35.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     1,
+     35
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     2,
+     33
+    ],
+    "items": [
+     "steel-plate"
+    ],
+    "lanes": [
+     1
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     2,
+     -36
+    ]
+   },
+   {
+    "t": [
+     3,
+     35
+    ]
+   }
+  ],
+  "drains": [],
+  "expect": {
+   "engine-unit": 90.0
+  }
+ },
+ {
+  "id": "bp-ca77a46b33c65cd421c1",
+  "ref": [
+   -174.5,
+   13.0
+  ],
+  "inputs": [
+   {
+    "t": [
+     -170,
+     15
+    ],
+    "items": [
+     "iron-plate",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     -163,
+     13
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -156,
+     15
+    ],
+    "items": [
+     "iron-plate",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -170,
+     34
+    ]
+   },
+   {
+    "t": [
+     -156,
+     34
+    ]
+   },
+   {
+    "t": [
+     -154,
+     13
+    ]
+   },
+   {
+    "t": [
+     -150,
+     13
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -164,
+    34
+   ],
+   [
+    -163,
+    34
+   ],
+   [
+    -162,
+    34
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 90.0,
+   "electronic-circuit": 180.0
+  }
+ },
+ {
+  "id": "bp-4f838b3853b212403201",
+  "ref": [
+   -198.5,
+   241.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -165,
+     242
+    ],
+    "items": [
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -164,
+     241
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -164,
+     243
+    ],
+    "items": [
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -164,
+     249
+    ],
+    "items": [
+     "advanced-circuit",
+     "sulfur"
+    ],
+    "lanes": [
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -199,
+     249
+    ]
+   },
+   {
+    "t": [
+     -170,
+     242
+    ]
+   },
+   {
+    "t": [
+     -164,
+     255
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -199,
+    241
+   ],
+   [
+    -199,
+    243
+   ],
+   [
+    -169,
+    242
+   ]
+  ],
+  "expect": {
+   "chemical-science-pack": 45.0,
+   "iron-gear-wheel": 45.0
+  }
+ },
+ {
+  "id": "bp-9c6a7f879adb1836ee77",
+  "ref": [
+   -40.5,
+   191.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -6,
+     194
+    ],
+    "items": [
+     "advanced-circuit",
+     "sulfur"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -6,
+     202
+    ],
+    "items": [
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -6,
+     204
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -39,
+     196
+    ]
+   },
+   {
+    "t": [
+     -7,
+     203
+    ]
+   },
+   {
+    "t": [
+     -6,
+     195
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -41,
+    194
+   ],
+   [
+    -41,
+    202
+   ],
+   [
+    -41,
+    204
+   ]
+  ],
+  "expect": {
+   "chemical-science-pack": 45.0,
+   "iron-gear-wheel": 45.0
+  }
+ },
+ {
+  "id": "bp-97611e607fb030ff489a",
+  "ref": [
+   -17.5,
+   -8.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     17,
+     -6
+    ],
+    "items": [
+     "uranium-ore"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     17,
+     4
+    ],
+    "items": [
+     "uranium-ore"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -18,
+     -5
+    ]
+   },
+   {
+    "t": [
+     -18,
+     5
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -18,
+    4
+   ],
+   [
+    -17,
+    -6
+   ]
+  ],
+  "expect": {
+   "uranium-235": 240.0,
+   "uranium-238": 240.0
+  }
+ },
+ {
+  "id": "bp-f8f4946096741ba37242",
+  "ref": [
+   -37.5,
+   -3.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     20,
+     -4
+    ],
+    "items": [
+     "inserter",
+     "iron-gear-wheel",
+     "iron-plate",
+     "transport-belt"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     29,
+     3
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     38,
+     -4
+    ],
+    "items": [
+     "copper-plate",
+     "iron-gear-wheel",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     38,
+     3
+    ],
+    "items": [
+     "copper-plate",
+     "electronic-circuit",
+     "inserter",
+     "iron-gear-wheel",
+     "iron-plate",
+     "transport-belt"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -37,
+     2
+    ]
+   },
+   {
+    "t": [
+     -34,
+     2
+    ]
+   },
+   {
+    "t": [
+     -31,
+     -4
+    ]
+   },
+   {
+    "t": [
+     -28,
+     2
+    ]
+   },
+   {
+    "t": [
+     -14,
+     -4
+    ]
+   },
+   {
+    "t": [
+     13,
+     2
+    ]
+   },
+   {
+    "t": [
+     24,
+     2
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -37,
+    3
+   ],
+   [
+    16,
+    0
+   ],
+   [
+    25,
+    -4
+   ]
+  ],
+  "expect": {
+   "splitter": 15.0,
+   "underground-belt": 30.0
+  }
+ },
+ {
+  "id": "bp-805a7e063c5146421329",
+  "ref": [
+   -140.5,
+   -49.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -139,
+     38
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -137,
+     38
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -133,
+     -45
+    ]
+   },
+   {
+    "t": [
+     -133,
+     -18
+    ]
+   },
+   {
+    "t": [
+     -133,
+     9
+    ]
+   },
+   {
+    "t": [
+     -133,
+     38
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -139,
+    -45
+   ],
+   [
+    -139,
+    -8
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 1848.0,
+   "copper-cable": 264.0
+  }
+ },
+ {
+  "id": "bp-a50d391bb3e329911257",
+  "ref": [
+   -26.5,
+   -4.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -27,
+     -3
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -27,
+     0
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -27,
+     2
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -25,
+     1
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     -24,
+     0
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     22,
+     -1
+    ]
+   },
+   {
+    "t": [
+     22,
+     1
+    ]
+   },
+   {
+    "t": [
+     26,
+     0
+    ]
+   }
+  ],
+  "drains": [
+   [
+    22,
+    0
+   ]
+  ],
+  "expect": {
+   "piercing-rounds-magazine": 360.0
+  }
+ },
+ {
+  "id": "bp-0844f13ba10273ccceda",
+  "ref": [
+   31.5,
+   -156.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     33,
+     -75
+    ],
+    "items": [
+     "copper-cable",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     39,
+     -75
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     33,
+     -154
+    ]
+   },
+   {
+    "t": [
+     33,
+     -125
+    ]
+   },
+   {
+    "t": [
+     33,
+     -81
+    ]
+   },
+   {
+    "t": [
+     38,
+     -75
+    ]
+   },
+   {
+    "t": [
+     39,
+     -155
+    ]
+   },
+   {
+    "t": [
+     39,
+     -125
+    ]
+   }
+  ],
+  "drains": [
+   [
+    33,
+    -89
+   ],
+   [
+    39,
+    -101
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 1291.5,
+   "electronic-circuit": 3.0
+  }
+ },
+ {
+  "id": "bp-e87da92b1421de676d48",
+  "ref": [
+   39.5,
+   52.0
+  ],
+  "inputs": [
+   {
+    "t": [
+     44,
+     150
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     45,
+     150
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     41,
+     59
+    ]
+   },
+   {
+    "t": [
+     41,
+     98
+    ]
+   },
+   {
+    "t": [
+     47,
+     98
+    ]
+   },
+   {
+    "t": [
+     47,
+     150
+    ]
+   }
+  ],
+  "drains": [
+   [
+    43,
+    136
+   ],
+   [
+    47,
+    57
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 1848.0,
+   "copper-cable": 264.0
+  }
+ },
+ {
+  "id": "bp-41e2a6353ffdf3e40d9f",
+  "ref": [
+   266.5,
+   -816.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     330,
+     -809
+    ],
+    "items": [
+     "uranium-ore"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     290,
+     -809
+    ]
+   },
+   {
+    "t": [
+     330,
+     -799
+    ]
+   }
+  ],
+  "drains": [],
+  "expect": {
+   "uranium-235": 1419.4,
+   "uranium-238": 32.9
+  }
+ },
+ {
+  "id": "bp-4d077aa96053ee6cb193",
+  "ref": [
+   14.5,
+   -722.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     78,
+     -715
+    ],
+    "items": [
+     "uranium-ore"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     38,
+     -715
+    ]
+   },
+   {
+    "t": [
+     78,
+     -721
+    ]
+   },
+   {
+    "t": [
+     78,
+     -705
+    ]
+   }
+  ],
+  "drains": [],
+  "expect": {
+   "uranium-235": 1419.4,
+   "uranium-238": 32.9
+  }
+ },
+ {
+  "id": "bp-6c8df1f6f9a3d8582876",
+  "ref": [
+   -270.5,
+   -368.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -271,
+     -367
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     -271,
+     -366
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -271,
+     -363
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     -271,
+     -362
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     -271,
+     -361
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -271,
+     -357
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     -271,
+     -356
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -271,
+     -353
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     -271,
+     -352
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     -271,
+     -351
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -267,
+     -361
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     -267,
+     -351
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -238,
+     -367
+    ]
+   },
+   {
+    "t": [
+     -238,
+     -357
+    ]
+   },
+   {
+    "t": [
+     -233,
+     -364
+    ]
+   },
+   {
+    "t": [
+     -233,
+     -363
+    ]
+   },
+   {
+    "t": [
+     -233,
+     -354
+    ]
+   },
+   {
+    "t": [
+     -233,
+     -353
+    ]
+   },
+   {
+    "t": [
+     -204,
+     -367
+    ]
+   },
+   {
+    "t": [
+     -204,
+     -357
+    ]
+   },
+   {
+    "t": [
+     -198,
+     -363
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -249,
+    -361
+   ],
+   [
+    -249,
+    -351
+   ]
+  ],
+  "expect": {
+   "electric-furnace": 48.5714,
+   "iron-stick": 3192.0,
+   "production-science-pack": 1056.0,
+   "productivity-module": 8.5714,
+   "rail": 857.1429
+  }
+ },
+ {
+  "id": "bp-932dcb12239bab2064b4",
+  "ref": [
+   -2.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -3,
+     0
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     5
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     13
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     20
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     21
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     28
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     29
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -3,
+     18
+    ]
+   },
+   {
+    "t": [
+     0,
+     19
+    ]
+   }
+  ],
+  "drains": [
+   [
+    41,
+    0
+   ],
+   [
+    41,
+    5
+   ],
+   [
+    41,
+    13
+   ],
+   [
+    41,
+    20
+   ],
+   [
+    41,
+    21
+   ],
+   [
+    41,
+    28
+   ],
+   [
+    41,
+    29
+   ]
+  ],
+  "expect": {
+   "electric-furnace": 6.0,
+   "production-science-pack": 90.0
+  }
+ },
+ {
+  "id": "bp-df1e66a6cda4f0330bdf",
+  "ref": [
+   -12.5,
+   -27.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -13,
+     28
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -12,
+     28
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -11,
+     28
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     12,
+     28
+    ]
+   }
+  ],
+  "drains": [
+   [
+    9,
+    -22
+   ],
+   [
+    9,
+    -11
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    22
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 450.0
+  }
+ },
+ {
+  "id": "bp-39640bef8780b73252d3",
+  "ref": [
+   107.5,
+   -6.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     108,
+     -1
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     11
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     23
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     35
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     47
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     55
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     109,
+     55
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     -2
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     10
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     22
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     34
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     46
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     55
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     107,
+     55
+    ]
+   },
+   {
+    "t": [
+     129,
+     -1
+    ]
+   },
+   {
+    "t": [
+     129,
+     11
+    ]
+   },
+   {
+    "t": [
+     129,
+     23
+    ]
+   },
+   {
+    "t": [
+     129,
+     35
+    ]
+   },
+   {
+    "t": [
+     129,
+     47
+    ]
+   }
+  ],
+  "drains": [
+   [
+    108,
+    -7
+   ],
+   [
+    109,
+    -7
+   ],
+   [
+    132,
+    -7
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 450.0
+  }
+ },
+ {
+  "id": "bp-b3fbcde0fcb977f00795",
+  "ref": [
+   -619.5,
+   -1207.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -618,
+     -1203
+    ],
+    "items": [
+     "iron-plate",
+     "uranium-238"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -533,
+     -1189
+    ],
+    "items": [
+     "uranium-ore"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -619,
+     -1202
+    ]
+   },
+   {
+    "t": [
+     -617,
+     -1208
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -619,
+    -1203
+   ],
+   [
+    -593,
+    -1202
+   ],
+   [
+    -532,
+    -1189
+   ]
+  ],
+  "expect": {
+   "uranium-235": 258.0,
+   "uranium-fuel-cell": 240.0
+  }
+ },
+ {
+  "id": "bp-0407e9bd9c5f170bc375",
+  "ref": [
+   -277.5,
+   367.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -277,
+     473
+    ],
+    "items": [
+     "copper-plate",
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     -275,
+     476
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -273,
+     476
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -269,
+     476
+    ],
+    "items": [
+     "copper-plate",
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -265,
+     473
+    ],
+    "items": [
+     "copper-plate",
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -277,
+     367
+    ]
+   },
+   {
+    "t": [
+     -271,
+     476
+    ]
+   },
+   {
+    "t": [
+     -265,
+     367
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -278,
+    367
+   ],
+   [
+    -275,
+    477
+   ],
+   [
+    -273,
+    477
+   ],
+   [
+    -271,
+    477
+   ],
+   [
+    -269,
+    477
+   ],
+   [
+    -264,
+    367
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 450.0
+  }
+ },
+ {
+  "id": "bp-8792bbccdca0889d1e2a",
+  "ref": [
+   -7.5,
+   -53.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -7,
+     53
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     53
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -7,
+     -54
+    ]
+   },
+   {
+    "t": [
+     -1,
+     53
+    ]
+   },
+   {
+    "t": [
+     6,
+     -54
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -8,
+    -54
+   ],
+   [
+    0,
+    -54
+   ],
+   [
+    7,
+    -54
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 450.0
+  }
+ },
+ {
+  "id": "bp-104c318c701326e77af4",
+  "ref": [
+   -148.5,
+   47.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -149,
+     52
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -149,
+     63
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -149,
+     74
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -149,
+     85
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -144,
+     93
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -110,
+     61
+    ]
+   },
+   {
+    "t": [
+     -106,
+     85
+    ]
+   },
+   {
+    "t": [
+     -103,
+     51
+    ]
+   },
+   {
+    "t": [
+     -102,
+     90
+    ]
+   },
+   {
+    "t": [
+     -90,
+     90
+    ]
+   },
+   {
+    "t": [
+     -84,
+     76
+    ]
+   },
+   {
+    "t": [
+     -68,
+     62
+    ]
+   },
+   {
+    "t": [
+     -67,
+     56
+    ]
+   },
+   {
+    "t": [
+     -67,
+     64
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -121,
+    57
+   ],
+   [
+    -121,
+    58
+   ],
+   [
+    -121,
+    68
+   ],
+   [
+    -121,
+    69
+   ],
+   [
+    -121,
+    79
+   ],
+   [
+    -121,
+    80
+   ],
+   [
+    -121,
+    90
+   ],
+   [
+    -120,
+    47
+   ],
+   [
+    -68,
+    63
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 30.0,
+   "logistic-science-pack": 30.0
+  }
+ },
+ {
+  "id": "bp-b9e9625c1f6f697edfe6",
+  "ref": [
+   82.5,
+   -6.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     82,
+     -2
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     82,
+     10
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     82,
+     22
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     82,
+     34
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     82,
+     46
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     82,
+     55
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     105,
+     55
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     106,
+     -1
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     106,
+     11
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     106,
+     23
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     106,
+     35
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     106,
+     47
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     106,
+     55
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     108,
+     -1
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     11
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     23
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     35
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     47
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     108,
+     55
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     109,
+     55
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     -2
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     10
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     22
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     34
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     46
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     132,
+     55
+    ],
+    "items": [
+     "electronic-circuit",
+     "plastic-bar"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     85,
+     -1
+    ]
+   },
+   {
+    "t": [
+     85,
+     11
+    ]
+   },
+   {
+    "t": [
+     85,
+     23
+    ]
+   },
+   {
+    "t": [
+     85,
+     35
+    ]
+   },
+   {
+    "t": [
+     85,
+     47
+    ]
+   },
+   {
+    "t": [
+     107,
+     55
+    ]
+   },
+   {
+    "t": [
+     129,
+     -1
+    ]
+   },
+   {
+    "t": [
+     129,
+     11
+    ]
+   },
+   {
+    "t": [
+     129,
+     23
+    ]
+   },
+   {
+    "t": [
+     129,
+     35
+    ]
+   },
+   {
+    "t": [
+     129,
+     47
+    ]
+   }
+  ],
+  "drains": [
+   [
+    82,
+    -7
+   ],
+   [
+    105,
+    -7
+   ],
+   [
+    106,
+    -7
+   ],
+   [
+    108,
+    -7
+   ],
+   [
+    109,
+    -7
+   ],
+   [
+    132,
+    -7
+   ]
+  ],
+  "expect": {
+   "advanced-circuit": 900.0
+  }
+ },
+ {
+  "id": "bp-4621a52f619a793c6640",
+  "ref": [
+   16.5,
+   -73.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     16,
+     -70
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     16,
+     -69
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     16,
+     -68
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     21,
+     -66
+    ]
+   }
+  ],
+  "drains": [
+   [
+    21,
+    -70
+   ],
+   [
+    21,
+    -69
+   ],
+   [
+    21,
+    -68
+   ]
+  ],
+  "expect": {
+   "low-density-structure": 16.8
+  }
+ },
+ {
+  "id": "bp-83f23cc3439fd41542cb",
+  "ref": [
+   26.5,
+   88.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     26,
+     89
+    ],
+    "items": [
+     "uranium-238"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     34,
+     89
+    ]
+   }
+  ],
+  "drains": [
+   [
+    31,
+    89
+   ]
+  ],
+  "expect": {
+   "uranium-235": 2.0
+  }
+ },
+ {
+  "id": "bp-c3d717e5c5bba1892290",
+  "ref": [
+   0.5,
+   1.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     5,
+     4
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     5,
+     10
+    ]
+   }
+  ],
+  "drains": [
+   [
+    0,
+    4
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 90.0
+  }
+ },
+ {
+  "id": "bp-9fa0e94a74eb24b0f527",
+  "ref": [
+   0.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     6,
+     0
+    ],
+    "items": [
+     "electronic-circuit",
+     "iron-gear-wheel",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     6,
+     6
+    ],
+    "items": [
+     "electronic-circuit",
+     "iron-gear-wheel",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     6,
+     12
+    ]
+   }
+  ],
+  "drains": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    6
+   ]
+  ],
+  "expect": {
+   "logistic-science-pack": 37.5
+  }
+ },
+ {
+  "id": "bp-bb42675d24b7801d8da0",
+  "ref": [
+   0.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     0,
+     0
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     10
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     8,
+     0
+    ]
+   }
+  ],
+  "drains": [
+   [
+    8,
+    10
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 180.0
+  }
+ },
+ {
+  "id": "bp-e8a1b802be98cb943c78",
+  "ref": [
+   -2.5,
+   -4.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -3,
+     -5
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     -1
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     9
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     -3
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     1,
+     3
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     8,
+     5
+    ]
+   }
+  ],
+  "drains": [
+   [
+    3,
+    9
+   ],
+   [
+    7,
+    -3
+   ]
+  ],
+  "expect": {
+   "rail": 360.0
+  }
+ },
+ {
+  "id": "bp-96f2ddb2b7c3a873ebbd",
+  "ref": [
+   0.5,
+   1.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     0,
+     3
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     5
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     18,
+     5
+    ]
+   }
+  ],
+  "drains": [
+   [
+    16,
+    4
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 360.0
+  }
+ },
+ {
+  "id": "bp-2688e88d412239b7229c",
+  "ref": [
+   345.5,
+   -548.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     358,
+     -548
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     358,
+     -546
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     358,
+     -544
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     358,
+     -541
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     358,
+     -539
+    ]
+   }
+  ],
+  "drains": [
+   [
+    345,
+    -548
+   ],
+   [
+    345,
+    -546
+   ],
+   [
+    345,
+    -541
+   ]
+  ],
+  "expect": {
+   "production-science-pack": 37.5
+  }
+ },
+ {
+  "id": "bp-1fa3ee8041e80f92d3f5",
+  "ref": [
+   9.5,
+   110.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     10,
+     110
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     10,
+     122
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     22,
+     116
+    ]
+   }
+  ],
+  "drains": [
+   [
+    22,
+    110
+   ],
+   [
+    22,
+    122
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 900.0
+  }
+ },
+ {
+  "id": "bp-9f16ac8f413a802fc3d7",
+  "ref": [
+   -3.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -4,
+     1
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -4,
+     4
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -4,
+     5
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     -3,
+     3
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     6
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     10,
+     5
+    ]
+   }
+  ],
+  "drains": [
+   [
+    9,
+    0
+   ]
+  ],
+  "expect": {
+   "electric-furnace": 27.0
+  }
+ },
+ {
+  "id": "bp-41d7795173d2736bdee9",
+  "ref": [
+   0.5,
+   1.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     0,
+     3
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     5
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     19,
+     4
+    ]
+   }
+  ],
+  "drains": [
+   [
+    16,
+    4
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 360.0
+  }
+ },
+ {
+  "id": "bp-81886fa2f0f9c774e254",
+  "ref": [
+   52.5,
+   125.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     53,
+     125
+    ],
+    "items": [
+     "copper-cable",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     53,
+     135
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     53,
+     136
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     59,
+     135
+    ]
+   }
+  ],
+  "drains": [
+   [
+    63,
+    125
+   ],
+   [
+    63,
+    135
+   ]
+  ],
+  "expect": {
+   "piercing-rounds-magazine": 13.125
+  }
+ },
+ {
+  "id": "bp-2a6cf8d0dfc6052dbffb",
+  "ref": [
+   52.5,
+   125.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     53,
+     125
+    ],
+    "items": [
+     "copper-cable",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     53,
+     135
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     53,
+     136
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     59,
+     135
+    ]
+   }
+  ],
+  "drains": [
+   [
+    63,
+    125
+   ],
+   [
+    63,
+    135
+   ]
+  ],
+  "expect": {
+   "piercing-rounds-magazine": 21.875
+  }
+ },
+ {
+  "id": "bp-d85f43d6f017990d3a2d",
+  "ref": [
+   47.5,
+   161.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     48,
+     161
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     48,
+     163
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     48,
+     167
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     48,
+     169
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     58,
+     161
+    ]
+   },
+   {
+    "t": [
+     58,
+     168
+    ]
+   }
+  ],
+  "drains": [
+   [
+    55,
+    168
+   ],
+   [
+    56,
+    162
+   ]
+  ],
+  "expect": {
+   "piercing-rounds-magazine": 45.0
+  }
+ },
+ {
+  "id": "bp-06a25995496a7571ce93",
+  "ref": [
+   47.5,
+   161.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     48,
+     161
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     48,
+     163
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     48,
+     167
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     48,
+     169
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     58,
+     161
+    ]
+   },
+   {
+    "t": [
+     58,
+     168
+    ]
+   }
+  ],
+  "drains": [
+   [
+    55,
+    168
+   ],
+   [
+    56,
+    162
+   ]
+  ],
+  "expect": {
+   "piercing-rounds-magazine": 75.0
+  }
+ },
+ {
+  "id": "bp-0e5fd8e6528669ef8485",
+  "ref": [
+   11.5,
+   111.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     12,
+     111
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     12,
+     123
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     12,
+     117
+    ]
+   }
+  ],
+  "drains": [
+   [
+    25,
+    111
+   ],
+   [
+    25,
+    123
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 900.0
+  }
+ },
+ {
+  "id": "bp-bca51d69ff054b49a8c5",
+  "ref": [
+   10.5,
+   110.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     10,
+     110
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     22,
+     116
+    ]
+   }
+  ],
+  "drains": [
+   [
+    22,
+    110
+   ],
+   [
+    22,
+    122
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 900.0
+  }
+ },
+ {
+  "id": "bp-750d5e6754c48b25c528",
+  "ref": [
+   12.5,
+   111.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     12,
+     111
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     25,
+     117
+    ]
+   }
+  ],
+  "drains": [
+   [
+    25,
+    111
+   ],
+   [
+    25,
+    123
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 900.0
+  }
+ },
+ {
+  "id": "bp-79a57176f26cf07dbfcc",
+  "ref": [
+   -0.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -1,
+     5
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -1,
+     7
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     19,
+     6
+    ]
+   }
+  ],
+  "drains": [
+   [
+    17,
+    6
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 360.0
+  }
+ },
+ {
+  "id": "bp-fef2b4c3ef1445e3b24b",
+  "ref": [
+   0.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     0,
+     5
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     7
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     18,
+     6
+    ]
+   }
+  ],
+  "drains": [
+   [
+    16,
+    6
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 360.0
+  }
+ },
+ {
+  "id": "bp-5d2d24719a5404b1c08c",
+  "ref": [
+   -0.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -1,
+     5
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -1,
+     7
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     20,
+     6
+    ]
+   }
+  ],
+  "drains": [
+   [
+    17,
+    6
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 360.0
+  }
+ },
+ {
+  "id": "bp-905d643dd535ff970b3d",
+  "ref": [
+   0.5,
+   1.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     0,
+     3
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     5
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     18,
+     5
+    ]
+   }
+  ],
+  "drains": [
+   [
+    18,
+    4
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 360.0
+  }
+ },
+ {
+  "id": "bp-895e50840e7d8cf6a036",
+  "ref": [
+   35.5,
+   109.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     35,
+     109
+    ],
+    "items": [
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     35,
+     110
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     35,
+     112
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     48,
+     118
+    ]
+   },
+   {
+    "t": [
+     48,
+     119
+    ]
+   },
+   {
+    "t": [
+     48,
+     120
+    ]
+   }
+  ],
+  "drains": [
+   [
+    44,
+    110
+   ],
+   [
+    48,
+    110
+   ]
+  ],
+  "expect": {
+   "gun-turret": 5.625,
+   "shotgun-shell": 15.0,
+   "stone-wall": 90.0
+  }
+ },
+ {
+  "id": "bp-072472d342a8e6f4714a",
+  "ref": [
+   0.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     0,
+     0
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     1
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     13
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     14
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     8,
+     7
+    ]
+   },
+   {
+    "t": [
+     8,
+     8
+    ]
+   }
+  ],
+  "drains": [
+   [
+    6,
+    13
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    8,
+    1
+   ]
+  ],
+  "expect": {
+   "piercing-rounds-magazine": 75.0
+  }
+ },
+ {
+  "id": "bp-f2c43604217963da563b",
+  "ref": [
+   -293.5,
+   -374.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -293,
+     -375
+    ],
+    "items": [
+     "rocket-fuel",
+     "uranium-235"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -293,
+     -373
+    ],
+    "items": [
+     "rocket-fuel",
+     "uranium-235"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -291,
+     -368
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -271,
+    -374
+   ]
+  ],
+  "expect": {
+   "nuclear-fuel": 5.3333
+  }
+ },
+ {
+  "id": "bp-30a66c718f8c3df3efa3",
+  "ref": [
+   35.5,
+   92.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     35,
+     93
+    ],
+    "items": [
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     35,
+     94
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     35,
+     96
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     49,
+     101
+    ]
+   },
+   {
+    "t": [
+     49,
+     103
+    ]
+   },
+   {
+    "t": [
+     49,
+     105
+    ]
+   }
+  ],
+  "drains": [
+   [
+    44,
+    94
+   ],
+   [
+    48,
+    94
+   ]
+  ],
+  "expect": {
+   "gun-turret": 3.75,
+   "shotgun-shell": 10.0,
+   "stone-wall": 60.0
+  }
+ },
+ {
+  "id": "bp-6d854dd876169cda02cf",
+  "ref": [
+   -3.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -4,
+     1
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -4,
+     4
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     3
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     20,
+     5
+    ]
+   }
+  ],
+  "drains": [
+   [
+    19,
+    0
+   ]
+  ],
+  "expect": {
+   "productivity-module": 21.0
+  }
+ },
+ {
+  "id": "bp-a895905c3450d595a6dd",
+  "ref": [
+   60.5,
+   352.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     64,
+     370
+    ],
+    "items": [
+     "advanced-circuit",
+     "defender-capsule",
+     "electronic-circuit"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     65,
+     370
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     66,
+     360
+    ],
+    "items": [
+     "advanced-circuit"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     66,
+     370
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     64,
+     352
+    ]
+   },
+   {
+    "t": [
+     66,
+     358
+    ]
+   }
+  ],
+  "drains": [
+   [
+    64,
+    363
+   ],
+   [
+    64,
+    367
+   ],
+   [
+    66,
+    353
+   ],
+   [
+    66,
+    363
+   ],
+   [
+    66,
+    367
+   ]
+  ],
+  "expect": {
+   "firearm-magazine": 9.0,
+   "iron-gear-wheel": 56.25
+  }
+ },
+ {
+  "id": "bp-d998c9a3062b4631ff4f",
+  "ref": [
+   60.5,
+   352.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     64,
+     370
+    ],
+    "items": [
+     "advanced-circuit",
+     "defender-capsule",
+     "electronic-circuit"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     65,
+     370
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     66,
+     360
+    ],
+    "items": [
+     "advanced-circuit"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     66,
+     370
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     64,
+     352
+    ]
+   },
+   {
+    "t": [
+     66,
+     358
+    ]
+   }
+  ],
+  "drains": [
+   [
+    64,
+    363
+   ],
+   [
+    64,
+    367
+   ],
+   [
+    66,
+    353
+   ],
+   [
+    66,
+    363
+   ],
+   [
+    66,
+    367
+   ]
+  ],
+  "expect": {
+   "firearm-magazine": 15.0,
+   "iron-gear-wheel": 93.75
+  }
+ },
+ {
+  "id": "bp-b226f41e8aa62ab2d69a",
+  "ref": [
+   -8.5,
+   -0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -6,
+     -1
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -6,
+     1
+    ],
+    "items": [
+     "copper-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -6,
+     7
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -6,
+     13
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     4,
+     3
+    ]
+   }
+  ],
+  "drains": [
+   [
+    7,
+    1
+   ],
+   [
+    8,
+    -1
+   ],
+   [
+    14,
+    7
+   ],
+   [
+    14,
+    13
+   ]
+  ],
+  "expect": {
+   "firearm-magazine": 30.0
+  }
+ },
+ {
+  "id": "bp-89676968422a85c767fd",
+  "ref": [
+   -6.5,
+   -6.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -7,
+     4
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -6,
+     -1
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     -5
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     13,
+     -7
+    ]
+   },
+   {
+    "t": [
+     13,
+     -1
+    ]
+   },
+   {
+    "t": [
+     13,
+     5
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -7,
+    3
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 90.0
+  }
+ },
+ {
+  "id": "bp-ae5bd07127c841ea0e83",
+  "ref": [
+   -7.5,
+   93.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -7,
+     93
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -7,
+     105
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     11,
+     99
+    ]
+   }
+  ],
+  "drains": [
+   [
+    11,
+    93
+   ],
+   [
+    11,
+    105
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 900.0
+  }
+ },
+ {
+  "id": "bp-9ac01b9b08b5e6398a35",
+  "ref": [
+   -7.5,
+   -6.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -8,
+     4
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -6,
+     -1
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     -5
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     13,
+     -7
+    ]
+   },
+   {
+    "t": [
+     13,
+     -1
+    ]
+   },
+   {
+    "t": [
+     13,
+     5
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -7,
+    3
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 90.0
+  }
+ },
+ {
+  "id": "bp-eca70fd98b6110c359c9",
+  "ref": [
+   -164.5,
+   94.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -165,
+     102
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -164,
+     102
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -154,
+     102
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -151,
+     102
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -141,
+     102
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -140,
+     102
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -153,
+     102
+    ]
+   },
+   {
+    "t": [
+     -152,
+     102
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -165,
+    94
+   ],
+   [
+    -164,
+    94
+   ],
+   [
+    -154,
+    94
+   ],
+   [
+    -151,
+    94
+   ],
+   [
+    -141,
+    94
+   ],
+   [
+    -140,
+    94
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 360.0
+  }
+ },
+ {
+  "id": "bp-19e021136cee1624ffbf",
+  "ref": [
+   -9.5,
+   -6.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     6,
+     -7
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     9,
+     -7
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -10,
+     -7
+    ]
+   },
+   {
+    "t": [
+     -7,
+     2
+    ]
+   }
+  ],
+  "drains": [
+   [
+    6,
+    6
+   ],
+   [
+    9,
+    6
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 60.0
+  }
+ },
+ {
+  "id": "bp-7c9f8907f4d9ab461cb3",
+  "ref": [
+   -9.5,
+   -5.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     6,
+     -6
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     9,
+     -6
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -10,
+     -6
+    ]
+   },
+   {
+    "t": [
+     -7,
+     2
+    ]
+   }
+  ],
+  "drains": [
+   [
+    6,
+    6
+   ],
+   [
+    9,
+    6
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 90.0
+  }
+ },
+ {
+  "id": "bp-302270cb7b0265300762",
+  "ref": [
+   -6.5,
+   93.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -7,
+     93
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     11,
+     99
+    ]
+   }
+  ],
+  "drains": [
+   [
+    11,
+    93
+   ],
+   [
+    11,
+    105
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 900.0
+  }
+ },
+ {
+  "id": "bp-0e77f47d1d596d3d0c2a",
+  "ref": [
+   -12.5,
+   -3.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -13,
+     4
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -12,
+     4
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     4
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     1,
+     4
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     11,
+     4
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     12,
+     4
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -1,
+     4
+    ]
+   },
+   {
+    "t": [
+     0,
+     4
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -13,
+    -4
+   ],
+   [
+    -12,
+    -4
+   ],
+   [
+    -2,
+    -4
+   ],
+   [
+    1,
+    -4
+   ],
+   [
+    11,
+    -4
+   ],
+   [
+    12,
+    -4
+   ]
+  ],
+  "expect": {
+   "electronic-circuit": 240.0
+  }
+ },
+ {
+  "id": "bp-00034dbcf381c4d645fd",
+  "ref": [
+   -5.5,
+   93.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -5,
+     93
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -5,
+     105
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -5,
+     99
+    ]
+   }
+  ],
+  "drains": [
+   [
+    14,
+    93
+   ],
+   [
+    14,
+    105
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 900.0
+  }
+ },
+ {
+  "id": "bp-251d6b410595f17ef1ec",
+  "ref": [
+   -4.5,
+   93.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -5,
+     93
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     14,
+     99
+    ]
+   }
+  ],
+  "drains": [
+   [
+    14,
+    93
+   ],
+   [
+    14,
+    105
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 900.0
+  }
+ },
+ {
+  "id": "bp-89a03e70401e73cf246f",
+  "ref": [
+   0.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     0,
+     0
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     2
+    ],
+    "items": [
+     "advanced-circuit",
+     "electronic-circuit",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     11
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     13
+    ],
+    "items": [
+     "iron-plate",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     15
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     17
+    ],
+    "items": [
+     "advanced-circuit",
+     "steel-plate",
+     "stone",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     13,
+     6
+    ]
+   }
+  ],
+  "drains": [
+   [
+    6,
+    1
+   ],
+   [
+    11,
+    0
+   ],
+   [
+    11,
+    16
+   ]
+  ],
+  "expect": {
+   "production-science-pack": 12.8571
+  }
+ },
+ {
+  "id": "bp-c62720db6a84b6c4dfbc",
+  "ref": [
+   6.5,
+   109.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     6,
+     109
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     6,
+     121
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     27,
+     115
+    ]
+   }
+  ],
+  "drains": [
+   [
+    22,
+    109
+   ],
+   [
+    22,
+    121
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 1800.0
+  }
+ },
+ {
+  "id": "bp-fd47f26f021d327fd95f",
+  "ref": [
+   5.5,
+   109.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     6,
+     109
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     6,
+     121
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     27,
+     115
+    ]
+   }
+  ],
+  "drains": [
+   [
+    26,
+    109
+   ],
+   [
+    26,
+    121
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 1800.0
+  }
+ },
+ {
+  "id": "bp-397d67b59bc934eda983",
+  "ref": [
+   16.5,
+   109.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     17,
+     109
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     17,
+     121
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     17,
+     115
+    ]
+   }
+  ],
+  "drains": [
+   [
+    38,
+    109
+   ],
+   [
+    38,
+    121
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 1800.0
+  }
+ },
+ {
+  "id": "bp-c5567c8d967b34955fc6",
+  "ref": [
+   99.5,
+   505.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     119,
+     505
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     119,
+     517
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     99,
+     511
+    ]
+   },
+   {
+    "t": [
+     103,
+     518
+    ]
+   }
+  ],
+  "drains": [
+   [
+    99,
+    505
+   ],
+   [
+    103,
+    517
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 45.0,
+   "iron-gear-wheel": 405.0
+  }
+ },
+ {
+  "id": "bp-9e044bb60f76164e9925",
+  "ref": [
+   -7.5,
+   -10.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     1,
+     -11
+    ],
+    "items": [
+     "electronic-circuit",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     6,
+     -11
+    ],
+    "items": [
+     "electronic-circuit",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -5,
+     -11
+    ]
+   },
+   {
+    "t": [
+     -4,
+     9
+    ]
+   }
+  ],
+  "drains": [
+   [
+    1,
+    10
+   ],
+   [
+    6,
+    10
+   ]
+  ],
+  "expect": {
+   "logistic-science-pack": 60.0,
+   "transport-belt": 60.0
+  }
+ },
+ {
+  "id": "bp-040abf202e71cd44c2b3",
+  "ref": [
+   -6.5,
+   -9.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     2,
+     -10
+    ],
+    "items": [
+     "electronic-circuit",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     7,
+     -10
+    ],
+    "items": [
+     "electronic-circuit",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -4,
+     -10
+    ]
+   },
+   {
+    "t": [
+     -3,
+     9
+    ]
+   }
+  ],
+  "drains": [
+   [
+    2,
+    10
+   ],
+   [
+    7,
+    10
+   ]
+  ],
+  "expect": {
+   "logistic-science-pack": 90.0,
+   "transport-belt": 90.0
+  }
+ },
+ {
+  "id": "bp-71a30c824fc9070db4b1",
+  "ref": [
+   307.5,
+   406.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     307,
+     408
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     307,
+     409
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     307,
+     410
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     307,
+     414
+    ],
+    "items": [
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     339,
+     409
+    ]
+   },
+   {
+    "t": [
+     339,
+     413
+    ]
+   }
+  ],
+  "drains": [
+   [
+    329,
+    408
+   ],
+   [
+    329,
+    414
+   ],
+   [
+    333,
+    408
+   ],
+   [
+    333,
+    414
+   ]
+  ],
+  "expect": {
+   "rail": 5700.0
+  }
+ },
+ {
+  "id": "bp-cfa254ddb96aed75665c",
+  "ref": [
+   -12.5,
+   -7.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -13,
+     4
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     6
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     1,
+     6
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     12,
+     4
+    ],
+    "items": [
+     "copper-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -1,
+     6
+    ]
+   },
+   {
+    "t": [
+     0,
+     6
+    ]
+   }
+  ],
+  "drains": [],
+  "expect": {
+   "electronic-circuit": 240.0
+  }
+ },
+ {
+  "id": "bp-a31e3a8f02bdcd2a89aa",
+  "ref": [
+   -1.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -2,
+     1
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     -2,
+     6
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     0,
+     0
+    ],
+    "items": [
+     "copper-plate",
+     "iron-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -2,
+     7
+    ]
+   },
+   {
+    "t": [
+     2,
+     8
+    ]
+   },
+   {
+    "t": [
+     3,
+     10
+    ]
+   },
+   {
+    "t": [
+     27,
+     0
+    ]
+   }
+  ],
+  "drains": [],
+  "expect": {
+   "automation-science-pack": 45.0,
+   "logistic-science-pack": 45.0
+  }
+ },
+ {
+  "id": "bp-2a0fd80f204fadf03b8b",
+  "ref": [
+   7.5,
+   108.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     8,
+     108
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     8,
+     120
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     43,
+     114
+    ]
+   }
+  ],
+  "drains": [
+   [
+    37,
+    108
+   ],
+   [
+    37,
+    120
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 2700.0
+  }
+ },
+ {
+  "id": "bp-41fe6f7eb1fc7d21f13b",
+  "ref": [
+   3.5,
+   109.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     4,
+     109
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     4,
+     121
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     4,
+     115
+    ]
+   }
+  ],
+  "drains": [
+   [
+    34,
+    109
+   ],
+   [
+    34,
+    121
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 2700.0
+  }
+ },
+ {
+  "id": "bp-380a81f90bff994eb799",
+  "ref": [
+   -8.5,
+   93.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -8,
+     93
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -8,
+     105
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     30,
+     99
+    ]
+   }
+  ],
+  "drains": [
+   [
+    24,
+    93
+   ],
+   [
+    24,
+    105
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 1800.0
+  }
+ },
+ {
+  "id": "bp-3500dc9fca7f2d43c756",
+  "ref": [
+   -8.5,
+   93.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -8,
+     93
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -8,
+     105
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -8,
+     99
+    ]
+   }
+  ],
+  "drains": [
+   [
+    25,
+    93
+   ],
+   [
+    25,
+    105
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 1800.0
+  }
+ },
+ {
+  "id": "bp-d3c13b72e0e922c47fee",
+  "ref": [
+   -3.5,
+   0.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -4,
+     5
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -4,
+     7
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -4,
+     10
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     0
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     2
+    ]
+   },
+   {
+    "t": [
+     -3,
+     12
+    ],
+    "items": [
+     "copper-plate",
+     "plastic-bar",
+     "steel-plate"
+    ],
+    "lanes": [
+     1
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     29,
+     4
+    ]
+   },
+   {
+    "t": [
+     29,
+     8
+    ]
+   }
+  ],
+  "drains": [
+   [
+    26,
+    6
+   ]
+  ],
+  "expect": {
+   "low-density-structure": 60.0
+  }
+ },
+ {
+  "id": "bp-0ff3135f1fde8d868a9f",
+  "ref": [
+   79.5,
+   501.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     116,
+     501
+    ],
+    "items": [
+     "transport-belt"
+    ],
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "t": [
+     121,
+     502
+    ],
+    "items": [
+     "electronic-circuit",
+     "inserter",
+     "iron-gear-wheel",
+     "iron-plate",
+     "transport-belt"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     121,
+     508
+    ],
+    "items": [
+     "electronic-circuit",
+     "inserter",
+     "iron-gear-wheel",
+     "iron-plate",
+     "transport-belt"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     79,
+     501
+    ]
+   },
+   {
+    "t": [
+     81,
+     502
+    ]
+   },
+   {
+    "t": [
+     121,
+     510
+    ]
+   }
+  ],
+  "drains": [
+   [
+    79,
+    510
+   ]
+  ],
+  "expect": {
+   "logistic-science-pack": 45.0
+  }
+ },
+ {
+  "id": "bp-67a3f4a064330c30617f",
+  "ref": [
+   -8.5,
+   93.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -8,
+     93
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -8,
+     105
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     45,
+     99
+    ]
+   }
+  ],
+  "drains": [
+   [
+    40,
+    93
+   ],
+   [
+    40,
+    105
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 2700.0
+  }
+ },
+ {
+  "id": "bp-aea260ed129e070e3218",
+  "ref": [
+   -6.5,
+   93.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     -6,
+     93
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     -6,
+     105
+    ],
+    "items": [
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -6,
+     99
+    ]
+   }
+  ],
+  "drains": [
+   [
+    43,
+    93
+   ],
+   [
+    43,
+    105
+   ]
+  ],
+  "expect": {
+   "iron-gear-wheel": 2700.0
+  }
+ },
+ {
+  "id": "bp-256d168ddc83fd8f66b5",
+  "ref": [
+   -12.0,
+   -29.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     26,
+     -1
+    ],
+    "items": [
+     "copper-plate",
+     "iron-gear-wheel",
+     "iron-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     37,
+     -3
+    ],
+    "items": [
+     "stone-brick"
+    ],
+    "lanes": [
+     1
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     67,
+     31
+    ]
+   }
+  ],
+  "drains": [
+   [
+    14,
+    -3
+   ],
+   [
+    15,
+    -19
+   ],
+   [
+    15,
+    -11
+   ],
+   [
+    16,
+    -5
+   ],
+   [
+    32,
+    -4
+   ],
+   [
+    34,
+    -5
+   ]
+  ],
+  "expect": {
+   "military-science-pack": 30.0
+  }
+ },
+ {
+  "id": "bp-b390083546b9fa8e593e",
+  "ref": [
+   28.5,
+   137.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     29,
+     137
+    ],
+    "items": [
+     "rocket-fuel",
+     "uranium-235"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     29,
+     139
+    ],
+    "items": [
+     "rocket-fuel",
+     "uranium-235"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     29,
+     143
+    ]
+   }
+  ],
+  "drains": [
+   [
+    35,
+    173
+   ]
+  ],
+  "expect": {
+   "nuclear-fuel": 56.0
+  }
+ },
+ {
+  "id": "bp-185aa663fc1f8763b78f",
+  "ref": [
+   2.5,
+   142.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     3,
+     142
+    ],
+    "items": [
+     "rocket-fuel",
+     "uranium-235"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     3,
+     144
+    ],
+    "items": [
+     "rocket-fuel",
+     "uranium-235"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     52,
+     148
+    ]
+   }
+  ],
+  "drains": [
+   [
+    9,
+    178
+   ]
+  ],
+  "expect": {
+   "nuclear-fuel": 56.0
+  }
+ },
+ {
+  "id": "bp-158f8cdc78dd4e9fcf7b",
+  "ref": [
+   -62.5,
+   524.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     26,
+     524
+    ],
+    "items": [
+     "coal",
+     "iron-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     26,
+     525
+    ],
+    "items": [
+     "copper-cable",
+     "copper-plate",
+     "electronic-circuit",
+     "iron-gear-wheel",
+     "iron-plate",
+     "iron-stick",
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     26,
+     532
+    ],
+    "items": [
+     "coal",
+     "copper-cable",
+     "copper-plate",
+     "electronic-circuit",
+     "inserter",
+     "iron-gear-wheel",
+     "iron-plate",
+     "iron-stick",
+     "pipe",
+     "steel-plate",
+     "stone-brick",
+     "transport-belt"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     26,
+     533
+    ],
+    "items": [
+     "copper-plate",
+     "electronic-circuit",
+     "inserter",
+     "iron-gear-wheel",
+     "iron-plate",
+     "pipe",
+     "steel-plate",
+     "transport-belt"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     26,
+     543
+    ],
+    "items": [
+     "copper-plate",
+     "iron-gear-wheel",
+     "iron-plate",
+     "steel-plate"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     26,
+     544
+    ],
+    "items": [
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   },
+   {
+    "t": [
+     26,
+     545
+    ],
+    "items": [
+     "steel-plate",
+     "stone-brick"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -61,
+     541
+    ]
+   },
+   {
+    "t": [
+     -46,
+     538
+    ]
+   },
+   {
+    "t": [
+     -42,
+     530
+    ]
+   },
+   {
+    "t": [
+     -10,
+     526
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -63,
+    531
+   ],
+   [
+    -63,
+    532
+   ],
+   [
+    -61,
+    538
+   ],
+   [
+    -61,
+    542
+   ],
+   [
+    -54,
+    540
+   ],
+   [
+    24,
+    524
+   ]
+  ],
+  "expect": {
+   "firearm-magazine": 45.0,
+   "piercing-rounds-magazine": 45.0
+  }
+ },
+ {
+  "id": "bp-197335f9a9c9ad8ec060",
+  "ref": [
+   -36.0,
+   -29.5
+  ],
+  "inputs": [
+   {
+    "t": [
+     18,
+     12
+    ],
+    "items": [
+     "electronic-circuit",
+     "iron-gear-wheel",
+     "iron-plate",
+     "iron-stick",
+     "pipe",
+     "steel-plate",
+     "stone"
+    ],
+    "lanes": [
+     1,
+     2
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "t": [
+     -36,
+     -10
+    ]
+   },
+   {
+    "t": [
+     -36,
+     0
+    ]
+   },
+   {
+    "t": [
+     1,
+     17
+    ]
+   },
+   {
+    "t": [
+     3,
+     2
+    ]
+   },
+   {
+    "t": [
+     10,
+     -1
+    ]
+   },
+   {
+    "t": [
+     13,
+     2
+    ]
+   },
+   {
+    "t": [
+     13,
+     29
+    ]
+   },
+   {
+    "t": [
+     16,
+     32
+    ]
+   },
+   {
+    "t": [
+     18,
+     5
+    ]
+   },
+   {
+    "t": [
+     20,
+     6
+    ]
+   },
+   {
+    "t": [
+     22,
+     11
+    ]
+   },
+   {
+    "t": [
+     26,
+     0
+    ]
+   },
+   {
+    "t": [
+     32,
+     31
+    ]
+   },
+   {
+    "t": [
+     34,
+     4
+    ]
+   },
+   {
+    "t": [
+     35,
+     22
+    ]
+   },
+   {
+    "t": [
+     36,
+     -4
+    ]
+   },
+   {
+    "t": [
+     38,
+     -1
+    ]
+   },
+   {
+    "t": [
+     66,
+     32
+    ]
+   }
+  ],
+  "drains": [
+   [
+    -36,
+    2
+   ],
+   [
+    -36,
+    12
+   ],
+   [
+    -36,
+    14
+   ],
+   [
+    -36,
+    24
+   ],
+   [
+    -36,
+    26
+   ],
+   [
+    -36,
+    36
+   ],
+   [
+    -36,
+    38
+   ],
+   [
+    -36,
+    48
+   ],
+   [
+    18,
+    27
+   ],
+   [
+    19,
+    2
+   ],
+   [
+    35,
+    37
+   ],
+   [
+    36,
+    2
+   ],
+   [
+    67,
+    -7
+   ],
+   [
+    67,
+    3
+   ],
+   [
+    67,
+    5
+   ],
+   [
+    67,
+    15
+   ],
+   [
+    67,
+    17
+   ],
+   [
+    67,
+    27
+   ]
+  ],
+  "expect": {
+   "automation-science-pack": 30.0,
+   "fast-transport-belt": 120.0,
+   "logistic-science-pack": 30.0
+  }
+ }
+]

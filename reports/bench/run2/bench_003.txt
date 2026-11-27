@@ -1,0 +1,121 @@
+SETUP	bp-104c318c701326e77af4	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=9	missing=0
+SETUP	bp-b9e9625c1f6f697edfe6	ok	failed=0	modules=0	powered=true	pole=true	ins=26	outs=11	missing=0
+SETUP	bp-b9e9625c1f6f697edfe6~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=26	outs=11	missing=0
+SETUP	bp-4621a52f619a793c6640	ok	failed=0	modules=12	powered=true	pole=true	ins=3	outs=1	missing=0
+SETUP	bp-83f23cc3439fd41542cb	ok	failed=0	modules=4	powered=true	pole=true	ins=1	outs=1	missing=0
+SETUP	bp-c3d717e5c5bba1892290	ok	failed=0	modules=16	powered=true	pole=true	ins=1	outs=1	missing=0
+SETUP	bp-9fa0e94a74eb24b0f527	ok	failed=0	modules=16	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-bb42675d24b7801d8da0	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-e8a1b802be98cb943c78	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=1	missing=0
+SETUP	bp-e8a1b802be98cb943c78~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=1	missing=0
+SETUP	bp-96f2ddb2b7c3a873ebbd	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-96f2ddb2b7c3a873ebbd~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-1f84f7c189337da51bac	ok	failed=0	modules=22	powered=true	pole=true	ins=4	outs=4	missing=0
+SETUP	bp-2688e88d412239b7229c	ok	failed=0	modules=8	powered=true	pole=true	ins=4	outs=1	missing=0
+SETUP	bp-2688e88d412239b7229c~swap	ok	failed=0	modules=8	powered=true	pole=true	ins=4	outs=1	missing=0
+SETUP	bp-1fa3ee8041e80f92d3f5	ok	failed=0	modules=18	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-9f16ac8f413a802fc3d7	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=1	missing=0
+SETUP	bp-d85f43d6f017990d3a2d	ok	failed=0	modules=10	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-d85f43d6f017990d3a2d~swap	ok	failed=0	modules=10	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-06a25995496a7571ce93	ok	failed=0	modules=15	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-06a25995496a7571ce93~swap	ok	failed=0	modules=15	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-0e5fd8e6528669ef8485	ok	failed=0	modules=18	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-bca51d69ff054b49a8c5	ok	failed=0	modules=0	powered=true	pole=true	ins=1	outs=1	missing=0
+SETUP	bp-750d5e6754c48b25c528	ok	failed=0	modules=0	powered=true	pole=true	ins=1	outs=1	missing=0
+SETUP	bp-895e50840e7d8cf6a036	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-895e50840e7d8cf6a036~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-072472d342a8e6f4714a	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-072472d342a8e6f4714a~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-f2c43604217963da563b	ok	failed=0	modules=16	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-f2c43604217963da563b~swap	ok	failed=0	modules=16	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-30a66c718f8c3df3efa3	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-30a66c718f8c3df3efa3~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-a895905c3450d595a6dd	ok	failed=0	modules=2	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-a895905c3450d595a6dd~swap	ok	failed=0	modules=2	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-d998c9a3062b4631ff4f	ok	failed=0	modules=2	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-d998c9a3062b4631ff4f~swap	ok	failed=0	modules=2	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-b226f41e8aa62ab2d69a	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=1	missing=0
+SETUP	bp-b226f41e8aa62ab2d69a~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=1	missing=0
+SETUP	bp-89676968422a85c767fd	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-ae5bd07127c841ea0e83	ok	failed=0	modules=20	powered=true	pole=true	ins=2	outs=1	missing=0
+ERROR	bp-1f84f7c189337da51bac	Unknown item name: calcite
+W	bp-104c318c701326e77af4	automation-science-pack=0,logistic-science-pack=0	steel-plate=311	working=99,no_ingredients=9,item_ingredient_shortage=42
+W	bp-b9e9625c1f6f697edfe6	advanced-circuit=0	electronic-circuit=7880,plastic-bar=7880	item_ingredient_shortage=120,full_output=20
+W	bp-b9e9625c1f6f697edfe6~swap	advanced-circuit=0	plastic-bar=7880,electronic-circuit=7880	item_ingredient_shortage=120,full_output=20
+W	bp-4621a52f619a793c6640	low-density-structure=4	low-density-structure=4	item_ingredient_shortage=1
+W	bp-83f23cc3439fd41542cb	uranium-235=0		item_ingredient_shortage=2
+W	bp-c3d717e5c5bba1892290	automation-science-pack=0		item_ingredient_shortage=4
+W	bp-9fa0e94a74eb24b0f527	logistic-science-pack=6	logistic-science-pack=6	item_ingredient_shortage=3,full_output=1
+W	bp-bb42675d24b7801d8da0	electronic-circuit=16	iron-plate=1717,electronic-circuit=1	full_output=5
+W	bp-e8a1b802be98cb943c78	rail=0	stone=1767,steel-plate=1764	item_ingredient_shortage=2,full_output=1
+W	bp-e8a1b802be98cb943c78~swap	rail=0	steel-plate=1767,stone=1764	item_ingredient_shortage=2,full_output=1
+W	bp-96f2ddb2b7c3a873ebbd	electronic-circuit=696	electronic-circuit=676	working=10
+W	bp-96f2ddb2b7c3a873ebbd~swap	electronic-circuit=696	electronic-circuit=675	working=10
+W	bp-1f84f7c189337da51bac	artillery-shell=0,explosive-cannon-shell=0		item_ingredient_shortage=4
+W	bp-2688e88d412239b7229c	production-science-pack=18	production-science-pack=18	item_ingredient_shortage=3,full_output=2
+W	bp-2688e88d412239b7229c~swap	production-science-pack=18	production-science-pack=18	item_ingredient_shortage=2,full_output=3
+W	bp-1fa3ee8041e80f92d3f5	iron-gear-wheel=1708	iron-gear-wheel=1676	working=6
+W	bp-9f16ac8f413a802fc3d7	electric-furnace=16	steel-plate=1081,advanced-circuit=1139,stone-brick=1093,electric-furnace=2	full_output=3
+W	bp-d85f43d6f017990d3a2d	piercing-rounds-magazine=54	piercing-rounds-magazine=52,firearm-magazine=21	working=4,item_ingredient_shortage=1
+W	bp-d85f43d6f017990d3a2d~swap	piercing-rounds-magazine=54	piercing-rounds-magazine=52,firearm-magazine=21	working=4,item_ingredient_shortage=1
+W	bp-06a25995496a7571ce93	piercing-rounds-magazine=92	piercing-rounds-magazine=91,firearm-magazine=42	working=4,item_ingredient_shortage=1
+W	bp-06a25995496a7571ce93~swap	piercing-rounds-magazine=92	piercing-rounds-magazine=91,firearm-magazine=42	working=4,item_ingredient_shortage=1
+W	bp-0e5fd8e6528669ef8485	iron-gear-wheel=1698	iron-gear-wheel=1624	working=6
+W	bp-bca51d69ff054b49a8c5	iron-gear-wheel=1658	iron-gear-wheel=1627	working=6
+W	bp-750d5e6754c48b25c528	iron-gear-wheel=1649	iron-gear-wheel=1614	working=6
+W	bp-895e50840e7d8cf6a036	gun-turret=7,shotgun-shell=27,stone-wall=99	stone-wall=99,shotgun-shell=27,gun-turret=7	working=4
+W	bp-895e50840e7d8cf6a036~swap	gun-turret=7,shotgun-shell=27,stone-wall=99	stone-wall=99,shotgun-shell=27,gun-turret=6	working=4
+W	bp-072472d342a8e6f4714a	piercing-rounds-magazine=92	piercing-rounds-magazine=92,firearm-magazine=41	working=4,item_ingredient_shortage=1
+W	bp-072472d342a8e6f4714a~swap	piercing-rounds-magazine=92	piercing-rounds-magazine=92,firearm-magazine=41	working=4,item_ingredient_shortage=1
+W	bp-f2c43604217963da563b	nuclear-fuel=8	nuclear-fuel=8	working=8
+W	bp-f2c43604217963da563b~swap	nuclear-fuel=8	nuclear-fuel=8	working=8
+W	bp-30a66c718f8c3df3efa3	gun-turret=6,shotgun-shell=18,stone-wall=99	stone-wall=94,shotgun-shell=17,gun-turret=5	working=4
+W	bp-30a66c718f8c3df3efa3~swap	gun-turret=5,shotgun-shell=18,stone-wall=99	stone-wall=94,shotgun-shell=17,gun-turret=5	full_output=1,working=3
+W	bp-a895905c3450d595a6dd	firearm-magazine=88,iron-gear-wheel=106	advanced-circuit=4139,defender-capsule=576,electronic-circuit=506	item_ingredient_shortage=2,working=6,full_output=1
+W	bp-a895905c3450d595a6dd~swap	firearm-magazine=88,iron-gear-wheel=106	advanced-circuit=4139,defender-capsule=576,electronic-circuit=506	item_ingredient_shortage=2,working=6,full_output=1
+W	bp-d998c9a3062b4631ff4f	firearm-magazine=148,iron-gear-wheel=153	advanced-circuit=6234,defender-capsule=882,electronic-circuit=761	item_ingredient_shortage=3,working=6
+W	bp-d998c9a3062b4631ff4f~swap	firearm-magazine=148,iron-gear-wheel=153	advanced-circuit=6234,defender-capsule=882,electronic-circuit=761	item_ingredient_shortage=3,working=6
+W	bp-b226f41e8aa62ab2d69a	firearm-magazine=86	firearm-magazine=86	working=2,item_ingredient_shortage=1
+W	bp-b226f41e8aa62ab2d69a~swap	firearm-magazine=86	firearm-magazine=86	working=2,item_ingredient_shortage=1
+W	bp-89676968422a85c767fd	automation-science-pack=0	copper-plate=1623	full_output=1,item_ingredient_shortage=10
+W	bp-ae5bd07127c841ea0e83	iron-gear-wheel=1666	iron-gear-wheel=1610	working=10
+M	bp-104c318c701326e77af4	automation-science-pack=0,logistic-science-pack=0	steel-plate=1208	working=98,no_ingredients=10,item_ingredient_shortage=42
+M	bp-b9e9625c1f6f697edfe6	advanced-circuit=0	electronic-circuit=21380,plastic-bar=21380	item_ingredient_shortage=120,full_output=20
+M	bp-b9e9625c1f6f697edfe6~swap	advanced-circuit=0	plastic-bar=21380,electronic-circuit=21380	item_ingredient_shortage=120,full_output=20
+M	bp-4621a52f619a793c6640	low-density-structure=4	low-density-structure=4	item_ingredient_shortage=1
+M	bp-83f23cc3439fd41542cb	uranium-235=0		item_ingredient_shortage=2
+M	bp-c3d717e5c5bba1892290	automation-science-pack=0		item_ingredient_shortage=4
+M	bp-9fa0e94a74eb24b0f527	logistic-science-pack=6	logistic-science-pack=6	item_ingredient_shortage=3,full_output=1
+M	bp-bb42675d24b7801d8da0	electronic-circuit=16	iron-plate=4417,electronic-circuit=1	full_output=5
+M	bp-e8a1b802be98cb943c78	rail=0	stone=4467,steel-plate=4464	item_ingredient_shortage=2,full_output=1
+M	bp-e8a1b802be98cb943c78~swap	rail=0	steel-plate=4467,stone=4464	item_ingredient_shortage=2,full_output=1
+M	bp-96f2ddb2b7c3a873ebbd	electronic-circuit=1776	electronic-circuit=1756	working=10
+M	bp-96f2ddb2b7c3a873ebbd~swap	electronic-circuit=1776	electronic-circuit=1755	working=10
+M	bp-1f84f7c189337da51bac	artillery-shell=0,explosive-cannon-shell=0		item_ingredient_shortage=4
+M	bp-2688e88d412239b7229c	production-science-pack=18	production-science-pack=18	item_ingredient_shortage=3,full_output=2
+M	bp-2688e88d412239b7229c~swap	production-science-pack=18	production-science-pack=18	item_ingredient_shortage=2,full_output=3
+M	bp-1fa3ee8041e80f92d3f5	iron-gear-wheel=4408	iron-gear-wheel=4376	working=6
+M	bp-9f16ac8f413a802fc3d7	electric-furnace=16	steel-plate=2881,advanced-circuit=2939,stone-brick=2893,electric-furnace=2	full_output=3
+M	bp-d85f43d6f017990d3a2d	piercing-rounds-magazine=144	piercing-rounds-magazine=144,firearm-magazine=67	working=4,item_ingredient_shortage=1
+M	bp-d85f43d6f017990d3a2d~swap	piercing-rounds-magazine=144	piercing-rounds-magazine=144,firearm-magazine=67	working=4,item_ingredient_shortage=1
+M	bp-06a25995496a7571ce93	piercing-rounds-magazine=244	piercing-rounds-magazine=240,firearm-magazine=116	working=4,item_ingredient_shortage=1
+M	bp-06a25995496a7571ce93~swap	piercing-rounds-magazine=244	piercing-rounds-magazine=240,firearm-magazine=116	working=4,item_ingredient_shortage=1
+M	bp-0e5fd8e6528669ef8485	iron-gear-wheel=4398	iron-gear-wheel=4324	working=6
+M	bp-bca51d69ff054b49a8c5	iron-gear-wheel=4358	iron-gear-wheel=4327	working=6
+M	bp-750d5e6754c48b25c528	iron-gear-wheel=4349	iron-gear-wheel=4314	working=6
+M	bp-895e50840e7d8cf6a036	gun-turret=21,shotgun-shell=72,stone-wall=259	stone-wall=259,shotgun-shell=72,gun-turret=21	working=4
+M	bp-895e50840e7d8cf6a036~swap	gun-turret=20,shotgun-shell=72,stone-wall=259	stone-wall=259,shotgun-shell=72,gun-turret=20	full_output=1,working=3
+M	bp-072472d342a8e6f4714a	piercing-rounds-magazine=242	piercing-rounds-magazine=240,firearm-magazine=117	working=4,item_ingredient_shortage=1
+M	bp-072472d342a8e6f4714a~swap	piercing-rounds-magazine=242	piercing-rounds-magazine=240,firearm-magazine=117	working=4,item_ingredient_shortage=1
+M	bp-f2c43604217963da563b	nuclear-fuel=24	nuclear-fuel=24	working=8
+M	bp-f2c43604217963da563b~swap	nuclear-fuel=24	nuclear-fuel=24	working=8
+M	bp-30a66c718f8c3df3efa3	gun-turret=17,shotgun-shell=48,stone-wall=259	stone-wall=255,shotgun-shell=47,gun-turret=17	working=4
+M	bp-30a66c718f8c3df3efa3~swap	gun-turret=17,shotgun-shell=48,stone-wall=259	stone-wall=255,shotgun-shell=47,gun-turret=16	working=4
+M	bp-a895905c3450d595a6dd	firearm-magazine=208,iron-gear-wheel=208	advanced-circuit=10415,defender-capsule=1476,electronic-circuit=1307	item_ingredient_shortage=2,working=5,full_output=2
+M	bp-a895905c3450d595a6dd~swap	firearm-magazine=208,iron-gear-wheel=208	advanced-circuit=10415,defender-capsule=1476,electronic-circuit=1307	item_ingredient_shortage=2,working=5,full_output=2
+M	bp-d998c9a3062b4631ff4f	firearm-magazine=327,iron-gear-wheel=323	advanced-circuit=15663,defender-capsule=2260,electronic-circuit=1943	item_ingredient_shortage=3,working=6
+M	bp-d998c9a3062b4631ff4f~swap	firearm-magazine=327,iron-gear-wheel=323	advanced-circuit=15663,defender-capsule=2260,electronic-circuit=1943	item_ingredient_shortage=3,working=6
+M	bp-b226f41e8aa62ab2d69a	firearm-magazine=221	firearm-magazine=221	working=2,item_ingredient_shortage=1
+M	bp-b226f41e8aa62ab2d69a~swap	firearm-magazine=221	firearm-magazine=221	working=2,item_ingredient_shortage=1
+M	bp-89676968422a85c767fd	automation-science-pack=0	copper-plate=4323	full_output=1,item_ingredient_shortage=10
+M	bp-ae5bd07127c841ea0e83	iron-gear-wheel=4366	iron-gear-wheel=4310	working=10

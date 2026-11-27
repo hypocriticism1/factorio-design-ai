@@ -1,0 +1,4 @@
+book:megabase.txt	0	book	11	-1	
+book:mining.txt	0	book	36	-1	
+book:newer-than-2.0/vanilla-master-book.txt	-1	none	-1	-1	
+book:oil-processing.txt	0	book	94	-1	

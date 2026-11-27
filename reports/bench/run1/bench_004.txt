@@ -1,0 +1,92 @@
+SETUP	bp-9ac01b9b08b5e6398a35	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-19e021136cee1624ffbf	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-7c9f8907f4d9ab461cb3	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-302270cb7b0265300762	ok	failed=0	modules=0	powered=true	pole=true	ins=1	outs=1	missing=0
+SETUP	bp-00034dbcf381c4d645fd	ok	failed=0	modules=20	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-251d6b410595f17ef1ec	ok	failed=0	modules=0	powered=true	pole=true	ins=1	outs=1	missing=0
+SETUP	bp-89a03e70401e73cf246f	ok	failed=0	modules=0	powered=true	pole=true	ins=6	outs=1	missing=0
+SETUP	bp-c62720db6a84b6c4dfbc	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-fd47f26f021d327fd95f	ok	failed=0	modules=36	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-397d67b59bc934eda983	ok	failed=0	modules=36	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-c5567c8d967b34955fc6	ok	failed=0	modules=20	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-9e044bb60f76164e9925	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-9e044bb60f76164e9925~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-040abf202e71cd44c2b3	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-040abf202e71cd44c2b3~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-cfa254ddb96aed75665c	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=2	missing=0
+SETUP	bp-2a0fd80f204fadf03b8b	ok	failed=0	modules=54	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-41fe6f7eb1fc7d21f13b	ok	failed=0	modules=54	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-380a81f90bff994eb799	ok	failed=0	modules=40	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-3500dc9fca7f2d43c756	ok	failed=0	modules=40	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-d3c13b72e0e922c47fee	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=2	missing=0
+SETUP	bp-0ff3135f1fde8d868a9f	ok	failed=0	modules=26	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-67a3f4a064330c30617f	ok	failed=0	modules=60	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-aea260ed129e070e3218	ok	failed=0	modules=60	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-256d168ddc83fd8f66b5	lua: LuaEntity API call when LuaEntity was invalid.	failed=nil	modules=nil	powered=nil	pole=nil	ins=0	outs=0	missing=nil
+SETUP	bp-b390083546b9fa8e593e	ok	failed=0	modules=168	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-b390083546b9fa8e593e~swap	ok	failed=0	modules=168	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-185aa663fc1f8763b78f	ok	failed=0	modules=168	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-185aa663fc1f8763b78f~swap	ok	failed=0	modules=168	powered=true	pole=true	ins=2	outs=1	missing=0
+SETUP	bp-158f8cdc78dd4e9fcf7b	ok	failed=0	modules=102	powered=true	pole=true	ins=7	outs=4	missing=0
+SETUP	bp-158f8cdc78dd4e9fcf7b~swap	ok	failed=0	modules=102	powered=true	pole=true	ins=7	outs=4	missing=0
+SETUP	bp-197335f9a9c9ad8ec060	lua: LuaEntity API call when LuaEntity was invalid.	failed=nil	modules=nil	powered=nil	pole=nil	ins=0	outs=0	missing=nil
+W	bp-9ac01b9b08b5e6398a35	automation-science-pack=0	copper-plate=1633	full_output=1,recipe_not_researched=10
+W	bp-19e021136cee1624ffbf	automation-science-pack=0	copper-plate=804,iron-gear-wheel=92	recipe_not_researched=10,working=1
+W	bp-7c9f8907f4d9ab461cb3	automation-science-pack=0	copper-plate=808,iron-gear-wheel=147	recipe_not_researched=10,working=1
+W	bp-302270cb7b0265300762	iron-gear-wheel=1626	iron-gear-wheel=1570	working=10
+W	bp-00034dbcf381c4d645fd	iron-gear-wheel=1668	iron-gear-wheel=1564	working=10
+W	bp-251d6b410595f17ef1ec	iron-gear-wheel=1620	iron-gear-wheel=1562	working=10
+W	bp-89a03e70401e73cf246f	production-science-pack=0		recipe_not_researched=7
+W	bp-c62720db6a84b6c4dfbc	iron-gear-wheel=3490	iron-gear-wheel=2747	working=12
+W	bp-fd47f26f021d327fd95f	iron-gear-wheel=3460	iron-gear-wheel=3386	working=12
+W	bp-397d67b59bc934eda983	iron-gear-wheel=3452	iron-gear-wheel=3334	working=12
+W	bp-c5567c8d967b34955fc6	automation-science-pack=0,iron-gear-wheel=769	iron-gear-wheel=719	working=5,recipe_not_researched=5
+W	bp-9e044bb60f76164e9925	logistic-science-pack=0,transport-belt=210	transport-belt=156	recipe_not_researched=13,full_output=1,working=2
+W	bp-9e044bb60f76164e9925~swap	logistic-science-pack=0,transport-belt=212	transport-belt=156	recipe_not_researched=13,full_output=1,working=2
+W	bp-040abf202e71cd44c2b3	logistic-science-pack=0,transport-belt=270	transport-belt=201	recipe_not_researched=13,full_output=1,working=2
+W	bp-040abf202e71cd44c2b3~swap	logistic-science-pack=0,transport-belt=272	transport-belt=203	recipe_not_researched=13,full_output=2,working=1
+W	bp-cfa254ddb96aed75665c	electronic-circuit=0		recipe_not_researched=10
+W	bp-2a0fd80f204fadf03b8b	iron-gear-wheel=5202	iron-gear-wheel=5048	working=18
+W	bp-41fe6f7eb1fc7d21f13b	iron-gear-wheel=5192	iron-gear-wheel=5034	working=18
+W	bp-380a81f90bff994eb799	iron-gear-wheel=3370	iron-gear-wheel=3206	working=20
+W	bp-3500dc9fca7f2d43c756	iron-gear-wheel=3364	iron-gear-wheel=3196	working=20
+W	bp-d3c13b72e0e922c47fee	low-density-structure=0	plastic-bar=2066,steel-plate=2155,copper-plate=1534	recipe_not_researched=20
+W	bp-0ff3135f1fde8d868a9f	logistic-science-pack=0	transport-belt=1024,iron-gear-wheel=99,electronic-circuit=191,inserter=188,iron-plate=90	recipe_not_researched=12,working=1
+W	bp-67a3f4a064330c30617f	iron-gear-wheel=5082	iron-gear-wheel=4854	working=30
+W	bp-aea260ed129e070e3218	iron-gear-wheel=5076	iron-gear-wheel=4846	working=30
+W	bp-b390083546b9fa8e593e	nuclear-fuel=0		recipe_not_researched=84
+W	bp-b390083546b9fa8e593e~swap	nuclear-fuel=0		recipe_not_researched=84
+W	bp-185aa663fc1f8763b78f	nuclear-fuel=0		recipe_not_researched=84
+W	bp-185aa663fc1f8763b78f~swap	nuclear-fuel=0		recipe_not_researched=84
+W	bp-158f8cdc78dd4e9fcf7b	firearm-magazine=0,piercing-rounds-magazine=0	transport-belt=188,copper-plate=122,pipe=123,inserter=127,steel-plate=127,electronic-circuit=44,iron-gear-wheel=36	recipe_not_researched=41,item_ingredient_shortage=8,working=2
+W	bp-158f8cdc78dd4e9fcf7b~swap	firearm-magazine=0,piercing-rounds-magazine=0	transport-belt=188,copper-plate=122,pipe=123,inserter=127,steel-plate=127,electronic-circuit=44,iron-gear-wheel=36	recipe_not_researched=41,item_ingredient_shortage=8,working=2
+M	bp-9ac01b9b08b5e6398a35	automation-science-pack=0	copper-plate=4333	full_output=1,recipe_not_researched=10
+M	bp-19e021136cee1624ffbf	automation-science-pack=0	copper-plate=2154,iron-gear-wheel=272	recipe_not_researched=10,working=1
+M	bp-7c9f8907f4d9ab461cb3	automation-science-pack=0	copper-plate=2158,iron-gear-wheel=417	recipe_not_researched=10,working=1
+M	bp-302270cb7b0265300762	iron-gear-wheel=4326	iron-gear-wheel=4270	working=10
+M	bp-00034dbcf381c4d645fd	iron-gear-wheel=4368	iron-gear-wheel=4264	working=10
+M	bp-251d6b410595f17ef1ec	iron-gear-wheel=4320	iron-gear-wheel=4262	working=10
+M	bp-89a03e70401e73cf246f	production-science-pack=0		recipe_not_researched=7
+M	bp-c62720db6a84b6c4dfbc	iron-gear-wheel=8890	iron-gear-wheel=7135	working=12
+M	bp-fd47f26f021d327fd95f	iron-gear-wheel=8860	iron-gear-wheel=8786	working=12
+M	bp-397d67b59bc934eda983	iron-gear-wheel=8852	iron-gear-wheel=8734	working=12
+M	bp-c5567c8d967b34955fc6	automation-science-pack=0,iron-gear-wheel=1993	iron-gear-wheel=1942	item_ingredient_shortage=2,working=3,recipe_not_researched=5
+M	bp-9e044bb60f76164e9925	logistic-science-pack=0,transport-belt=570	transport-belt=516	recipe_not_researched=13,full_output=1,working=2
+M	bp-9e044bb60f76164e9925~swap	logistic-science-pack=0,transport-belt=572	transport-belt=516	recipe_not_researched=13,full_output=1,working=2
+M	bp-040abf202e71cd44c2b3	logistic-science-pack=0,transport-belt=720	transport-belt=651	recipe_not_researched=13,full_output=1,working=2
+M	bp-040abf202e71cd44c2b3~swap	logistic-science-pack=0,transport-belt=722	transport-belt=653	recipe_not_researched=13,full_output=2,working=1
+M	bp-cfa254ddb96aed75665c	electronic-circuit=0		recipe_not_researched=10
+M	bp-2a0fd80f204fadf03b8b	iron-gear-wheel=13302	iron-gear-wheel=13148	working=18
+M	bp-41fe6f7eb1fc7d21f13b	iron-gear-wheel=13292	iron-gear-wheel=13134	working=18
+M	bp-380a81f90bff994eb799	iron-gear-wheel=8770	iron-gear-wheel=8606	working=20
+M	bp-3500dc9fca7f2d43c756	iron-gear-wheel=8764	iron-gear-wheel=8596	working=20
+M	bp-d3c13b72e0e922c47fee	low-density-structure=0	plastic-bar=5666,steel-plate=5755,copper-plate=5134	recipe_not_researched=20
+M	bp-0ff3135f1fde8d868a9f	logistic-science-pack=0	transport-belt=2824,iron-gear-wheel=269,electronic-circuit=556,inserter=553,iron-plate=259	recipe_not_researched=12,full_output=1
+M	bp-67a3f4a064330c30617f	iron-gear-wheel=13182	iron-gear-wheel=12954	working=30
+M	bp-aea260ed129e070e3218	iron-gear-wheel=13176	iron-gear-wheel=12946	working=30
+M	bp-b390083546b9fa8e593e	nuclear-fuel=0		recipe_not_researched=84
+M	bp-b390083546b9fa8e593e~swap	nuclear-fuel=0		recipe_not_researched=84
+M	bp-185aa663fc1f8763b78f	nuclear-fuel=0		recipe_not_researched=84
+M	bp-185aa663fc1f8763b78f~swap	nuclear-fuel=0		recipe_not_researched=84
+M	bp-158f8cdc78dd4e9fcf7b	firearm-magazine=0,piercing-rounds-magazine=0	transport-belt=632,copper-plate=459,pipe=461,inserter=464,steel-plate=465,electronic-circuit=241,iron-gear-wheel=267,iron-plate=156	recipe_not_researched=41,item_ingredient_shortage=10
+M	bp-158f8cdc78dd4e9fcf7b~swap	firearm-magazine=0,piercing-rounds-magazine=0	transport-belt=632,copper-plate=459,pipe=461,inserter=464,steel-plate=465,electronic-circuit=241,iron-gear-wheel=267,iron-plate=156	recipe_not_researched=41,item_ingredient_shortage=10

@@ -1,0 +1,120 @@
+SETUP	bp-e8786d4641d512effe8b~swap	ok	failed=0	modules=10	powered=true	pole=true	ins=4	outs=3	missing=0
+SETUP	bp-826de1213b14fbd2902f	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-826de1213b14fbd2902f~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-256a705943f3c2b27c13	ok	failed=0	modules=146	powered=true	pole=true	ins=4	outs=3	missing=0
+SETUP	bp-ca77a46b33c65cd421c1	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=4	missing=0
+SETUP	bp-ca77a46b33c65cd421c1~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=4	missing=0
+SETUP	bp-4f838b3853b212403201	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=3	missing=0
+SETUP	bp-4f838b3853b212403201~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=3	missing=0
+SETUP	bp-9c6a7f879adb1836ee77	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-9c6a7f879adb1836ee77~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-97611e607fb030ff489a	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-f8f4946096741ba37242	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=7	missing=0
+SETUP	bp-805a7e063c5146421329	ok	failed=0	modules=228	powered=true	pole=true	ins=2	outs=4	missing=0
+SETUP	bp-805a7e063c5146421329~swap	ok	failed=0	modules=228	powered=true	pole=true	ins=2	outs=4	missing=0
+SETUP	bp-a50d391bb3e329911257	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=3	missing=0
+SETUP	bp-a50d391bb3e329911257~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=3	missing=0
+SETUP	bp-0844f13ba10273ccceda	ok	failed=0	modules=204	powered=true	pole=true	ins=2	outs=6	missing=0
+SETUP	bp-0844f13ba10273ccceda~swap	ok	failed=0	modules=204	powered=true	pole=true	ins=2	outs=6	missing=0
+SETUP	bp-e87da92b1421de676d48	ok	failed=0	modules=240	powered=true	pole=true	ins=2	outs=4	missing=0
+SETUP	bp-e87da92b1421de676d48~swap	ok	failed=0	modules=240	powered=true	pole=true	ins=2	outs=4	missing=0
+SETUP	bp-26a7628ddc3dc88c4963	ok	failed=0	modules=0	powered=true	pole=true	ins=6	outs=2	missing=0
+SETUP	bp-1695d3feba9138ee7838	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=5	missing=0
+SETUP	bp-1695d3feba9138ee7838~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=5	missing=0
+SETUP	bp-41e2a6353ffdf3e40d9f	ok	failed=0	modules=206	powered=true	pole=true	ins=1	outs=2	missing=0
+SETUP	bp-4d077aa96053ee6cb193	ok	failed=0	modules=206	powered=true	pole=true	ins=1	outs=3	missing=0
+SETUP	bp-6c8df1f6f9a3d8582876	ok	failed=0	modules=264	powered=true	pole=true	ins=12	outs=9	missing=0
+SETUP	bp-6c8df1f6f9a3d8582876~swap	ok	failed=0	modules=264	powered=true	pole=true	ins=12	outs=9	missing=0
+SETUP	bp-932dcb12239bab2064b4	ok	failed=0	modules=0	powered=true	pole=true	ins=7	outs=2	missing=0
+SETUP	bp-932dcb12239bab2064b4~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=7	outs=2	missing=0
+SETUP	bp-df1e66a6cda4f0330bdf	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=1	missing=0
+SETUP	bp-df1e66a6cda4f0330bdf~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=1	missing=0
+SETUP	bp-39640bef8780b73252d3	ok	failed=0	modules=0	powered=true	pole=true	ins=13	outs=6	missing=0
+SETUP	bp-39640bef8780b73252d3~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=13	outs=6	missing=0
+SETUP	bp-b3fbcde0fcb977f00795	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-b3fbcde0fcb977f00795~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-0407e9bd9c5f170bc375	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=3	missing=0
+SETUP	bp-0407e9bd9c5f170bc375~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=3	missing=0
+SETUP	bp-9231b338ae3108038d82	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=2	missing=0
+SETUP	bp-8792bbccdca0889d1e2a	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=3	missing=0
+SETUP	bp-8792bbccdca0889d1e2a~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=3	missing=0
+W	bp-e8786d4641d512effe8b~swap	electric-furnace=14,production-science-pack=12,rail=906	production-science-pack=12,rail=227	item_ingredient_shortage=11,working=5
+W	bp-826de1213b14fbd2902f	engine-unit=0	steel-plate=1190	item_ingredient_shortage=20,full_output=3
+W	bp-826de1213b14fbd2902f~swap	engine-unit=0	steel-plate=1190	item_ingredient_shortage=20,full_output=3
+W	bp-256a705943f3c2b27c13	electronic-circuit=10341	electronic-circuit=9766	working=12
+W	bp-ca77a46b33c65cd421c1	advanced-circuit=0,electronic-circuit=0	iron-plate=1630,plastic-bar=1584	item_ingredient_shortage=24
+W	bp-ca77a46b33c65cd421c1~swap	advanced-circuit=0,electronic-circuit=0	iron-plate=1630,plastic-bar=1584	item_ingredient_shortage=24
+W	bp-4f838b3853b212403201	chemical-science-pack=0,iron-gear-wheel=153	pipe=56,iron-gear-wheel=91,sulfur=722,advanced-circuit=685	working=5,full_output=4,item_ingredient_shortage=15
+W	bp-4f838b3853b212403201~swap	chemical-science-pack=0,iron-gear-wheel=153	pipe=54,iron-gear-wheel=94,sulfur=722,advanced-circuit=685	working=5,full_output=4,item_ingredient_shortage=15
+W	bp-9c6a7f879adb1836ee77	chemical-science-pack=14,iron-gear-wheel=151	iron-gear-wheel=58,chemical-science-pack=10,pipe=1	item_ingredient_shortage=5,working=19
+W	bp-9c6a7f879adb1836ee77~swap	chemical-science-pack=14,iron-gear-wheel=151	iron-gear-wheel=58,chemical-science-pack=10,pipe=1	item_ingredient_shortage=5,working=19
+W	bp-97611e607fb030ff489a	uranium-235=2,uranium-238=378	uranium-238=362,uranium-235=2	working=48
+W	bp-f8f4946096741ba37242	splitter=0,underground-belt=0	iron-plate=815,iron-gear-wheel=38,copper-cable=123,transport-belt=135,inserter=147	item_ingredient_shortage=21,full_output=3
+W	bp-805a7e063c5146421329	advanced-circuit=1692,copper-cable=9284	advanced-circuit=1542,copper-cable=3770	item_ingredient_shortage=14,working=13
+W	bp-805a7e063c5146421329~swap	advanced-circuit=1692,copper-cable=9284	advanced-circuit=1542,copper-cable=3770	item_ingredient_shortage=14,working=13
+W	bp-a50d391bb3e329911257	piercing-rounds-magazine=0	steel-plate=1383,copper-plate=1458	item_ingredient_shortage=29,full_output=3
+W	bp-a50d391bb3e329911257~swap	piercing-rounds-magazine=0	copper-plate=1383,steel-plate=1458	item_ingredient_shortage=29,full_output=3
+W	bp-0844f13ba10273ccceda	advanced-circuit=0,electronic-circuit=2458	copper-cable=6562,electronic-circuit=2016	item_ingredient_shortage=17,working=6
+W	bp-0844f13ba10273ccceda~swap	advanced-circuit=0,electronic-circuit=2457	copper-cable=6549,electronic-circuit=2017	item_ingredient_shortage=18,working=4,full_output=1
+W	bp-e87da92b1421de676d48	advanced-circuit=1673,copper-cable=10562	advanced-circuit=1468,copper-cable=4511	item_ingredient_shortage=13,working=14
+W	bp-e87da92b1421de676d48~swap	advanced-circuit=1673,copper-cable=10562	advanced-circuit=1468,copper-cable=4511	item_ingredient_shortage=13,working=14
+W	bp-26a7628ddc3dc88c4963	electronic-circuit=3138	electronic-circuit=2753	working=49,item_ingredient_shortage=1
+W	bp-1695d3feba9138ee7838	advanced-circuit=200	advanced-circuit=155,copper-cable=141,electronic-circuit=61	item_ingredient_shortage=4,working=34
+W	bp-1695d3feba9138ee7838~swap	advanced-circuit=201	advanced-circuit=156,copper-cable=141,electronic-circuit=62	item_ingredient_shortage=4,working=34
+W	bp-41e2a6353ffdf3e40d9f	uranium-235=7,uranium-238=577	uranium-238=545	item_ingredient_shortage=25,working=12
+W	bp-4d077aa96053ee6cb193	uranium-235=5,uranium-238=579	uranium-238=547	item_ingredient_shortage=25,working=12
+W	bp-6c8df1f6f9a3d8582876	electric-furnace=0,iron-stick=886,production-science-pack=0,productivity-module=10,rail=1508	steel-plate=114,iron-stick=132,rail=131	full_output=2,item_ingredient_shortage=34
+W	bp-6c8df1f6f9a3d8582876~swap	electric-furnace=0,iron-stick=868,production-science-pack=0,productivity-module=10,rail=1572	steel-plate=112,iron-stick=82,rail=139	full_output=2,item_ingredient_shortage=34
+W	bp-932dcb12239bab2064b4	electric-furnace=55,production-science-pack=30	production-science-pack=12	full_output=10,working=32,item_ingredient_shortage=7
+W	bp-932dcb12239bab2064b4~swap	electric-furnace=55,production-science-pack=30	production-science-pack=12	full_output=13,working=29,item_ingredient_shortage=7
+W	bp-df1e66a6cda4f0330bdf	advanced-circuit=433	advanced-circuit=297	full_output=4,working=56,item_ingredient_shortage=10
+W	bp-df1e66a6cda4f0330bdf~swap	advanced-circuit=433	advanced-circuit=297	full_output=4,working=56,item_ingredient_shortage=10
+W	bp-39640bef8780b73252d3	advanced-circuit=0	electronic-circuit=3940,plastic-bar=3940	full_output=10,item_ingredient_shortage=60
+W	bp-39640bef8780b73252d3~swap	advanced-circuit=0	plastic-bar=3940,electronic-circuit=3940	full_output=10,item_ingredient_shortage=60
+W	bp-b3fbcde0fcb977f00795	uranium-235=0,uranium-fuel-cell=0		item_ingredient_shortage=22,working=52
+W	bp-b3fbcde0fcb977f00795~swap	uranium-235=1,uranium-fuel-cell=0		item_ingredient_shortage=22,working=52
+W	bp-0407e9bd9c5f170bc375	advanced-circuit=30	advanced-circuit=23,copper-plate=466,plastic-bar=420,electronic-circuit=438,copper-cable=2	item_ingredient_shortage=60,full_output=10
+W	bp-0407e9bd9c5f170bc375~swap	advanced-circuit=32	advanced-circuit=26,copper-plate=472,electronic-circuit=442,plastic-bar=421	item_ingredient_shortage=60,full_output=10
+W	bp-9231b338ae3108038d82	electronic-circuit=6175	electronic-circuit=5410	working=98,item_ingredient_shortage=1,full_output=1
+W	bp-8792bbccdca0889d1e2a	advanced-circuit=255	advanced-circuit=180,copper-cable=623	item_ingredient_shortage=31,working=39
+W	bp-8792bbccdca0889d1e2a~swap	advanced-circuit=255	advanced-circuit=180,copper-cable=623	item_ingredient_shortage=31,working=39
+M	bp-e8786d4641d512effe8b~swap	electric-furnace=14,production-science-pack=18,rail=2310	production-science-pack=18,rail=1631	item_ingredient_shortage=13,working=3
+M	bp-826de1213b14fbd2902f	engine-unit=0	steel-plate=3890	item_ingredient_shortage=20,full_output=3
+M	bp-826de1213b14fbd2902f~swap	engine-unit=0	steel-plate=3890	item_ingredient_shortage=20,full_output=3
+M	bp-256a705943f3c2b27c13	electronic-circuit=26848	electronic-circuit=26274	working=9,full_output=2,item_ingredient_shortage=1
+M	bp-ca77a46b33c65cd421c1	advanced-circuit=0,electronic-circuit=0	iron-plate=4330,plastic-bar=4284	item_ingredient_shortage=24
+M	bp-ca77a46b33c65cd421c1~swap	advanced-circuit=0,electronic-circuit=0	iron-plate=4330,plastic-bar=4284	item_ingredient_shortage=24
+M	bp-4f838b3853b212403201	chemical-science-pack=0,iron-gear-wheel=423	pipe=326,iron-gear-wheel=362,sulfur=2072,advanced-circuit=2035	working=2,full_output=7,item_ingredient_shortage=15
+M	bp-4f838b3853b212403201~swap	chemical-science-pack=0,iron-gear-wheel=423	pipe=324,iron-gear-wheel=365,sulfur=2072,advanced-circuit=2035	working=2,full_output=7,item_ingredient_shortage=15
+M	bp-9c6a7f879adb1836ee77	chemical-science-pack=114,iron-gear-wheel=421	iron-gear-wheel=205,chemical-science-pack=112,pipe=26	item_ingredient_shortage=4,working=20
+M	bp-9c6a7f879adb1836ee77~swap	chemical-science-pack=114,iron-gear-wheel=421	iron-gear-wheel=205,chemical-science-pack=112,pipe=26	item_ingredient_shortage=4,working=20
+M	bp-97611e607fb030ff489a	uranium-235=6,uranium-238=1094	uranium-238=1078,uranium-235=6	working=48
+M	bp-f8f4946096741ba37242	splitter=0,underground-belt=0	iron-plate=2191,iron-gear-wheel=39,copper-cable=123,transport-belt=527,inserter=413	item_ingredient_shortage=20,working=1,full_output=3
+M	bp-805a7e063c5146421329	advanced-circuit=4522,copper-cable=24422	advanced-circuit=4364,copper-cable=10804	item_ingredient_shortage=13,working=14
+M	bp-805a7e063c5146421329~swap	advanced-circuit=4522,copper-cable=24422	advanced-circuit=4364,copper-cable=10804	item_ingredient_shortage=13,working=14
+M	bp-a50d391bb3e329911257	piercing-rounds-magazine=0	steel-plate=4083,copper-plate=4158	item_ingredient_shortage=29,full_output=3
+M	bp-a50d391bb3e329911257~swap	piercing-rounds-magazine=0	copper-plate=4083,steel-plate=4158	item_ingredient_shortage=29,full_output=3
+M	bp-0844f13ba10273ccceda	advanced-circuit=0,electronic-circuit=6233	copper-cable=18222,electronic-circuit=5790	item_ingredient_shortage=17,working=5,full_output=1
+M	bp-0844f13ba10273ccceda~swap	advanced-circuit=0,electronic-circuit=6235	copper-cable=18220,electronic-circuit=5805	item_ingredient_shortage=18,working=4,full_output=1
+M	bp-e87da92b1421de676d48	advanced-circuit=4502,copper-cable=26756	advanced-circuit=4300,copper-cable=12607	item_ingredient_shortage=10,working=17
+M	bp-e87da92b1421de676d48~swap	advanced-circuit=4502,copper-cable=26756	advanced-circuit=4300,copper-cable=12607	item_ingredient_shortage=10,working=17
+M	bp-26a7628ddc3dc88c4963	electronic-circuit=8538	electronic-circuit=8153	working=49,item_ingredient_shortage=1
+M	bp-1695d3feba9138ee7838	advanced-circuit=651	advanced-circuit=604,copper-cable=506,electronic-circuit=240	item_ingredient_shortage=4,working=34
+M	bp-1695d3feba9138ee7838~swap	advanced-circuit=651	advanced-circuit=604,copper-cable=502,electronic-circuit=240	item_ingredient_shortage=4,working=34
+M	bp-41e2a6353ffdf3e40d9f	uranium-235=11,uranium-238=1545	uranium-238=1515	item_ingredient_shortage=27,working=10
+M	bp-4d077aa96053ee6cb193	uranium-235=14,uranium-238=1540	uranium-238=1511	item_ingredient_shortage=25,working=12
+M	bp-6c8df1f6f9a3d8582876	electric-furnace=0,iron-stick=886,production-science-pack=0,productivity-module=10,rail=1508	steel-plate=114,iron-stick=132,rail=131	full_output=2,item_ingredient_shortage=34
+M	bp-6c8df1f6f9a3d8582876~swap	electric-furnace=0,iron-stick=868,production-science-pack=0,productivity-module=10,rail=1572	steel-plate=112,iron-stick=82,rail=139	full_output=2,item_ingredient_shortage=34
+M	bp-932dcb12239bab2064b4	electric-furnace=94,production-science-pack=210	production-science-pack=199,electric-furnace=2,productivity-module=18	full_output=20,working=18,item_ingredient_shortage=11
+M	bp-932dcb12239bab2064b4~swap	electric-furnace=83,production-science-pack=207	production-science-pack=195,electric-furnace=2,productivity-module=21	full_output=20,working=16,item_ingredient_shortage=13
+M	bp-df1e66a6cda4f0330bdf	advanced-circuit=1267	advanced-circuit=1187	full_output=8,working=21,item_ingredient_shortage=41
+M	bp-df1e66a6cda4f0330bdf~swap	advanced-circuit=1267	advanced-circuit=1187	full_output=8,working=21,item_ingredient_shortage=41
+M	bp-39640bef8780b73252d3	advanced-circuit=0	electronic-circuit=10690,plastic-bar=10690	full_output=10,item_ingredient_shortage=60
+M	bp-39640bef8780b73252d3~swap	advanced-circuit=0	plastic-bar=10690,electronic-circuit=10690	full_output=10,item_ingredient_shortage=60
+M	bp-b3fbcde0fcb977f00795	uranium-235=5,uranium-fuel-cell=0	uranium-238=522	item_ingredient_shortage=20,working=54
+M	bp-b3fbcde0fcb977f00795~swap	uranium-235=6,uranium-fuel-cell=0	uranium-238=256	item_ingredient_shortage=20,working=54
+M	bp-0407e9bd9c5f170bc375	advanced-circuit=30	advanced-circuit=30,copper-plate=2266,plastic-bar=2220,electronic-circuit=2238,copper-cable=2	item_ingredient_shortage=60,full_output=10
+M	bp-0407e9bd9c5f170bc375~swap	advanced-circuit=32	advanced-circuit=32,copper-plate=2272,electronic-circuit=2242,plastic-bar=2221	item_ingredient_shortage=60,full_output=10
+M	bp-9231b338ae3108038d82	electronic-circuit=16867	electronic-circuit=16104	working=98,full_output=2
+M	bp-8792bbccdca0889d1e2a	advanced-circuit=924	advanced-circuit=840,copper-cable=3341	item_ingredient_shortage=32,working=38
+M	bp-8792bbccdca0889d1e2a~swap	advanced-circuit=924	advanced-circuit=840,copper-cable=3341	item_ingredient_shortage=32,working=38

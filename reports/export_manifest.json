@@ -1,0 +1,614 @@
+[
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/starter-base.txt"
+  ],
+  "blueprints": 24,
+  "redecode_ok": true,
+  "bytes": 153149,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/starter-base.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/smelting.txt"
+  ],
+  "blueprints": 82,
+  "redecode_ok": true,
+  "bytes": 3384001,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/smelting.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/circuits.txt"
+  ],
+  "blueprints": 98,
+  "redecode_ok": true,
+  "bytes": 2471785,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/circuits.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/oil-processing.txt"
+  ],
+  "blueprints": 83,
+  "redecode_ok": true,
+  "bytes": 2420829,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/oil-processing.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/science-packs.txt"
+  ],
+  "blueprints": 46,
+  "redecode_ok": true,
+  "bytes": 348653,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/science-packs.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/belt-balancers.txt"
+  ],
+  "blueprints": 96,
+  "redecode_ok": true,
+  "bytes": 54021,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/belt-balancers.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/railway.txt"
+  ],
+  "blueprints": 369,
+  "redecode_ok": true,
+  "bytes": 6672725,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/railway.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/power.txt"
+  ],
+  "blueprints": 84,
+  "redecode_ok": true,
+  "bytes": 4010393,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/power.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/defense.txt"
+  ],
+  "blueprints": 24,
+  "redecode_ok": true,
+  "bytes": 588193,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/defense.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/city-blocks.txt"
+  ],
+  "blueprints": 7,
+  "redecode_ok": true,
+  "bytes": 455433,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/city-blocks.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/megabase.txt"
+  ],
+  "blueprints": 8,
+  "redecode_ok": true,
+  "bytes": 3222033,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/megabase.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/intermediates.txt"
+  ],
+  "blueprints": 113,
+  "redecode_ok": true,
+  "bytes": 2871333,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/intermediates.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/mining.txt"
+  ],
+  "blueprints": 36,
+  "redecode_ok": true,
+  "bytes": 112897,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/mining.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/logistics-and-malls.txt"
+  ],
+  "blueprints": 195,
+  "redecode_ok": true,
+  "bytes": 6173717,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age/logistics-and-malls.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/vanilla-master-book.txt",
+   "/home/claude/factorio-design-ai/exports/books/vanilla-master-book-2.txt"
+  ],
+  "blueprints": 913,
+  "redecode_ok": true,
+  "bytes": 10681658,
+  "edition": "legacy",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/space-age-master-book.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/newer-than-2.0/vanilla-master-book.txt"
+  ],
+  "blueprints": 0,
+  "edition": "newer-vanilla",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/newer-than-2.0/space-age-master-book.txt"
+  ],
+  "blueprints": 0,
+  "edition": "newer-space-age",
+  "validation": "verified",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/generated/generated-designs.txt"
+  ],
+  "blueprints": 1,
+  "redecode_ok": true,
+  "bytes": 1085,
+  "edition": "generated",
+  "validation": "verified"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/starter-base.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/starter-base.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/smelting.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/smelting.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/circuits.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/circuits.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/oil-processing.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/oil-processing.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/science-packs.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/science-packs.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/belt-balancers.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/belt-balancers.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/railway.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/railway.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/power.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/power.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/defense.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/defense.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/city-blocks.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/city-blocks.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/megabase.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/megabase.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/intermediates.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/intermediates.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/mining.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/mining.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/logistics-and-malls.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age/logistics-and-malls.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/vanilla-master-book.txt"
+  ],
+  "blueprints": 0,
+  "edition": "legacy",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/space-age-master-book.txt"
+  ],
+  "blueprints": 0,
+  "edition": "space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/newer-than-2.0/vanilla-master-book.txt"
+  ],
+  "blueprints": 0,
+  "edition": "newer-vanilla",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/newer-than-2.0/space-age-master-book.txt"
+  ],
+  "blueprints": 0,
+  "edition": "newer-space-age",
+  "validation": "static-only",
+  "skipped": "no blueprints"
+ },
+ {
+  "file": [
+   "/home/claude/factorio-design-ai/exports/books/unverified/generated/generated-designs.txt"
+  ],
+  "blueprints": 1,
+  "redecode_ok": true,
+  "bytes": 2053,
+  "edition": "generated",
+  "validation": "static-only"
+ }
+]

@@ -1,0 +1,181 @@
+{
+ "public": {
+  "raw": 1227,
+  "bp_in_strings": 1189,
+  "unique": 1168,
+  "after_dedup": 1168,
+  "valid": 915,
+  "game": 914,
+  "sim": 19,
+  "by_version": {
+   "1.1": 913,
+   "2.0": 2
+  },
+  "by_edition": {
+   "legacy": 913,
+   "vanilla": 2
+  }
+ },
+ "full": {
+  "raw": 5287,
+  "bp_in_strings": 8316,
+  "unique": 5476,
+  "after_dedup": 5476,
+  "valid": 4392,
+  "game": 948,
+  "sim": 53,
+  "by_version": {
+   "1.1": 1377,
+   "2.0": 2788,
+   "2.1": 227
+  },
+  "by_edition": {
+   "legacy": 1377,
+   "space-age": 1002,
+   "vanilla": 2013
+  }
+ },
+ "sources": {
+  "adelaett-automated-factorio": [
+   11,
+   11,
+   11,
+   9,
+   0
+  ],
+  "brians-blueprints": [
+   429,
+   417,
+   412,
+   187,
+   187
+  ],
+  "christopher-besch-blueprints": [
+   8,
+   8,
+   8,
+   0,
+   0
+  ],
+  "derenderkeks": [
+   11,
+   154,
+   123,
+   0,
+   0
+  ],
+  "draftsman-examples": [
+   4,
+   571,
+   521,
+   447,
+   1
+  ],
+  "fbe-test-blueprints": [
+   16,
+   372,
+   368,
+   337,
+   0
+  ],
+  "fbw": [
+   784,
+   753,
+   737,
+   719,
+   719
+  ],
+  "generated-poc": [
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "nagkumar-command-center": [
+   4004,
+   5804,
+   3080,
+   2495,
+   32
+  ],
+  "nil-blueprints": [
+   1,
+   6,
+   6,
+   6,
+   6
+  ],
+  "pierre-dejoue-fixtures": [
+   7,
+   9,
+   9,
+   7,
+   0
+  ],
+  "raynquist-balancer": [
+   1,
+   184,
+   174,
+   174,
+   0
+  ],
+  "robinlinde-blueprints": [
+   6,
+   10,
+   10,
+   9,
+   2
+  ],
+  "tactic-blueprints": [
+   3,
+   15,
+   15,
+   0,
+   0
+  ]
+ },
+ "pub_cats": {
+  "railway": 366,
+  "rail-junction": 186,
+  "robot-logistics": 142,
+  "modular": 139,
+  "train-station": 134,
+  "intermediates": 108,
+  "loading-station": 108,
+  "circuits": 100,
+  "belt-balancer": 96,
+  "power": 84,
+  "oil-processing": 83,
+  "smelting": 82,
+  "misc": 65,
+  "power-steam": 55,
+  "science-packs": 46,
+  "power-solar": 44,
+  "main-bus": 43,
+  "mall": 39,
+  "mining": 36,
+  "modules": 31,
+  "circuit-network-art": 28,
+  "defense": 24,
+  "starter-base": 24,
+  "rocket": 19,
+  "power-nuclear": 19,
+  "staged-build": 10,
+  "megabase": 8,
+  "city-block": 7,
+  "late-game": 2,
+  "mid-game": 2
+ },
+ "fail_reasons": {
+  "mods": 834,
+  "removed recipe": 32,
+  "collision": 12,
+  "pre-1.0": 164
+ },
+ "dedup": {
+  "entity-pattern-cosine": 105435,
+  "normalized-json": 2002,
+  "rotation-reflection": 514
+ }
+}

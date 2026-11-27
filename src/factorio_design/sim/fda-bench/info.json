@@ -1,0 +1,2 @@
+{"name": "fda-bench", "version": "0.1.0", "title": "factorio-design-ai blueprint bench",
+ "author": "factorio-design-ai", "factorio_version": "2.1", "dependencies": ["base"]}

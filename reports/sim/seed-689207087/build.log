@@ -1,0 +1,39 @@
+   0.002 2026-11-27 21:13:10; Factorio 2.1.25 (build 88022, win64, steam)
+   0.002 Operating system: Windows 11 (build 26300) 
+   0.002 Program arguments: "C:\SteamLibrary\steamapps\common\Factorio\bin\x64\factorio.exe" "--config" "C:\SteamLibrary\steamapps\common\Factorio\fda-sim\wd\config.ini" "--mod-directory" "C:\SteamLibrary\steamapps\common\Factorio\fda-sim\wd\mods" "--benchmark" "C:\SteamLibrary\steamapps\common\Factorio\fda-sim\wd\saves\fda-sim.zip" "--benchmark-ticks" "36100" "--disable-audio" 
+   0.002 Config path: C:/SteamLibrary/steamapps/common/Factorio/fda-sim/wd/config.ini
+   0.003 Read data path: C:/SteamLibrary/steamapps/common/Factorio/data
+   0.003 Write data path: C:/SteamLibrary/steamapps/common/Factorio/fda-sim/wd [393993/952905MB]
+   0.003 Binaries path: C:/SteamLibrary/steamapps/common/Factorio/bin
+   0.013 System info: [CPU: 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, 8 cores, RAM: 12512/16107 MB, page: 29426/33497 MB, virtual: 4279/134217727 MB, extended virtual: 0 MB]
+   0.034 Memory info:
+   0.034  [0]: Samsung UBE3D4AA-MGCR 2048 MB 4267 MHz 0.6 v 16|16
+   0.035  [1]: Samsung UBE3D4AA-MGCR 2048 MB 4267 MHz 0.6 v 16|16
+   0.035  [2]: Samsung UBE3D4AA-MGCR 2048 MB 4267 MHz 0.6 v 16|16
+   0.035  [3]: Samsung UBE3D4AA-MGCR 2048 MB 4267 MHz 0.6 v 16|16
+   0.035  [4]: Samsung UBE3D4AA-MGCR 2048 MB 4267 MHz 0.6 v 16|16
+   0.035  [5]: Samsung UBE3D4AA-MGCR 2048 MB 4267 MHz 0.6 v 16|16
+   0.035  [6]: Samsung UBE3D4AA-MGCR 2048 MB 4267 MHz 0.6 v 16|16
+   0.035  [7]: Samsung UBE3D4AA-MGCR 2048 MB 4267 MHz 0.6 v 16|16
+   0.060 Running in headless mode
+   0.061 Audio is disabled
+   0.063 Info ModManager.cpp:455: FeatureFlag: 
+   0.068 Loading mod core 0.0.0 (data.lua)
+   0.090 Loading mod base 2.1.25 (data.lua)
+   0.421 Loading mod base 2.1.25 (data-updates.lua)
+   0.468 Checksum for core: 3872468720
+   0.468 Checksum of base: 139038227
+   0.469 Checksum of fda-sim: 0
+   0.626 Prototype list checksum: 2955447631
+   0.657 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.657 Info PlayerData.cpp:582: Local player-data.json unavailable
+   0.661 Info GlobalContext.cpp:1347: Resetting config.
+   0.661 Factorio initialised
+   0.662 Loading map C:\SteamLibrary\steamapps\common\Factorio\fda-sim\wd\saves\fda-sim.zip: 905801 bytes.
+   0.763 Loading level.dat: 1105293 bytes.
+   0.764 Info Scenario.cpp:153: Map version 2.1.25-10
+   0.779 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   0.779 Loading script.dat: 1209 bytes.
+   0.789 Checksum for script __level__/control.lua: 3368906707
+   0.799 Checksum for script __fda-sim__/control.lua: 1082192344
+   4.216 Goodbye

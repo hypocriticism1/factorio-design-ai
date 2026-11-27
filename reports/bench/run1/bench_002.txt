@@ -1,0 +1,120 @@
+SETUP	bp-e8786d4641d512effe8b~swap	ok	failed=0	modules=10	powered=true	pole=true	ins=4	outs=3	missing=0
+SETUP	bp-826de1213b14fbd2902f	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-826de1213b14fbd2902f~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-256a705943f3c2b27c13	ok	failed=0	modules=146	powered=true	pole=true	ins=4	outs=3	missing=0
+SETUP	bp-ca77a46b33c65cd421c1	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=4	missing=0
+SETUP	bp-ca77a46b33c65cd421c1~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=4	missing=0
+SETUP	bp-4f838b3853b212403201	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=3	missing=0
+SETUP	bp-4f838b3853b212403201~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=3	missing=0
+SETUP	bp-9c6a7f879adb1836ee77	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-9c6a7f879adb1836ee77~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=3	missing=0
+SETUP	bp-97611e607fb030ff489a	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-f8f4946096741ba37242	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=7	missing=0
+SETUP	bp-805a7e063c5146421329	ok	failed=0	modules=228	powered=true	pole=true	ins=2	outs=4	missing=0
+SETUP	bp-805a7e063c5146421329~swap	ok	failed=0	modules=228	powered=true	pole=true	ins=2	outs=4	missing=0
+SETUP	bp-a50d391bb3e329911257	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=3	missing=0
+SETUP	bp-a50d391bb3e329911257~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=3	missing=0
+SETUP	bp-0844f13ba10273ccceda	ok	failed=0	modules=204	powered=true	pole=true	ins=2	outs=6	missing=0
+SETUP	bp-0844f13ba10273ccceda~swap	ok	failed=0	modules=204	powered=true	pole=true	ins=2	outs=6	missing=0
+SETUP	bp-e87da92b1421de676d48	ok	failed=0	modules=240	powered=true	pole=true	ins=2	outs=4	missing=0
+SETUP	bp-e87da92b1421de676d48~swap	ok	failed=0	modules=240	powered=true	pole=true	ins=2	outs=4	missing=0
+SETUP	bp-26a7628ddc3dc88c4963	ok	failed=0	modules=0	powered=true	pole=true	ins=6	outs=2	missing=0
+SETUP	bp-1695d3feba9138ee7838	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=5	missing=0
+SETUP	bp-1695d3feba9138ee7838~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=4	outs=5	missing=0
+SETUP	bp-41e2a6353ffdf3e40d9f	ok	failed=0	modules=206	powered=true	pole=true	ins=1	outs=2	missing=0
+SETUP	bp-4d077aa96053ee6cb193	ok	failed=0	modules=206	powered=true	pole=true	ins=1	outs=3	missing=0
+SETUP	bp-6c8df1f6f9a3d8582876	ok	failed=0	modules=264	powered=true	pole=true	ins=12	outs=9	missing=0
+SETUP	bp-6c8df1f6f9a3d8582876~swap	ok	failed=0	modules=264	powered=true	pole=true	ins=12	outs=9	missing=0
+SETUP	bp-932dcb12239bab2064b4	ok	failed=0	modules=0	powered=true	pole=true	ins=7	outs=2	missing=0
+SETUP	bp-932dcb12239bab2064b4~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=7	outs=2	missing=0
+SETUP	bp-df1e66a6cda4f0330bdf	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=1	missing=0
+SETUP	bp-df1e66a6cda4f0330bdf~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=3	outs=1	missing=0
+SETUP	bp-39640bef8780b73252d3	ok	failed=0	modules=0	powered=true	pole=true	ins=13	outs=6	missing=0
+SETUP	bp-39640bef8780b73252d3~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=13	outs=6	missing=0
+SETUP	bp-b3fbcde0fcb977f00795	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-b3fbcde0fcb977f00795~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=2	missing=0
+SETUP	bp-0407e9bd9c5f170bc375	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=3	missing=0
+SETUP	bp-0407e9bd9c5f170bc375~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=3	missing=0
+SETUP	bp-9231b338ae3108038d82	ok	failed=0	modules=0	powered=true	pole=true	ins=5	outs=2	missing=0
+SETUP	bp-8792bbccdca0889d1e2a	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=3	missing=0
+SETUP	bp-8792bbccdca0889d1e2a~swap	ok	failed=0	modules=0	powered=true	pole=true	ins=2	outs=3	missing=0
+W	bp-e8786d4641d512effe8b~swap	electric-furnace=0,production-science-pack=0,rail=0		recipe_not_researched=16
+W	bp-826de1213b14fbd2902f	engine-unit=0	steel-plate=1220	recipe_not_researched=22,full_output=1
+W	bp-826de1213b14fbd2902f~swap	engine-unit=0	steel-plate=1220	recipe_not_researched=22,full_output=1
+W	bp-256a705943f3c2b27c13	electronic-circuit=0		recipe_not_researched=12
+W	bp-ca77a46b33c65cd421c1	advanced-circuit=0,electronic-circuit=0	iron-plate=1640,plastic-bar=1602	recipe_not_researched=24
+W	bp-ca77a46b33c65cd421c1~swap	advanced-circuit=0,electronic-circuit=0	iron-plate=1640,plastic-bar=1602	recipe_not_researched=24
+W	bp-4f838b3853b212403201	chemical-science-pack=0,iron-gear-wheel=61	advanced-circuit=689,sulfur=737,iron-gear-wheel=38	recipe_not_researched=23,working=1
+W	bp-4f838b3853b212403201~swap	chemical-science-pack=0,iron-gear-wheel=61	sulfur=737,advanced-circuit=689,iron-gear-wheel=38	recipe_not_researched=23,working=1
+W	bp-9c6a7f879adb1836ee77	chemical-science-pack=0,iron-gear-wheel=61	iron-gear-wheel=32	recipe_not_researched=23,item_ingredient_shortage=1
+W	bp-9c6a7f879adb1836ee77~swap	chemical-science-pack=0,iron-gear-wheel=61	iron-gear-wheel=32	recipe_not_researched=23,item_ingredient_shortage=1
+W	bp-97611e607fb030ff489a	uranium-235=0,uranium-238=0		recipe_not_researched=48
+W	bp-f8f4946096741ba37242	splitter=0,underground-belt=0	iron-plate=860,iron-gear-wheel=30,transport-belt=204,inserter=148	recipe_not_researched=18,working=1,item_ingredient_shortage=5
+W	bp-805a7e063c5146421329	advanced-circuit=0,copper-cable=0		recipe_not_researched=27
+W	bp-805a7e063c5146421329~swap	advanced-circuit=0,copper-cable=0		recipe_not_researched=27
+W	bp-a50d391bb3e329911257	piercing-rounds-magazine=0	copper-plate=1455,steel-plate=1381	item_ingredient_shortage=4,recipe_not_researched=24,full_output=4
+W	bp-a50d391bb3e329911257~swap	piercing-rounds-magazine=0	steel-plate=1456,copper-plate=1381	item_ingredient_shortage=4,recipe_not_researched=24,full_output=4
+W	bp-0844f13ba10273ccceda	advanced-circuit=0,electronic-circuit=0		recipe_not_researched=23
+W	bp-0844f13ba10273ccceda~swap	advanced-circuit=0,electronic-circuit=0		recipe_not_researched=23
+W	bp-e87da92b1421de676d48	advanced-circuit=0,copper-cable=0	plastic-bar=183,electronic-circuit=2146	recipe_not_researched=27
+W	bp-e87da92b1421de676d48~swap	advanced-circuit=0,copper-cable=0	electronic-circuit=183,plastic-bar=2146	recipe_not_researched=27
+W	bp-26a7628ddc3dc88c4963	electronic-circuit=0		recipe_not_researched=50
+W	bp-1695d3feba9138ee7838	advanced-circuit=0		recipe_not_researched=38
+W	bp-1695d3feba9138ee7838~swap	advanced-circuit=0		recipe_not_researched=38
+W	bp-41e2a6353ffdf3e40d9f	uranium-235=0,uranium-238=0		recipe_not_researched=37
+W	bp-4d077aa96053ee6cb193	uranium-235=0,uranium-238=0		recipe_not_researched=37
+W	bp-6c8df1f6f9a3d8582876	electric-furnace=0,iron-stick=0,production-science-pack=0,productivity-module=0,rail=0	steel-plate=234	recipe_not_researched=36
+W	bp-6c8df1f6f9a3d8582876~swap	electric-furnace=0,iron-stick=0,production-science-pack=0,productivity-module=0,rail=0	steel-plate=236	recipe_not_researched=36
+W	bp-932dcb12239bab2064b4	electric-furnace=0,production-science-pack=0		recipe_not_researched=49
+W	bp-932dcb12239bab2064b4~swap	electric-furnace=0,production-science-pack=0		recipe_not_researched=49
+W	bp-df1e66a6cda4f0330bdf	advanced-circuit=0		recipe_not_researched=70
+W	bp-df1e66a6cda4f0330bdf~swap	advanced-circuit=0		recipe_not_researched=70
+W	bp-39640bef8780b73252d3	advanced-circuit=0	electronic-circuit=3985,plastic-bar=3985	recipe_not_researched=70
+W	bp-39640bef8780b73252d3~swap	advanced-circuit=0	plastic-bar=3985,electronic-circuit=3985	recipe_not_researched=70
+W	bp-b3fbcde0fcb977f00795	uranium-235=0,uranium-fuel-cell=0		recipe_not_researched=74
+W	bp-b3fbcde0fcb977f00795~swap	uranium-235=0,uranium-fuel-cell=0		recipe_not_researched=74
+W	bp-0407e9bd9c5f170bc375	advanced-circuit=0	copper-plate=606,electronic-circuit=502,plastic-bar=489	recipe_not_researched=70
+W	bp-0407e9bd9c5f170bc375~swap	advanced-circuit=0	copper-plate=606,electronic-circuit=503,plastic-bar=490	recipe_not_researched=70
+W	bp-9231b338ae3108038d82	electronic-circuit=0		recipe_not_researched=100
+W	bp-8792bbccdca0889d1e2a	advanced-circuit=0		recipe_not_researched=70
+W	bp-8792bbccdca0889d1e2a~swap	advanced-circuit=0		recipe_not_researched=70
+M	bp-e8786d4641d512effe8b~swap	electric-furnace=0,production-science-pack=0,rail=0		recipe_not_researched=16
+M	bp-826de1213b14fbd2902f	engine-unit=0	steel-plate=3920	recipe_not_researched=22,full_output=1
+M	bp-826de1213b14fbd2902f~swap	engine-unit=0	steel-plate=3920	recipe_not_researched=22,full_output=1
+M	bp-256a705943f3c2b27c13	electronic-circuit=0		recipe_not_researched=12
+M	bp-ca77a46b33c65cd421c1	advanced-circuit=0,electronic-circuit=0	iron-plate=4340,plastic-bar=4302	recipe_not_researched=24
+M	bp-ca77a46b33c65cd421c1~swap	advanced-circuit=0,electronic-circuit=0	iron-plate=4340,plastic-bar=4302	recipe_not_researched=24
+M	bp-4f838b3853b212403201	chemical-science-pack=0,iron-gear-wheel=169	advanced-circuit=2039,sulfur=2087,iron-gear-wheel=146	recipe_not_researched=23,working=1
+M	bp-4f838b3853b212403201~swap	chemical-science-pack=0,iron-gear-wheel=169	sulfur=2087,advanced-circuit=2039,iron-gear-wheel=146	recipe_not_researched=23,working=1
+M	bp-9c6a7f879adb1836ee77	chemical-science-pack=0,iron-gear-wheel=169	iron-gear-wheel=140	recipe_not_researched=23,item_ingredient_shortage=1
+M	bp-9c6a7f879adb1836ee77~swap	chemical-science-pack=0,iron-gear-wheel=169	iron-gear-wheel=140	recipe_not_researched=23,item_ingredient_shortage=1
+M	bp-97611e607fb030ff489a	uranium-235=0,uranium-238=0		recipe_not_researched=48
+M	bp-f8f4946096741ba37242	splitter=0,underground-belt=0	iron-plate=2367,iron-gear-wheel=162,transport-belt=722,inserter=486	recipe_not_researched=18,working=1,item_ingredient_shortage=5
+M	bp-805a7e063c5146421329	advanced-circuit=0,copper-cable=0		recipe_not_researched=27
+M	bp-805a7e063c5146421329~swap	advanced-circuit=0,copper-cable=0		recipe_not_researched=27
+M	bp-a50d391bb3e329911257	piercing-rounds-magazine=0	copper-plate=4155,steel-plate=4081	item_ingredient_shortage=4,recipe_not_researched=24,full_output=4
+M	bp-a50d391bb3e329911257~swap	piercing-rounds-magazine=0	steel-plate=4156,copper-plate=4081	item_ingredient_shortage=4,recipe_not_researched=24,full_output=4
+M	bp-0844f13ba10273ccceda	advanced-circuit=0,electronic-circuit=0		recipe_not_researched=23
+M	bp-0844f13ba10273ccceda~swap	advanced-circuit=0,electronic-circuit=0		recipe_not_researched=23
+M	bp-e87da92b1421de676d48	advanced-circuit=0,copper-cable=0	plastic-bar=183,electronic-circuit=6196	recipe_not_researched=27
+M	bp-e87da92b1421de676d48~swap	advanced-circuit=0,copper-cable=0	electronic-circuit=183,plastic-bar=6196	recipe_not_researched=27
+M	bp-26a7628ddc3dc88c4963	electronic-circuit=0		recipe_not_researched=50
+M	bp-1695d3feba9138ee7838	advanced-circuit=0		recipe_not_researched=38
+M	bp-1695d3feba9138ee7838~swap	advanced-circuit=0		recipe_not_researched=38
+M	bp-41e2a6353ffdf3e40d9f	uranium-235=0,uranium-238=0		recipe_not_researched=37
+M	bp-4d077aa96053ee6cb193	uranium-235=0,uranium-238=0		recipe_not_researched=37
+M	bp-6c8df1f6f9a3d8582876	electric-furnace=0,iron-stick=0,production-science-pack=0,productivity-module=0,rail=0	steel-plate=234	recipe_not_researched=36
+M	bp-6c8df1f6f9a3d8582876~swap	electric-furnace=0,iron-stick=0,production-science-pack=0,productivity-module=0,rail=0	steel-plate=236	recipe_not_researched=36
+M	bp-932dcb12239bab2064b4	electric-furnace=0,production-science-pack=0		recipe_not_researched=49
+M	bp-932dcb12239bab2064b4~swap	electric-furnace=0,production-science-pack=0		recipe_not_researched=49
+M	bp-df1e66a6cda4f0330bdf	advanced-circuit=0		recipe_not_researched=70
+M	bp-df1e66a6cda4f0330bdf~swap	advanced-circuit=0		recipe_not_researched=70
+M	bp-39640bef8780b73252d3	advanced-circuit=0	electronic-circuit=10735,plastic-bar=10735	recipe_not_researched=70
+M	bp-39640bef8780b73252d3~swap	advanced-circuit=0	plastic-bar=10735,electronic-circuit=10735	recipe_not_researched=70
+M	bp-b3fbcde0fcb977f00795	uranium-235=0,uranium-fuel-cell=0		recipe_not_researched=74
+M	bp-b3fbcde0fcb977f00795~swap	uranium-235=0,uranium-fuel-cell=0		recipe_not_researched=74
+M	bp-0407e9bd9c5f170bc375	advanced-circuit=0	copper-plate=2406,electronic-circuit=2302,plastic-bar=2289	recipe_not_researched=70
+M	bp-0407e9bd9c5f170bc375~swap	advanced-circuit=0	copper-plate=2406,electronic-circuit=2303,plastic-bar=2290	recipe_not_researched=70
+M	bp-9231b338ae3108038d82	electronic-circuit=0		recipe_not_researched=100
+M	bp-8792bbccdca0889d1e2a	advanced-circuit=0		recipe_not_researched=70
+M	bp-8792bbccdca0889d1e2a~swap	advanced-circuit=0		recipe_not_researched=70
