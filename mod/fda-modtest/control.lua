@@ -6,10 +6,18 @@
 -- then every 3600 ticks: production statistics + machine status counts -> fda-modtest.txt
 local ok_cfg, CFG = pcall(require, "fda_mode")
 if not ok_cfg or type(CFG) ~= "table" then CFG = {mode = "instant", product = "electronic-circuit"} end
-local MODE, PRODUCT = CFG.mode, CFG.product
+local MODE, PRODUCT, RESEARCH, POWER = CFG.mode, CFG.product, CFG.research or "all", CFG.power or "steam"
+-- research states a player could be in when using the mod
+local TECHS = {
+  early = {"steam-power", "electronics", "automation-science-pack", "automation", "electric-mining-drill",
+           "logistic-science-pack", "logistics"},
+  mid = {"steam-power", "electronics", "automation-science-pack", "automation", "electric-mining-drill",
+         "logistic-science-pack", "logistics", "automation-2", "fast-inserter", "steel-processing",
+         "electric-energy-distribution-1", "advanced-material-processing"},
+}
 local STAT_EVERY = 3600
 local ITEMS = {"iron-ore", "copper-ore", "iron-plate", "copper-plate", "copper-cable", "electronic-circuit",
-               "iron-gear-wheel", "transport-belt", "inserter", "automation-science-pack", "logistic-science-pack"}
+               "iron-gear-wheel", "transport-belt", "inserter", "automation-science-pack", "logistic-science-pack", "coal"}
 local F = "fda-modtest.txt"
 
 local function out(t, append) helpers.write_file(F, t, append) end
@@ -22,17 +30,20 @@ end
 local function run()
   local s = game.surfaces.nauvis
   for _, e in pairs(s.find_entities_filtered{force = "enemy", area = {{-500, -500}, {500, 500}}}) do e.destroy() end
-  out("MODE\t" .. MODE .. "\tproduct=" .. PRODUCT .. "\tseed=" .. s.map_gen_settings.seed .. "\tmod=" ..
+  out("MODE\t" .. MODE .. "\tproduct=" .. PRODUCT .. "\tresearch=" .. RESEARCH .. "\tpower=" .. POWER .. "\tseed=" .. s.map_gen_settings.seed .. "\tmod=" ..
       tostring(remote.call("factorio-design-ai", "version")) .. "\n", false)
-  -- a fresh map has not researched the science-pack recipes; unlock what the block needs
-  -- (stands in for the player's research; the mod refuses to plan without it)
-  local probe = remote.call("factorio-design-ai", "plan", s.index, {x = 0, y = 0}, 48, false, PRODUCT)
-  if probe.missing_recipes then
-    for _, r in ipairs(probe.missing_recipes) do game.forces.player.recipes[r].enabled = true end
-    out("UNLOCKED\t" .. table.concat(probe.missing_recipes, ",") .. "\n", true)
+  local force = game.forces.player
+  if RESEARCH == "all" then
+    force.research_all_technologies()
+  else
+    for _, t in ipairs(TECHS[RESEARCH]) do force.technologies[t].researched = true end
   end
+  local k = remote.call("factorio-design-ai", "kit", "player", POWER)
+  out(string.format("KIT\ttier=%s\tfurnace=%s\tins=%s\tpole=%s\tpower=%s\tcoal_feed=%s\tug=%s\tmissing=%s\n", k.kit.tier,
+                    k.kit.furnace, k.kit.ins, k.kit.pole, k.kit.power, tostring(k.kit.coal_feed), tostring(k.kit.ug),
+                    table.concat(k.missing, ",")), true)
   local prof = helpers.create_profiler()
-  local plan = remote.call("factorio-design-ai", "plan", s.index, {x = 0, y = 0}, 128, true, PRODUCT)
+  local plan = remote.call("factorio-design-ai", "plan", s.index, {x = 0, y = 0}, 128, {power = POWER}, PRODUCT)
   prof.stop()
   out({"", "PLANTIME\t", prof, "\n"}, true)
   if plan.error then
@@ -40,7 +51,7 @@ local function run()
     storage.done = true
     return
   end
-  local lines = {string.format("PLAN\tentities=%d\twires=%d", #plan.entities, #plan.wires)}
+  local lines = {string.format("PLAN\tentities=%d\twires=%d\trate=%s", #plan.entities, #plan.wires, tostring(plan.rate_per_min))}
   for _, n in ipairs(plan.notes) do lines[#lines + 1] = "NOTE\t" .. n end
   out(table.concat(lines, "\n") .. "\n", true)
   local r = remote.call("factorio-design-ai", "apply", plan, "player", MODE)
@@ -60,6 +71,10 @@ local function run()
       if t.type == "tree" or t.type == "simple-entity" then t.destroy(); marked = marked + 1 end
     end
     local n = remote.call("factorio-design-ai", "revive_ghosts", s.index, "player", area)
+    -- what the player is told to do after placing steam power as ghosts
+    for _, e in pairs(s.find_entities_filtered{area = area, name = {"boiler", "burner-inserter"}}) do
+      e.insert{name = "coal", count = e.name == "boiler" and 20 or 5}
+    end
     out(string.format("GHOST\tghosts=%d\tassembler_ghosts_with_recipe=%d\tdecon_marked_removed=%d\trevived=%d\tleft=%d\n",
                       ghosts, recipe_on_ghost, marked, n, s.count_entities_filtered{area = area, name = "entity-ghost"}), true)
   end
@@ -79,6 +94,23 @@ local function run()
   out(string.format("BUILT\tentities=%d\tassemblers_with_recipe=%d\telectric_networks=%d\ttick=%d\n",
                     #ents, recipes, nn, game.tick), true)
   storage.ents, storage.t0, storage.done = ents, game.tick, true
+  pcall(function()
+  -- diagnostics: underground pairing as built (API name differs between versions: try several)
+  local ug, unpaired = 0, {}
+  for _, e in pairs(ents) do
+    if e.valid and e.type == "underground-belt" then
+      ug = ug + 1
+      local nb
+      for _, key in ipairs({"neighbours", "underground_neighbour", "underground_belt_neighbour"}) do
+        local ok, v = pcall(function() return e[key] end)
+        if ok then nb = v or false break end
+      end
+      if nb == false then unpaired[#unpaired + 1] = string.format("%s@%.1f,%.1f d%d", e.belt_to_ground_type, e.position.x, e.position.y, e.direction) end
+      if nb == nil then unpaired[#unpaired + 1] = "unknown-api" break end
+    end
+  end
+  out(string.format("UG\tcount=%d\tunpaired=%d\t%s\n", ug, #unpaired, table.concat(unpaired, " ")), true)
+  end)
 end
 
 local function stats()
@@ -99,6 +131,39 @@ local function stats()
   for k, v in pairs(counts) do cs[#cs + 1] = k .. "=" .. v end
   table.sort(cs)
   out(table.concat(parts, "\t") .. "\nSTATUS\t" .. table.concat(cs, "\t") .. "\n", true)
+  if game.tick - storage.t0 == 36000 - 36000 % STAT_EVERY then pcall(function()
+    -- where coal and ore sit: furnaces without fuel, and the contents of belts next to them
+    local lines = {}
+    for _, e in pairs(storage.ents) do
+      if e.valid and e.type == "furnace" and e.status == defines.entity_status.no_fuel then
+        local b = s.find_entities_filtered{position = {e.position.x - 2, e.position.y - 0.5}, radius = 0.6, type = "transport-belt"}[1]
+        local lane = ""
+        if b then
+          for i = 1, 2 do
+            local c = b.get_transport_line(i).get_contents()
+            local t = {}
+            for _, it in pairs(c) do t[#t + 1] = (it.name or "?") .. "x" .. (it.count or 0) end
+            lane = lane .. " L" .. i .. "[" .. table.concat(t, ",") .. "]"
+          end
+        end
+        lines[#lines + 1] = string.format("%.1f,%.1f%s", e.position.x, e.position.y, lane)
+      end
+    end
+    if #lines > 0 then out("NOFUEL\t" .. table.concat(lines, " | ") .. "\n", true) end
+    -- items held on every underground belt (an unpaired entrance fills up, its exit stays empty)
+    local ul = {}
+    for _, e in pairs(storage.ents) do
+      if e.valid and e.type == "underground-belt" then
+        local n = 0
+        for i = 1, 4 do
+          local ok, tl = pcall(function() return e.get_transport_line(i) end)
+          if ok and tl then n = n + #tl end
+        end
+        ul[#ul + 1] = string.format("%s@%.1f,%.1f:%d", e.belt_to_ground_type:sub(1, 1), e.position.x, e.position.y, n)
+      end
+    end
+    out("UGITEMS\t" .. table.concat(ul, " ") .. "\n", true)
+  end) end
 end
 
 script.on_event(defines.events.on_tick, function()

@@ -1,6 +1,6 @@
--- Factorio Design AI: scan the map around the player, plan an electronic-circuit factory
--- (mining -> smelting -> circuits, belts, poles, optional solar power), preview it, and place it
--- as ghosts (or instantly when cheats/editor or the map setting allow it).
+-- Factorio Design AI: scan the map around the player, plan a factory for one product (mining ->
+-- smelting -> assembly, belts, poles, steam or solar power) with the buildings the force has
+-- researched, preview it, and place it as ghosts (or instantly with cheats/editor/map setting).
 local planner = require("scripts.planner")
 local applier = require("scripts.apply")
 
@@ -11,14 +11,18 @@ local COLORS = {
   ["electric-furnace"] = {1.0, 0.4, 0.2}, ["assembling-machine-2"] = {0.3, 0.9, 0.3},
   ["fast-inserter"] = {0.6, 0.6, 1.0}, ["medium-electric-pole"] = {0.8, 0.8, 0.8},
   ["substation"] = {0.8, 0.8, 0.8}, ["solar-panel"] = {0.3, 0.3, 0.6}, ["accumulator"] = {0.5, 0.5, 0.5},
-  ["iron-chest"] = {0.7, 0.5, 0.3},
+  ["iron-chest"] = {0.7, 0.5, 0.3}, ["assembling-machine-1"] = {0.3, 0.9, 0.3}, ["inserter"] = {0.6, 0.6, 1.0},
+  ["small-electric-pole"] = {0.8, 0.8, 0.8}, ["stone-furnace"] = {1.0, 0.4, 0.2}, ["steel-furnace"] = {1.0, 0.4, 0.2},
+  ["boiler"] = {1, 1, 1}, ["steam-engine"] = {0.7, 0.7, 0.8}, ["offshore-pump"] = {0, 1, 1}, ["pipe"] = {0, 0.7, 0.7},
+  ["burner-inserter"] = {1, 0.3, 0.3}, ["underground-belt"] = {0.6, 0.45, 0.05}, ["long-handed-inserter"] = {0.9, 0.3, 0.3},
 }
+local POWERS = {"steam", "solar", "none"}
 
 local function pstate(index)
   storage.players = storage.players or {}
   local s = storage.players[index]
   if not s then
-    s = {radius = DEFAULT_RADIUS, solar = true, mode = "ghost", product = PRODUCTS[1], render = {}}
+    s = {radius = DEFAULT_RADIUS, power = "steam", mode = "ghost", product = PRODUCTS[1], render = {}}
     storage.players[index] = s
   end
   return s
@@ -31,36 +35,88 @@ local function instant_allowed(player)
 end
 
 ---------------------------------------------------------------------------- core (shared by GUI, commands, remote)
-local function missing_recipes(force, product)
+-- Pick the buildings from what the force has researched. Returns kit, missing-recipe list, notes.
+local function make_kit(force, power)
+  local function en(r) local fr = force.recipes[r]; return fr and fr.enabled end
+  local kit, miss, notes = {}, {}, {}
+  if en("assembling-machine-2") and en("fast-inserter") and en("medium-electric-pole") then
+    kit.tier = "mid"
+  else
+    kit.tier = "early"
+    for _, r in ipairs({"assembling-machine-1", "inserter", "small-electric-pole"}) do
+      if not en(r) then miss[#miss + 1] = r end
+    end
+  end
+  if kit.tier == "mid" and en("electric-furnace") then kit.furnace = "electric-furnace"
+  elseif en("steel-furnace") then kit.furnace = "steel-furnace"
+  else kit.furnace = "stone-furnace" end
+  kit.pole = en("medium-electric-pole") and "medium-electric-pole" or "small-electric-pole"
+  -- coal-fuelled furnaces: long-handed inserters (both-sided, shorter mining columns) need medium poles
+  if kit.furnace ~= "electric-furnace" and kit.pole == "medium-electric-pole" and en("long-handed-inserter") then
+    kit.coal_feed = "long"
+  end
+  kit.ins = en("fast-inserter") and "fast-inserter" or "inserter"
+  kit.ug = en("underground-belt") or nil       -- belts may cross belts underground
+  if not en("electric-mining-drill") then miss[#miss + 1] = "electric-mining-drill" end
+  power = power or "steam"
+  if power == "solar" and not (en("solar-panel") and en("accumulator") and en("substation") and en("medium-electric-pole")) then
+    notes[#notes + 1] = "solar power needs solar panels, accumulators and substations researched: using steam"
+    power = "steam"
+  end
+  if power == "steam" then
+    for _, r in ipairs({"offshore-pump", "boiler", "steam-engine", "pipe"}) do
+      if not en(r) then miss[#miss + 1] = r end
+    end
+  end
+  kit.power = power
+  return kit, miss, notes
+end
+
+local function kit_text(kit)
+  return string.format("%s blocks, %s%s, %s, %s, %s power", kit.tier, kit.furnace,
+                       kit.coal_feed == "long" and " (long-handed coal feed)" or "", kit.ins, kit.pole, kit.power)
+    .. (kit.ug and ", underground belts" or "")
+end
+
+local function missing_recipes(force, product, tier)
   local miss = {}
-  for _, r in ipairs(planner.recipes(product)) do
+  for _, r in ipairs(planner.recipes(product, tier)) do
     local fr = force.recipes[r]
     if not (fr and fr.enabled) then miss[#miss + 1] = r end
   end
   return miss
 end
 
-local function make_plan(surface, force, center, radius, solar, product)
+-- opts: {power = "steam"|"solar"|"none", kit = override}
+local function make_plan(surface, force, center, radius, opts, product)
   product = product or PRODUCTS[1]
-  local miss = missing_recipes(force, product)
+  opts = opts or {}
+  local kit, miss, knotes = make_kit(force, opts.power)
+  if opts.kit then kit = opts.kit end
+  for _, r in ipairs(missing_recipes(force, product, kit.tier)) do miss[#miss + 1] = r end
   if #miss > 0 then
     return nil, "research these recipes first: " .. table.concat(miss, ", "), miss
   end
-  surface.request_to_generate_chunks(center, math.ceil((radius + 100) / 32))
+  surface.request_to_generate_chunks(center, math.ceil((radius + 150) / 32))
   surface.force_generate_chunk_requests()
-  local sc = planner.scan(surface, center, radius, force)
-  local p, err = planner.plan_factory(sc, product, {solar = solar})
+  local sc = planner.scan(surface, center, radius + 60, force)
+  local p, err = planner.plan_factory(sc, product, {kit = kit})
   if not p then return nil, err end
   local ents = {}
   for i, e in ipairs(p.ents) do
-    ents[i] = {name = e.name, x = e.x, y = e.y, w = e.w, h = e.h, dir = e.dir, recipe = e.recipe}
+    ents[i] = {name = e.name, x = e.x, y = e.y, w = e.w, h = e.h, dir = e.dir, recipe = e.recipe, ug = e.ug}
   end
   local x1, y1, x2, y2 = math.huge, math.huge, -math.huge, -math.huge
   for _, e in ipairs(ents) do
     x1 = math.min(x1, e.x - e.w / 2); y1 = math.min(y1, e.y - e.h / 2)
     x2 = math.max(x2, e.x + e.w / 2); y2 = math.max(y2, e.y + e.h / 2)
   end
-  return {surface = surface.index, entities = ents, wires = p.wire_list or {}, notes = p.notes,
+  local notes = {kit_text(kit)}
+  for _, n in ipairs(knotes) do notes[#notes + 1] = n end
+  for _, n in ipairs(p.notes) do notes[#notes + 1] = n end
+  local block = planner.block(product, kit.tier)
+  return {surface = surface.index, entities = ents, wires = p.wire_list or {}, notes = notes, kit = kit,
+          product = product, rate_per_min = block.rate_per_min,
           block_at = p.block_at, area = {{x1, y1}, {x2, y2}}, enemies = sc.enemies, removable = sc.removable}
 end
 
@@ -100,7 +156,9 @@ local function build_gui(player)
   t.add{type = "label", caption = {"fda.target"}}
   local items, sel = {}, 1
   for i, name in ipairs(PRODUCTS) do
-    items[i] = {"", "[item=" .. name .. "] ", prototypes.item[name].localised_name, " ", {"fda.per-min", planner.products[name]}}
+    local kit = make_kit(player.force, s.power)
+    items[i] = {"", "[item=" .. name .. "] ", prototypes.item[name].localised_name, " ",
+                {"fda.per-min", planner.products[name][kit.tier]}}
     if name == (s.product or PRODUCTS[1]) then sel = i end
   end
   t.add{type = "drop-down", name = "fda_product", items = items, selected_index = sel}
@@ -108,7 +166,10 @@ local function build_gui(player)
   t.add{type = "textfield", name = "fda_radius", text = tostring(s.radius), numeric = true,
         allow_decimal = false, allow_negative = false}.style.width = 80
   t.add{type = "label", caption = {"fda.power"}}
-  t.add{type = "checkbox", name = "fda_solar", state = s.solar, caption = {"fda.solar"}}
+  local psel = 1
+  for i, pw in ipairs(POWERS) do if pw == s.power then psel = i end end
+  t.add{type = "drop-down", name = "fda_power", items = {{"fda.power-steam"}, {"fda.power-solar"}, {"fda.power-none"}},
+        selected_index = psel}
   t.add{type = "label", caption = {"fda.mode"}}
   local allowed = instant_allowed(player)
   if not allowed and s.mode == "instant" then s.mode = "ghost" end
@@ -119,6 +180,8 @@ local function build_gui(player)
   b.add{type = "button", name = "fda_apply", caption = {"fda.apply"}, enabled = s.plan ~= nil}
   b.add{type = "button", name = "fda_clear", caption = {"fda.clear"}}
   b.add{type = "button", name = "fda_close", caption = {"fda.close"}}
+  local kit = make_kit(player.force, s.power)
+  f.add{type = "label", name = "fda_kit", caption = {"fda.kit", kit_text(kit)}}.style.maximal_width = 420
   local l = f.add{type = "label", name = "fda_status", caption = {"fda.hint"}}
   l.style.single_line = false
   l.style.maximal_width = 420
@@ -130,7 +193,7 @@ end
 
 local function do_plan(player)
   local s = pstate(player.index)
-  local ok, plan, err = pcall(make_plan, player.surface, player.force, player.position, s.radius, s.solar, s.product)
+  local ok, plan, err = pcall(make_plan, player.surface, player.force, player.position, s.radius, {power = s.power}, s.product)
   if not ok then plan, err = nil, plan end
   if not plan then
     s.plan = nil
@@ -141,7 +204,7 @@ local function do_plan(player)
   end
   s.plan = plan
   draw_preview(player, s)
-  local lines = {string.format("%d entities, %d wires", #plan.entities, #plan.wires)}
+  local lines = {string.format("%d entities, %d wires, %d/min nominal", #plan.entities, #plan.wires, plan.rate_per_min)}
   for _, n in ipairs(plan.notes) do lines[#lines + 1] = n end
   if plan.enemies > 0 then lines[#lines + 1] = "warning: " .. plan.enemies .. " enemy entities within the scan radius" end
   set_status(player, lines)
@@ -161,6 +224,7 @@ local function do_apply(player)
                             mode, r.placed, r.failed, r.wires, r.wires_failed, r.cleared)
   player.print(msg)
   for _, e in ipairs(r.errors) do player.print("  " .. e) end
+  if mode == "ghost" and s.plan.kit and s.plan.kit.power == "steam" then player.print({"fda.steam-start"}) end
   set_status(player, {msg})
   s.plan = nil
 end
@@ -183,9 +247,6 @@ script.on_event(defines.events.on_gui_text_changed, function(event)
   if v then pstate(event.player_index).radius = math.max(48, math.min(256, v)) end
 end)
 
-script.on_event(defines.events.on_gui_checked_state_changed, function(event)
-  if event.element.name == "fda_solar" then pstate(event.player_index).solar = event.element.state end
-end)
 
 script.on_event(defines.events.on_gui_selection_state_changed, function(event)
   if event.element.name == "fda_product" then
@@ -193,6 +254,14 @@ script.on_event(defines.events.on_gui_selection_state_changed, function(event)
     s.product = PRODUCTS[event.element.selected_index] or PRODUCTS[1]
     s.plan = nil
     clear_preview(s)
+  end
+  if event.element.name == "fda_power" then
+    local s = pstate(event.player_index)
+    s.power = POWERS[event.element.selected_index] or "steam"
+    s.plan = nil
+    clear_preview(s)
+    local player = game.get_player(event.player_index)
+    if player.gui.screen.fda_frame then build_gui(player) end
   end
   if event.element.name == "fda_mode" then
     pstate(event.player_index).mode = event.element.selected_index == 2 and "instant" or "ghost"
@@ -228,8 +297,10 @@ commands.add_command("fda-apply", {"fda.cmd-apply"}, function(cmd)
 end)
 
 ---------------------------------------------------------------------------- remote interface
--- remote.call("factorio-design-ai", "plan", surface_index, {x=,y=}, radius, solar, product) -> plan, or {error = msg}
--- remote.call("factorio-design-ai", "products")                                -> {[item] = items per minute}
+-- remote.call("factorio-design-ai", "plan", surface_index, {x=,y=}, radius, opts, product) -> plan, or {error = msg}
+--     opts = {power = "steam"|"solar"|"none"}; buildings are chosen from the player force's research
+-- remote.call("factorio-design-ai", "kit", force_name, power)                     -> buildings that would be used
+-- remote.call("factorio-design-ai", "products")                         -> {[item] = {[tier] = items per minute}}
 -- remote.call("factorio-design-ai", "apply", plan, force_name, mode)                -> result counts
 -- remote.call("factorio-design-ai", "revive_ghosts", surface_index, force_name, area) -> count
 -- A plan is {entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}}; external tools can
@@ -237,10 +308,15 @@ end)
 remote.add_interface("factorio-design-ai", {
   version = function() return script.active_mods["factorio-design-ai"] end,
   products = function() return planner.products end,
-  plan = function(surface_index, center, radius, solar, product)
+  kit = function(force_name, power)
+    local kit, miss, notes = make_kit(game.forces[force_name or "player"], power)
+    return {kit = kit, missing = miss, notes = notes}
+  end,
+  plan = function(surface_index, center, radius, opts, product)
     local surface = game.surfaces[surface_index or 1]
+    if type(opts) ~= "table" then opts = {power = opts == false and "none" or "steam"} end
     local ok, plan, err, miss = pcall(make_plan, surface, game.forces.player, center or {x = 0, y = 0},
-                                      radius or DEFAULT_RADIUS, solar ~= false, product)
+                                      radius or DEFAULT_RADIUS, opts, product)
     if not ok then return {error = tostring(plan)} end
     return plan or {error = tostring(err), missing_recipes = miss}
   end,

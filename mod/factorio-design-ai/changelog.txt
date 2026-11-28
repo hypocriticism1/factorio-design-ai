@@ -1,4 +1,20 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+Date: 2026-11-28
+  Features:
+    - Early-game factories: the buildings are chosen from the force's research. Without
+      assembling machine 2 / fast inserters / medium poles the blocks use assembling machine 1,
+      inserters and small poles (circuits 90/min, red science 60/min, green science 30/min).
+    - Coal-fuelled smelting with stone or steel furnaces, fed by their own coal mining columns.
+    - Steam power: offshore pump (placement checked by the game), boilers, steam engines, a coal
+      belt with burner inserters. Choose steam, solar (when researched) or none in the window.
+    - Underground belts (when researched) let belts cross other belts.
+  Changes:
+    - Mining sites must have no other resource under the drills (stone on a coal belt starved
+      the furnaces on one test map).
+    - Pole lines between distant parts follow a path around lakes and buildings.
+    - Ghost mode asks the player to put starting coal into boilers and burner inserters.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.0
 Date: 2026-11-28
   Features:

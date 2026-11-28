@@ -3,7 +3,7 @@
 
   python3 scripts/analyze_modtest.py reports/mod/v0.1-results.txt [--md out.md]
 
-Rate = (output at the last sample - output at tick 7200) / elapsed minutes, i.e. after warm-up.
+Rate = output per minute over the last 5 minutes of the run (steady state, after warm-up).
 """
 import argparse
 import re
@@ -39,8 +39,11 @@ def rate(r):
         return None
     last = max(s)
     item = r["product"]
-    a, b = s[7200].get(item, (0, 0))[0], s[last].get(item, (0, 0))[0]
-    return (b - a) / ((last - 7200) / 3600)
+    # steady state: the last 5 minutes (early-game factories take ~3 minutes to start producing)
+    t0 = max(7200, last - 18000)
+    t0 = max(t for t in s if t <= t0)
+    a, b = s[t0].get(item, (0, 0))[0], s[last].get(item, (0, 0))[0]
+    return (b - a) / ((last - t0) / 3600)
 
 
 def main():

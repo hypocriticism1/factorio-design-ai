@@ -1,56 +1,61 @@
 # Factorio Design AI (mod)
 
-Stand near iron and copper ore, open the window (shortcut bar button or **Ctrl+Shift+F**), pick a product and press **Plan**.
+Stand near iron, copper and coal ore, open the window (shortcut bar button or **Ctrl+Shift+F**), pick a product and press **Plan**.
 The mod scans the area around you, plans a complete factory for it and shows a preview.
 Press **Place** to put it down as ghosts for your construction robots (or for you to build by hand).
 
-Products (measured in Factorio 2.1.25, 10-minute runs on random maps, after warm-up):
+Products, measured in Factorio 2.1.25 (10-minute runs on fresh random maps, rate over the last 5 minutes):
 
-| Product | Rate | Block | Measured |
-|---|---:|---|---|
-| Electronic circuit | 180/min | 3 cable + 2 circuit assemblers | 180.0 on 5 maps |
-| Automation science pack | 90/min | 2 gear + 10 science assemblers, copper and gears on one belt (one lane each) | 90.0 on 3 maps |
-| Logistic science pack | 45/min | gear, belt, inserter, circuit and cable assemblers feeding 6 science assemblers | 44.5 to 44.9 on 3 maps |
+| Product | Early game | Mid game | Late game |
+|---|---:|---:|---:|
+| Electronic circuit | 90/min (measured 93.8 to 100 on 3 maps) | 180/min (180.0) | 180/min (180.0 on 5 maps) |
+| Automation science pack | 60/min (60.0 on 3 maps) | 90/min (90.0) | 90/min (90.0 on 3 maps) |
+| Logistic science pack | 30/min (30.0 on 3 maps) | 45/min (45.2) | 45/min (45.0 to 45.4 on 3 maps) |
 
-Every plan also has iron and copper mining (electric mining drills) and electric furnaces sized for the
-product, belts routed around water, cliffs and existing buildings (A*), medium electric poles, and
-optionally a solar + accumulator field sized to the load. Assemblers are assembling machine 2 with fast inserters.
+The buildings come from what you have researched:
 
-**v0.2 needs mid-game research** (assembling machine 2, fast inserters, medium poles, electric furnaces,
-solar power). The product's own recipes must be researched; the mod tells you which ones are missing.
-An early-game version (steam power, stone furnaces, assembling machine 1) is being tested for v0.3.
+| | Early game | Mid game | Late game |
+|---|---|---|---|
+| Needs | electric mining drill, automation, logistic science pack (for green), steam power | + automation 2, fast inserter, medium poles, steel furnace | + electric furnace (and solar, if you pick it) |
+| Assemblers | assembling machine 1, inserters, small poles | assembling machine 2, fast inserters, medium poles | same as mid |
+| Smelting | stone furnaces, coal belt side-loaded onto the ore belt | steel furnaces, coal by long-handed inserters | electric furnaces |
+| Power | steam (default) | steam (default) | steam, or solar + accumulators |
+
+Every plan has its own iron, copper and coal mining (no other ore under the drills), belts routed around water,
+cliffs and buildings (A*, crossing belts underground once Logistics is researched) and one connected pole network.
+The mod tells you which recipes are missing before it plans.
 
 ## Options
 
 * **Scan radius**: how far around you to look for ore (48 to 256 tiles, default 128).
-* **Solar**: turn off if you already have a power network nearby; then connect it yourself.
+* **Power**: steam (an offshore pump on the nearest usable shore, boilers, steam engines and a coal belt),
+  solar (needs solar panels, accumulators and substations researched) or none (connect it to your own network).
 * **Placement**: *Ghosts* (normal play) or *Instant* (only in cheat mode, the map editor, or when the
   map setting *Allow instant build* is on; instant placement uses no materials).
 
 ## Commands and remote interface
 
 * `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`)
-* `remote.call("factorio-design-ai", "plan", surface_index, {x=, y=}, radius, solar, product)` returns a plan
+* `remote.call("factorio-design-ai", "plan", surface_index, {x=, y=}, radius, {power = "steam"}, product)` returns a plan
   (`{entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}, notes = {...}}`) or `{error = msg}`.
 * `remote.call("factorio-design-ai", "apply", plan, force_name, "ghost" | "instant")` places any plan,
   including one produced by an external tool.
 
 ## How it was tested
 
-`mod/fda-modtest` is a test mod that plans and places through the remote interface on a fresh map, then
-lets the factory run for 36,000 ticks and records production statistics. `scripts/make_modtest_package.py`
-builds a Windows package that runs it with `--benchmark`. Results are in `reports/mod/`:
-v0.1 (circuits, 8 runs, ghost and instant), v0.2 (12 runs, science packs blocked by unresearched recipes,
-which led to the research check) and v0.2b (9 runs, all at the target rate). In ghost mode the test stands in
-for construction robots by reviving the ghosts; recipes and wires were carried by the ghosts in every run.
-The test builds by script, so it does not check that you have researched the buildings themselves.
+`mod/fda-modtest` is a test mod that sets a research state (early, mid, all), plans and places through the remote
+interface on a fresh map, lets the factory run for 36,000 ticks and records production statistics, machine states
+and diagnostics. `scripts/make_modtest_package.py` builds a Windows package that runs it with `--benchmark`.
+All runs are in `reports/mod/`; v0.3f is the final set (16 runs, all at or above target). In ghost mode the test
+stands in for construction robots by reviving the ghosts and inserting the starting coal. The test builds by script,
+so it does not check that you have the items in your inventory.
 
-## Limits (v0.1)
+## Limits (v0.3)
 
-* Three products, each at one fixed rate. More science packs are planned (military, chemical, ...).
-* Mid-game buildings only (see above).
+* Three products, each at a fixed rate per research stage. More science packs are planned (military, chemical, ...).
+* Steam power needs water within about 200 tiles; coal belts can get long when nearby coal is taken.
+* Steam power needs a few coal by hand to start (boilers and burner inserters).
 * Enemies are treated as obstacles, not cleared. Pollution from the factory can attract attacks.
-* It needs a free site large enough for each part. If planning fails, move closer to ore or raise the radius.
 * Ghost mode needs construction robots (or you) to build it; nothing is taken from your inventory.
 
 ## License

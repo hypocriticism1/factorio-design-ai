@@ -153,11 +153,11 @@ def _green(tier="mid") -> dict:
 
 def _circuit_early() -> dict:
     """The circuit block with assembling machine 1 and yellow inserters. Three yellow inserters move
-    ~2.5 cables/s into each circuit machine, so each makes ~0.83 circuits/s (100/min for the block)."""
+    ~2.5 cables/s into each circuit machine, so each makes ~0.7 circuits/s (measured 93.8-100/min in v0.3f)."""
     blk = _circuit()
     names = {AM: AM1, FI: YI}
     blk["entities"] = [dict(e, name=names.get(e["name"], e["name"])) for e in blk["entities"] if e["name"] != POLE]
-    blk.update(tier="early", rate_per_min=100, needs={"iron-plate": 1.67, "copper-plate": 2.5})
+    blk.update(tier="early", rate_per_min=90, needs={"iron-plate": 1.67, "copper-plate": 2.5})
     return _autopole(blk)
 
 

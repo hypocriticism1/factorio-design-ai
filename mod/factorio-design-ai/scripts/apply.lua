@@ -49,10 +49,15 @@ function M.apply(surface, force, plan, opts)
     if e.recipe then
       if instant then params.recipe = e.recipe else params.tags = {fda_recipe = e.recipe} end
     end
+    if e.ug then params.type = e.ug end            -- underground belt: "input" or "output"
     local ok, ent = pcall(surface.create_entity, params)
     if ok and ent then
       made[i] = ent
       r.placed = r.placed + 1
+      -- instant build is a cheat anyway: give steam power its starting coal (ghost mode asks the player)
+      if instant and (e.name == "boiler" or e.name == "burner-inserter") then
+        pcall(function() ent.insert{name = "coal", count = e.name == "boiler" and 20 or 5} end)
+      end
       if e.recipe then
         local cur
         pcall(function() local rc = ent.get_recipe(); cur = rc and rc.name end)

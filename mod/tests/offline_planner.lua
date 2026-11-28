@@ -43,13 +43,13 @@ local t0 = os.clock()
 local sc = planner.scan(surface, {x = 0, y = 0}, 224)
 local KITS = {
   ["mid-solar"] = nil,
-  ["early-steam"] = {tier = "early", furnace = "stone-furnace", pole = "small-electric-pole", ins = "inserter", power = "steam"},
-  ["mid-steel-steam"] = {tier = "mid", furnace = "steel-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam"},
+  ["early-steam"] = {tier = "early", furnace = "stone-furnace", pole = "small-electric-pole", ins = "inserter", power = "steam", ug = true},
+  ["mid-steel-steam"] = {tier = "mid", furnace = "steel-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", coal_feed = "long", ug = true},
 }
 local p, err = planner.plan_factory(sc, arg[4] or "electronic-circuit", {kit = KITS[arg[5] or "mid-solar"]})
 if not p then print("FAIL", err) os.exit(1) end
 print(string.format("entities=%d wires=%d time=%.2fs", #p.ents, #p.wire_list, os.clock() - t0))
 for _, n in ipairs(p.notes) do print("  " .. n) end
 local f = io.open(arg[3], "w")
-for _, e in ipairs(p.ents) do f:write(string.format("%s %.1f %.1f %d %s\n", e.name, e.x, e.y, e.dir, e.recipe or "-")) end
+for _, e in ipairs(p.ents) do f:write(string.format("%s %.1f %.1f %d %s\n", e.name, e.x, e.y, e.dir, e.recipe or e.ug or "-")) end
 f:close()

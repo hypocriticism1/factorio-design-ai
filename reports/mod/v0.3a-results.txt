@@ -1,0 +1,637 @@
+##### 1100838817-automation-science-pack-instant-early-steam
+MODE	instant	product=automation-science-pack	research=early	power=steam	seed=1100838817	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 4429.781300ms
+PLAN	entities=1041	wires=240	rate=60
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 4 drills at x=-49 y=-10, 7 stone-furnace
+NOTE	copper-ore: 2 drills at x=40 y=-6, 4 stone-furnace
+NOTE	automation-science-pack block at (0,12) 30x13, 60/min theoretical
+NOTE	belts: iron 48 tiles, copper 77 tiles
+NOTE	coal: 2 drills at x=-39 y=68
+NOTE	coal belt to the iron furnaces: 81 tiles
+NOTE	coal: 2 drills at x=-28 y=69
+NOTE	coal belt to the copper furnaces: 174 tiles
+NOTE	coal: 2 drills at x=185 y=161
+NOTE	coal belt to the boilers: 277 tiles
+NOTE	steam power: offshore pump at (32,38), 2 boilers, 4 steam engines, 33 pipes
+NOTE	133 poles, 240 wires, 1 network
+APPLY	placed=1041	failed=0	wires=240	wires_failed=0	cleared=24
+BUILT	entities=1041	assemblers_with_recipe=12	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=104/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=174/26
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=3	electric-mining-drill:working=9	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+T	7200	daytime=0.286	iron-ore=117/0	copper-ore=61/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=354/36
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_source_items=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+T	10800	daytime=0.429	iron-ore=117/0	copper-ore=61/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=534/46
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+T	14400	daytime=0.572	iron-ore=117/0	copper-ore=61/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=714/56
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+T	18000	daytime=0.714	iron-ore=117/0	copper-ore=61/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=894/64
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+T	21600	daytime=0.857	iron-ore=117/0	copper-ore=61/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1074/74
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+T	25200	daytime=0.000	iron-ore=117/0	copper-ore=61/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1254/82
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+T	28800	daytime=0.143	iron-ore=117/0	copper-ore=61/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1434/90
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+T	32400	daytime=0.286	iron-ore=117/0	copper-ore=61/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1614/100
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+T	36000	daytime=0.429	iron-ore=117/0	copper-ore=61/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1794/108
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=34	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=772
+##### 1100838817-electronic-circuit-instant-early-steam
+MODE	instant	product=electronic-circuit	research=early	power=steam	seed=1100838817	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 2720.308600ms
+PLAN	entities=950	wires=230	rate=100
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 4 drills at x=-49 y=-10, 6 stone-furnace
+NOTE	copper-ore: 5 drills at x=44 y=-13, 8 stone-furnace
+NOTE	electronic-circuit block at (2,16) 15x11, 100/min theoretical
+NOTE	belts: iron 48 tiles, copper 59 tiles
+NOTE	coal: 2 drills at x=-39 y=68
+NOTE	coal belt to the iron furnaces: 81 tiles
+NOTE	coal: 2 drills at x=-28 y=69
+NOTE	coal belt to the copper furnaces: 194 tiles
+NOTE	coal: 2 drills at x=-26 y=74
+NOTE	coal belt to the boilers: 197 tiles
+NOTE	steam power: offshore pump at (32,38), 2 boilers, 4 steam engines, 35 pipes
+NOTE	122 poles, 230 wires, 1 network
+APPLY	placed=950	failed=0	wires=230	wires_failed=0	cleared=15
+BUILT	entities=950	assemblers_with_recipe=5	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=97/0	copper-ore=125/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=174/28
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=9	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+T	7200	daytime=0.286	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=354/38
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+T	10800	daytime=0.429	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=534/48
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+T	14400	daytime=0.572	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=714/58
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+T	18000	daytime=0.714	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=894/66
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+T	21600	daytime=0.857	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1074/74
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+T	25200	daytime=0.000	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1254/84
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:working=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+T	28800	daytime=0.143	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1434/92
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+T	32400	daytime=0.286	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1614/100
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+T	36000	daytime=0.429	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1794/108
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=36	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=702
+##### 1100838817-logistic-science-pack-instant-early-steam
+MODE	instant	product=logistic-science-pack	research=early	power=steam	seed=1100838817	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 3419.974100ms
+PLAN	entities=1023	wires=219	rate=30
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 6 drills at x=-50 y=-13, 9 stone-furnace
+NOTE	copper-ore: 2 drills at x=40 y=-6, 3 stone-furnace
+NOTE	logistic-science-pack block at (0,14) 31x13, 30/min theoretical
+NOTE	belts: iron 54 tiles, copper 30 tiles
+NOTE	coal: 2 drills at x=-39 y=68
+NOTE	coal belt to the iron furnaces: 79 tiles
+NOTE	coal: 2 drills at x=-28 y=69
+NOTE	coal belt to the copper furnaces: 174 tiles
+NOTE	coal: 2 drills at x=185 y=161
+NOTE	coal belt to the boilers: 280 tiles
+NOTE	steam power: offshore pump at (30,39), 2 boilers, 4 steam engines, 31 pipes
+NOTE	132 poles, 219 wires, 1 network
+APPLY	placed=1023	failed=0	wires=219	wires_failed=0	cleared=26
+BUILT	entities=1023	assemblers_with_recipe=12	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=147/0	copper-ore=49/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=174/28
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=5	electric-mining-drill:working=9	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+T	7200	daytime=0.286	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=354/38
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_source_items=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+T	10800	daytime=0.429	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=534/48
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+T	14400	daytime=0.572	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=714/58
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+T	18000	daytime=0.714	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=894/66
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+T	21600	daytime=0.857	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1074/74
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+T	25200	daytime=0.000	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1254/84
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+T	28800	daytime=0.143	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1434/92
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+T	32400	daytime=0.286	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1614/102
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+T	36000	daytime=0.429	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1794/110
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=32	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=755
+##### 3795623266-automation-science-pack-instant-early-steam
+MODE	instant	product=automation-science-pack	research=early	power=steam	seed=3795623266	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 2995.153100ms
+PLAN	entities=807	wires=207	rate=60
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 4 drills at x=-50 y=-20, 7 stone-furnace
+NOTE	copper-ore: 2 drills at x=-28 y=-46, 4 stone-furnace
+NOTE	automation-science-pack block at (-34,-13) 30x13, 60/min theoretical
+NOTE	belts: iron 30 tiles, copper 98 tiles
+NOTE	coal: 2 drills at x=5 y=45
+NOTE	coal belt to the iron furnaces: 113 tiles
+NOTE	coal: 2 drills at x=11 y=40
+NOTE	coal belt to the copper furnaces: 144 tiles
+NOTE	coal: 2 drills at x=21 y=39
+NOTE	coal belt to the boilers: 81 tiles
+NOTE	steam power: offshore pump at (12,-44), 2 boilers, 4 steam engines, 17 pipes
+NOTE	warning: pole networks could not all be joined
+APPLY	placed=807	failed=0	wires=207	wires_failed=0	cleared=31
+BUILT	entities=807	assemblers_with_recipe=12	electric_networks=2	tick=2
+T	3600	daytime=0.143	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+T	7200	daytime=0.286	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+T	10800	daytime=0.429	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+T	14400	daytime=0.572	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+T	18000	daytime=0.714	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+T	21600	daytime=0.857	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+T	25200	daytime=0.000	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+T	28800	daytime=0.143	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+T	32400	daytime=0.286	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+T	36000	daytime=0.429	iron-ore=0/0	copper-ore=0/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/10
+STATUS	assembling-machine-1:no_power=12	boiler:full_output=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:no_power=12	inserter:no_power=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=11	transport-belt:working=581
+##### 3795623266-electronic-circuit-instant-early-steam
+MODE	instant	product=electronic-circuit	research=early	power=steam	seed=3795623266	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 1216.953500ms
+PLAN	entities=753	wires=223	rate=100
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 4 drills at x=-33 y=-27, 6 stone-furnace
+NOTE	copper-ore: 5 drills at x=-27 y=-56, 8 stone-furnace
+NOTE	electronic-circuit block at (-25,-14) 15x11, 100/min theoretical
+NOTE	belts: iron 14 tiles, copper 54 tiles
+NOTE	coal: 2 drills at x=9 y=41
+NOTE	coal belt to the iron furnaces: 103 tiles
+NOTE	coal: 2 drills at x=18 y=37
+NOTE	coal belt to the copper furnaces: 158 tiles
+NOTE	coal: 2 drills at x=20 y=42
+NOTE	coal belt to the boilers: 93 tiles
+NOTE	steam power: offshore pump at (12,-44), 2 boilers, 4 steam engines, 17 pipes
+NOTE	100 poles, 223 wires, 1 network
+APPLY	placed=753	failed=0	wires=223	wires_failed=0	cleared=20
+BUILT	entities=753	assemblers_with_recipe=5	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=97/0	copper-ore=125/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=174/28
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=9	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+T	7200	daytime=0.286	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=354/38
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+T	10800	daytime=0.429	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=534/48
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+T	14400	daytime=0.572	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=714/58
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+T	18000	daytime=0.714	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=894/66
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+T	21600	daytime=0.857	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1074/74
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+T	25200	daytime=0.000	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1254/84
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:working=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+T	28800	daytime=0.143	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1434/92
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+T	32400	daytime=0.286	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1614/100
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+T	36000	daytime=0.429	iron-ore=107/0	copper-ore=140/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1794/108
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=14	transport-belt:working=545
+##### 3795623266-logistic-science-pack-instant-early-steam
+MODE	instant	product=logistic-science-pack	research=early	power=steam	seed=3795623266	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 1213.878500ms
+PLAN	entities=776	wires=190	rate=30
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 6 drills at x=-41 y=-23, 9 stone-furnace
+NOTE	copper-ore: 2 drills at x=-28 y=-46, 3 stone-furnace
+NOTE	logistic-science-pack block at (-30,-11) 31x13, 30/min theoretical
+NOTE	belts: iron 30 tiles, copper 41 tiles
+NOTE	coal: 2 drills at x=6 y=44
+NOTE	coal belt to the iron furnaces: 101 tiles
+NOTE	coal: 2 drills at x=17 y=37
+NOTE	coal belt to the copper furnaces: 147 tiles
+NOTE	coal: 2 drills at x=23 y=41
+NOTE	coal belt to the boilers: 95 tiles
+NOTE	steam power: offshore pump at (12,-44), 2 boilers, 4 steam engines, 17 pipes
+NOTE	102 poles, 190 wires, 1 network
+APPLY	placed=776	failed=0	wires=190	wires_failed=0	cleared=17
+BUILT	entities=776	assemblers_with_recipe=12	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=147/0	copper-ore=49/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=174/28
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=5	electric-mining-drill:working=9	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+T	7200	daytime=0.286	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=354/38
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+T	10800	daytime=0.429	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=534/48
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+T	14400	daytime=0.572	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=714/58
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+T	18000	daytime=0.714	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=894/66
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+T	21600	daytime=0.857	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1074/74
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+T	25200	daytime=0.000	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1254/84
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+T	28800	daytime=0.143	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1434/92
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+T	32400	daytime=0.286	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1614/102
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+T	36000	daytime=0.429	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1794/110
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=18	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=552
+##### 689207087-automation-science-pack-ghost-early-steam
+MODE	ghost	product=automation-science-pack	research=early	power=steam	seed=689207087	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 1421.842800ms
+PLAN	entities=630	wires=206	rate=60
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 4 drills at x=-51 y=-28, 7 stone-furnace
+NOTE	copper-ore: 2 drills at x=-25 y=-33, 4 stone-furnace
+NOTE	automation-science-pack block at (-33,-11) 30x13, 60/min theoretical
+NOTE	belts: iron 22 tiles, copper 85 tiles
+NOTE	coal: 2 drills at x=-51 y=0
+NOTE	coal belt to the iron furnaces: 29 tiles
+NOTE	coal: 2 drills at x=-35 y=4
+NOTE	coal belt to the copper furnaces: 94 tiles
+NOTE	coal: 2 drills at x=-40 y=9
+NOTE	coal belt to the boilers: 86 tiles
+NOTE	steam power: offshore pump at (-4,46), 2 boilers, 4 steam engines, 9 pipes
+NOTE	87 poles, 206 wires, 1 network
+APPLY	placed=630	failed=0	wires=206	wires_failed=0	cleared=0
+GHOST	ghosts=630	assembler_ghosts_with_recipe=12	decon_marked_removed=0	revived=630	left=0
+BUILT	entities=630	assemblers_with_recipe=12	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=116/48	copper-ore=54/0	iron-plate=44/20	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=9/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=174/32
+STATUS	assembling-machine-1:item_ingredient_shortage=11	assembling-machine-1:working=1	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=2	electric-mining-drill:working=10	inserter:waiting_for_source_items=40	inserter:waiting_for_space_in_destination=2	inserter:working=6	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:working=4	transport-belt:working=431
+T	7200	daytime=0.286	iron-ore=172/85	copper-ore=61/0	iron-plate=85/82	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=41/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=354/47
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	10800	daytime=0.429	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=534/57
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	14400	daytime=0.572	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=714/67
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	18000	daytime=0.714	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=880/75
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=7	electric-mining-drill:working=5	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	21600	daytime=0.857	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1006/81
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	25200	daytime=0.000	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1126/87
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	28800	daytime=0.143	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1246/93
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	32400	daytime=0.286	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1366/99
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	36000	daytime=0.429	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1486/105
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+##### 689207087-automation-science-pack-instant-early-steam
+MODE	instant	product=automation-science-pack	research=early	power=steam	seed=689207087	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 1437.299000ms
+PLAN	entities=630	wires=206	rate=60
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 4 drills at x=-51 y=-28, 7 stone-furnace
+NOTE	copper-ore: 2 drills at x=-25 y=-33, 4 stone-furnace
+NOTE	automation-science-pack block at (-33,-11) 30x13, 60/min theoretical
+NOTE	belts: iron 22 tiles, copper 85 tiles
+NOTE	coal: 2 drills at x=-51 y=0
+NOTE	coal belt to the iron furnaces: 29 tiles
+NOTE	coal: 2 drills at x=-35 y=4
+NOTE	coal belt to the copper furnaces: 94 tiles
+NOTE	coal: 2 drills at x=-40 y=9
+NOTE	coal belt to the boilers: 86 tiles
+NOTE	steam power: offshore pump at (-4,46), 2 boilers, 4 steam engines, 9 pipes
+NOTE	87 poles, 206 wires, 1 network
+APPLY	placed=630	failed=0	wires=206	wires_failed=0	cleared=0
+BUILT	entities=630	assemblers_with_recipe=12	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=116/48	copper-ore=54/0	iron-plate=44/20	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=9/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=174/32
+STATUS	assembling-machine-1:item_ingredient_shortage=11	assembling-machine-1:working=1	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=2	electric-mining-drill:working=10	inserter:waiting_for_source_items=40	inserter:waiting_for_space_in_destination=2	inserter:working=6	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:working=4	transport-belt:working=431
+T	7200	daytime=0.286	iron-ore=172/85	copper-ore=61/0	iron-plate=85/82	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=41/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=354/47
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	10800	daytime=0.429	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=534/57
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	14400	daytime=0.572	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=714/67
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=6	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	18000	daytime=0.714	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=880/75
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=7	electric-mining-drill:working=5	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	21600	daytime=0.857	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1006/81
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	25200	daytime=0.000	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1126/87
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	28800	daytime=0.143	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1246/93
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	32400	daytime=0.286	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1366/99
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+T	36000	daytime=0.429	iron-ore=172/85	copper-ore=61/0	iron-plate=85/84	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=42/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1486/105
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=4	inserter:waiting_for_source_items=48	iron-chest:normal=10	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=7	stone-furnace:no_ingredients=4	transport-belt:working=431
+##### 689207087-automation-science-pack-instant-mid-steam
+MODE	instant	product=automation-science-pack	research=mid	power=steam	seed=689207087	mod=0.3.0
+KIT	tier=mid	furnace=steel-furnace	ins=fast-inserter	pole=medium-electric-pole	power=steam	missing=
+PLANTIME	Duration: 1441.457000ms
+PLAN	entities=628	wires=237	rate=90
+NOTE	mid blocks, steel-furnace, fast-inserter, medium-electric-pole, steam power
+NOTE	iron-ore: 6 drills at x=-53 y=-33, 5 steel-furnace
+NOTE	copper-ore: 3 drills at x=-25 y=-36, 3 steel-furnace
+NOTE	automation-science-pack block at (-34,-9) 30x13, 90/min theoretical
+NOTE	belts: iron 18 tiles, copper 88 tiles
+NOTE	coal: 2 drills at x=-51 y=-3
+NOTE	coal belt to the iron furnaces: 23 tiles
+NOTE	coal: 2 drills at x=-44 y=0
+NOTE	coal belt to the copper furnaces: 91 tiles
+NOTE	coal: 4 drills at x=-39 y=5
+NOTE	coal belt to the boilers: 93 tiles
+NOTE	steam power: offshore pump at (-5,46), 3 boilers, 6 steam engines, 9 pipes
+NOTE	86 poles, 237 wires, 1 network
+APPLY	placed=628	failed=0	wires=237	wires_failed=0	cleared=0
+BUILT	entities=628	assemblers_with_recipe=12	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=138/45	copper-ore=62/0	iron-plate=45/36	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=17/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=232/38
+STATUS	assembling-machine-2:item_ingredient_shortage=11	assembling-machine-2:working=1	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=6	electric-mining-drill:working=11	fast-inserter:waiting_for_source_items=39	fast-inserter:working=1	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+T	7200	daytime=0.286	iron-ore=153/45	copper-ore=64/0	iron-plate=45/44	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=22/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=472/53
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=8	fast-inserter:waiting_for_source_items=40	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+T	10800	daytime=0.429	iron-ore=153/45	copper-ore=64/0	iron-plate=45/44	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=22/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=712/68
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=8	fast-inserter:waiting_for_source_items=40	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+T	14400	daytime=0.572	iron-ore=153/45	copper-ore=64/0	iron-plate=45/44	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=22/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=930/77
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=6	fast-inserter:waiting_for_source_items=40	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+T	18000	daytime=0.714	iron-ore=153/45	copper-ore=64/0	iron-plate=45/44	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=22/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1110/86
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=6	fast-inserter:waiting_for_source_items=40	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+T	21600	daytime=0.857	iron-ore=153/45	copper-ore=64/0	iron-plate=45/44	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=22/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1290/95
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=6	fast-inserter:waiting_for_source_items=40	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+T	25200	daytime=0.000	iron-ore=153/45	copper-ore=64/0	iron-plate=45/44	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=22/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1470/107
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=12	electric-mining-drill:working=5	fast-inserter:waiting_for_source_items=40	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+T	28800	daytime=0.143	iron-ore=153/45	copper-ore=64/0	iron-plate=45/44	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=22/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1601/113
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=13	electric-mining-drill:working=4	fast-inserter:waiting_for_source_items=40	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+T	32400	daytime=0.286	iron-ore=153/45	copper-ore=64/0	iron-plate=45/44	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=22/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1688/119
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=14	electric-mining-drill:working=3	fast-inserter:waiting_for_source_items=40	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+T	36000	daytime=0.429	iron-ore=153/45	copper-ore=64/0	iron-plate=45/44	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=22/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1753/122
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=15	electric-mining-drill:working=2	fast-inserter:waiting_for_source_items=40	iron-chest:normal=10	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=6	steel-furnace:no_ingredients=2	transport-belt:working=431
+##### 689207087-electronic-circuit-ghost-early-steam
+MODE	ghost	product=electronic-circuit	research=early	power=steam	seed=689207087	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 1445.976200ms
+PLAN	entities=547	wires=159	rate=100
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 4 drills at x=-51 y=-28, 6 stone-furnace
+NOTE	copper-ore: 5 drills at x=-25 y=-42, 8 stone-furnace
+NOTE	electronic-circuit block at (-33,-8) 15x11, 100/min theoretical
+NOTE	belts: iron 17 tiles, copper 36 tiles
+NOTE	coal: 2 drills at x=-51 y=-2
+NOTE	coal belt to the iron furnaces: 27 tiles
+NOTE	coal: 2 drills at x=-42 y=0
+NOTE	coal belt to the copper furnaces: 83 tiles
+NOTE	coal: 2 drills at x=-38 y=8
+NOTE	coal belt to the boilers: 85 tiles
+NOTE	steam power: offshore pump at (-4,46), 2 boilers, 4 steam engines, 9 pipes
+NOTE	76 poles, 159 wires, 1 network
+APPLY	placed=547	failed=0	wires=159	wires_failed=0	cleared=0
+GHOST	ghosts=547	assembler_ghosts_with_recipe=5	decon_marked_removed=0	revived=547	left=0
+BUILT	entities=547	assemblers_with_recipe=5	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=111/40	copper-ore=125/0	iron-plate=37/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=174/33
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=5	electric-mining-drill:working=10	inserter:waiting_for_source_items=39	inserter:waiting_for_space_in_destination=2	inserter:working=3	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:working=3	transport-belt:working=371
+T	7200	daytime=0.286	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=354/46
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	10800	daytime=0.429	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=534/56
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	14400	daytime=0.572	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=714/66
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	18000	daytime=0.714	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=858/72
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	21600	daytime=0.857	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=978/78
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	25200	daytime=0.000	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1098/84
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	28800	daytime=0.143	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1218/90
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	32400	daytime=0.286	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1338/96
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	36000	daytime=0.429	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1458/102
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+##### 689207087-electronic-circuit-instant-all-solar
+MODE	instant	product=electronic-circuit	research=all	power=solar	seed=689207087	mod=0.3.0
+KIT	tier=mid	furnace=electric-furnace	ins=fast-inserter	pole=medium-electric-pole	power=solar	missing=
+PLANTIME	Duration: 1174.018400ms
+PLAN	entities=576	wires=179	rate=180
+NOTE	mid blocks, electric-furnace, fast-inserter, medium-electric-pole, solar power
+NOTE	iron-ore: 6 drills at x=-55 y=-25, 5 furnaces
+NOTE	copper-ore: 10 drills at x=-29 y=-42, 8 furnaces
+NOTE	electronic-circuit block at (-36,0) 15x11, 180/min theoretical
+NOTE	belts: iron 14 tiles, copper 36 tiles
+NOTE	solar field at (-16,-13): 142 panels, 120 accumulators (load ~5933 kW)
+NOTE	59 poles, 179 wires, 1 network
+APPLY	placed=576	failed=0	wires=179	wires_failed=0	cleared=3
+BUILT	entities=576	assemblers_with_recipe=5	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=240/158	copper-ore=400/235	iron-plate=153/44	copper-plate=227/71	copper-cable=136/132	electronic-circuit=42/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:charging=120	assembling-machine-2:working=5	electric-furnace:working=13	electric-mining-drill:working=16	fast-inserter:waiting_for_source_items=15	fast-inserter:waiting_for_space_in_destination=14	fast-inserter:working=13	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+T	7200	daytime=0.286	iron-ore=478/345	copper-ore=762/534	iron-plate=340/224	copper-plate=526/341	copper-cable=676/672	electronic-circuit=222/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:charging=120	assembling-machine-2:working=5	electric-furnace:working=13	electric-mining-drill:waiting_for_space_in_destination=4	electric-mining-drill:working=12	fast-inserter:waiting_for_source_items=18	fast-inserter:waiting_for_space_in_destination=15	fast-inserter:working=9	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+T	10800	daytime=0.429	iron-ore=667/533	copper-ore=1066/835	iron-plate=528/404	copper-plate=827/611	copper-cable=1216/1212	electronic-circuit=402/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:discharging=120	assembling-machine-2:working=5	electric-furnace:working=13	electric-mining-drill:waiting_for_space_in_destination=3	electric-mining-drill:working=13	fast-inserter:waiting_for_source_items=15	fast-inserter:waiting_for_space_in_destination=14	fast-inserter:working=13	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+T	14400	daytime=0.572	iron-ore=853/720	copper-ore=1364/1134	iron-plate=715/584	copper-plate=1126/881	copper-cable=1756/1752	electronic-circuit=582/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:discharging=120	assembling-machine-2:working=5	electric-furnace:working=13	electric-mining-drill:waiting_for_space_in_destination=4	electric-mining-drill:working=12	fast-inserter:waiting_for_source_items=18	fast-inserter:waiting_for_space_in_destination=16	fast-inserter:working=8	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+T	18000	daytime=0.714	iron-ore=1042/908	copper-ore=1666/1435	iron-plate=903/764	copper-plate=1427/1151	copper-cable=2296/2292	electronic-circuit=762/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:charging=120	assembling-machine-2:working=5	electric-furnace:working=13	electric-mining-drill:waiting_for_space_in_destination=4	electric-mining-drill:working=12	fast-inserter:waiting_for_source_items=14	fast-inserter:waiting_for_space_in_destination=15	fast-inserter:working=13	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+T	21600	daytime=0.857	iron-ore=1228/1095	copper-ore=1964/1734	iron-plate=1090/944	copper-plate=1726/1421	copper-cable=2836/2832	electronic-circuit=942/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:charging=120	assembling-machine-2:working=5	electric-furnace:working=13	electric-mining-drill:waiting_for_space_in_destination=4	electric-mining-drill:working=12	fast-inserter:waiting_for_source_items=18	fast-inserter:waiting_for_space_in_destination=16	fast-inserter:working=8	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+T	25200	daytime=0.000	iron-ore=1417/1283	copper-ore=2266/2030	iron-plate=1278/1124	copper-plate=2022/1691	copper-cable=3376/3372	electronic-circuit=1122/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:fully_charged=120	assembling-machine-2:working=5	electric-furnace:full_output=1	electric-furnace:working=12	electric-mining-drill:waiting_for_space_in_destination=3	electric-mining-drill:working=13	fast-inserter:waiting_for_source_items=14	fast-inserter:waiting_for_space_in_destination=15	fast-inserter:working=13	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+T	28800	daytime=0.143	iron-ore=1603/1470	copper-ore=2545/2300	iron-plate=1465/1304	copper-plate=2292/1961	copper-cable=3916/3912	electronic-circuit=1302/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:fully_charged=120	assembling-machine-2:working=5	electric-furnace:full_output=1	electric-furnace:working=12	electric-mining-drill:waiting_for_space_in_destination=4	electric-mining-drill:working=12	fast-inserter:waiting_for_source_items=18	fast-inserter:waiting_for_space_in_destination=16	fast-inserter:working=8	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+T	32400	daytime=0.286	iron-ore=1793/1658	copper-ore=2817/2570	iron-plate=1653/1484	copper-plate=2562/2231	copper-cable=4456/4452	electronic-circuit=1482/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:fully_charged=120	assembling-machine-2:working=5	electric-furnace:full_output=1	electric-furnace:working=12	electric-mining-drill:waiting_for_space_in_destination=5	electric-mining-drill:working=11	fast-inserter:waiting_for_source_items=14	fast-inserter:waiting_for_space_in_destination=15	fast-inserter:working=13	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+T	36000	daytime=0.429	iron-ore=1979/1845	copper-ore=3087/2840	iron-plate=1840/1664	copper-plate=2832/2501	copper-cable=4996/4992	electronic-circuit=1662/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=0/0
+STATUS	accumulator:discharging=120	assembling-machine-2:working=5	electric-furnace:full_output=1	electric-furnace:working=12	electric-mining-drill:waiting_for_space_in_destination=5	electric-mining-drill:working=11	fast-inserter:waiting_for_source_items=18	fast-inserter:waiting_for_space_in_destination=16	fast-inserter:working=8	iron-chest:normal=3	solar-panel:working=142	transport-belt:working=176
+##### 689207087-electronic-circuit-instant-early-steam
+MODE	instant	product=electronic-circuit	research=early	power=steam	seed=689207087	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 1438.983900ms
+PLAN	entities=547	wires=159	rate=100
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 4 drills at x=-51 y=-28, 6 stone-furnace
+NOTE	copper-ore: 5 drills at x=-25 y=-42, 8 stone-furnace
+NOTE	electronic-circuit block at (-33,-8) 15x11, 100/min theoretical
+NOTE	belts: iron 17 tiles, copper 36 tiles
+NOTE	coal: 2 drills at x=-51 y=-2
+NOTE	coal belt to the iron furnaces: 27 tiles
+NOTE	coal: 2 drills at x=-42 y=0
+NOTE	coal belt to the copper furnaces: 83 tiles
+NOTE	coal: 2 drills at x=-38 y=8
+NOTE	coal belt to the boilers: 85 tiles
+NOTE	steam power: offshore pump at (-4,46), 2 boilers, 4 steam engines, 9 pipes
+NOTE	76 poles, 159 wires, 1 network
+APPLY	placed=547	failed=0	wires=159	wires_failed=0	cleared=0
+BUILT	entities=547	assemblers_with_recipe=5	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=111/40	copper-ore=125/0	iron-plate=37/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=174/33
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=5	electric-mining-drill:working=10	inserter:waiting_for_source_items=39	inserter:waiting_for_space_in_destination=2	inserter:working=3	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:working=3	transport-belt:working=371
+T	7200	daytime=0.286	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=354/46
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	10800	daytime=0.429	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=534/56
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	14400	daytime=0.572	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=714/66
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=9	electric-mining-drill:working=6	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	18000	daytime=0.714	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=858/72
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	21600	daytime=0.857	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=978/78
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	25200	daytime=0.000	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1098/84
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	28800	daytime=0.143	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1218/90
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	32400	daytime=0.286	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1338/96
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+T	36000	daytime=0.429	iron-ore=145/60	copper-ore=140/0	iron-plate=60/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1458/102
+STATUS	assembling-machine-1:item_ingredient_shortage=5	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=4	inserter:waiting_for_source_items=44	iron-chest:normal=3	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=11	stone-furnace:no_ingredients=3	transport-belt:working=371
+##### 689207087-electronic-circuit-instant-mid-steam
+MODE	instant	product=electronic-circuit	research=mid	power=steam	seed=689207087	mod=0.3.0
+KIT	tier=mid	furnace=steel-furnace	ins=fast-inserter	pole=medium-electric-pole	power=steam	missing=
+PLANTIME	Duration: 1379.840400ms
+PLAN	entities=592	wires=213	rate=180
+NOTE	mid blocks, steel-furnace, fast-inserter, medium-electric-pole, steam power
+NOTE	iron-ore: 6 drills at x=-53 y=-33, 5 steel-furnace
+NOTE	copper-ore: 9 drills at x=-28 y=-52, 8 steel-furnace
+NOTE	electronic-circuit block at (-36,-5) 15x11, 180/min theoretical
+NOTE	belts: iron 12 tiles, copper 37 tiles
+NOTE	coal: 2 drills at x=-51 y=-3
+NOTE	coal belt to the iron furnaces: 23 tiles
+NOTE	coal: 2 drills at x=-44 y=0
+NOTE	coal belt to the copper furnaces: 90 tiles
+NOTE	coal: 4 drills at x=-45 y=7
+NOTE	coal belt to the boilers: 97 tiles
+NOTE	steam power: offshore pump at (-5,46), 3 boilers, 6 steam engines, 9 pipes
+NOTE	79 poles, 213 wires, 1 network
+APPLY	placed=592	failed=0	wires=213	wires_failed=0	cleared=2
+BUILT	entities=592	assemblers_with_recipe=5	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=138/45	copper-ore=181/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=232/44
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=12	electric-mining-drill:working=11	fast-inserter:waiting_for_source_items=41	fast-inserter:working=1	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+T	7200	daytime=0.286	iron-ore=153/45	copper-ore=192/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=472/56
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=15	electric-mining-drill:working=8	fast-inserter:waiting_for_source_items=42	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+T	10800	daytime=0.429	iron-ore=153/45	copper-ore=192/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=712/71
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=15	electric-mining-drill:working=8	fast-inserter:waiting_for_source_items=42	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+T	14400	daytime=0.572	iron-ore=153/45	copper-ore=192/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=930/80
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=17	electric-mining-drill:working=6	fast-inserter:waiting_for_source_items=42	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+T	18000	daytime=0.714	iron-ore=153/45	copper-ore=192/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1110/89
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=17	electric-mining-drill:working=6	fast-inserter:waiting_for_source_items=42	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+T	21600	daytime=0.857	iron-ore=153/45	copper-ore=192/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1290/98
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=17	electric-mining-drill:working=6	fast-inserter:waiting_for_source_items=42	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+T	25200	daytime=0.000	iron-ore=153/45	copper-ore=192/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1470/107
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=17	electric-mining-drill:working=6	fast-inserter:waiting_for_source_items=42	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+T	28800	daytime=0.143	iron-ore=153/45	copper-ore=192/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1617/116
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:working=3	electric-mining-drill:waiting_for_space_in_destination=19	electric-mining-drill:working=4	fast-inserter:waiting_for_source_items=42	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+T	32400	daytime=0.286	iron-ore=153/45	copper-ore=192/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1722/119
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=21	electric-mining-drill:working=2	fast-inserter:waiting_for_source_items=42	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+T	36000	daytime=0.429	iron-ore=153/45	copper-ore=192/0	iron-plate=45/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1785/122
+STATUS	assembling-machine-2:item_ingredient_shortage=5	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=21	electric-mining-drill:working=2	fast-inserter:waiting_for_source_items=42	iron-chest:normal=3	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=11	steel-furnace:no_ingredients=2	transport-belt:working=403
+##### 689207087-logistic-science-pack-ghost-early-steam
+MODE	ghost	product=logistic-science-pack	research=early	power=steam	seed=689207087	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 10686.347800ms
+PLAN	entities=640	wires=202	rate=30
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 6 drills at x=-58 y=-40, 9 stone-furnace
+NOTE	copper-ore: 2 drills at x=-25 y=-33, 3 stone-furnace
+NOTE	logistic-science-pack block at (-37,-13) 31x13, 30/min theoretical
+NOTE	belts: iron 25 tiles, copper 16 tiles
+NOTE	coal: 2 drills at x=-47 y=-11
+NOTE	coal belt to the iron furnaces: 71 tiles
+NOTE	coal: 2 drills at x=-35 y=3
+NOTE	coal belt to the copper furnaces: 105 tiles
+NOTE	coal: 2 drills at x=-38 y=8
+NOTE	coal belt to the boilers: 85 tiles
+NOTE	steam power: offshore pump at (-4,46), 2 boilers, 4 steam engines, 9 pipes
+NOTE	86 poles, 202 wires, 1 network
+APPLY	placed=640	failed=0	wires=202	wires_failed=0	cleared=3
+GHOST	ghosts=640	assembler_ghosts_with_recipe=12	decon_marked_removed=1	revived=640	left=0
+BUILT	entities=640	assemblers_with_recipe=12	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=147/0	copper-ore=49/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=116/28
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=5	electric-mining-drill:working=9	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	7200	daytime=0.286	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=255/38
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	10800	daytime=0.429	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=405/48
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	14400	daytime=0.572	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=584/58
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	18000	daytime=0.714	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=754/66
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	21600	daytime=0.857	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=887/74
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	25200	daytime=0.000	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1044/84
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	28800	daytime=0.143	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1224/92
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	32400	daytime=0.286	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1375/102
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	36000	daytime=0.429	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1512/108
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=10	electric-mining-drill:working=4	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+##### 689207087-logistic-science-pack-instant-early-steam
+MODE	instant	product=logistic-science-pack	research=early	power=steam	seed=689207087	mod=0.3.0
+KIT	tier=early	furnace=stone-furnace	ins=inserter	pole=small-electric-pole	power=steam	missing=
+PLANTIME	Duration: 9964.194200ms
+PLAN	entities=640	wires=202	rate=30
+NOTE	early blocks, stone-furnace, inserter, small-electric-pole, steam power
+NOTE	iron-ore: 6 drills at x=-58 y=-40, 9 stone-furnace
+NOTE	copper-ore: 2 drills at x=-25 y=-33, 3 stone-furnace
+NOTE	logistic-science-pack block at (-37,-13) 31x13, 30/min theoretical
+NOTE	belts: iron 25 tiles, copper 16 tiles
+NOTE	coal: 2 drills at x=-47 y=-11
+NOTE	coal belt to the iron furnaces: 71 tiles
+NOTE	coal: 2 drills at x=-35 y=3
+NOTE	coal belt to the copper furnaces: 105 tiles
+NOTE	coal: 2 drills at x=-38 y=8
+NOTE	coal belt to the boilers: 85 tiles
+NOTE	steam power: offshore pump at (-4,46), 2 boilers, 4 steam engines, 9 pipes
+NOTE	86 poles, 202 wires, 1 network
+APPLY	placed=640	failed=0	wires=202	wires_failed=0	cleared=1
+BUILT	entities=640	assemblers_with_recipe=12	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=147/0	copper-ore=49/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=116/28
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=5	electric-mining-drill:working=9	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	7200	daytime=0.286	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=255/38
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	10800	daytime=0.429	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=405/48
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	14400	daytime=0.572	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=584/58
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	18000	daytime=0.714	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=754/66
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	21600	daytime=0.857	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=887/74
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	25200	daytime=0.000	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1044/84
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	28800	daytime=0.143	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1224/92
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	32400	daytime=0.286	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1375/102
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=8	electric-mining-drill:working=6	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+T	36000	daytime=0.429	iron-ore=163/0	copper-ore=51/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1512/108
+STATUS	assembling-machine-1:item_ingredient_shortage=12	boiler:working=2	burner-inserter:waiting_for_space_in_destination=2	electric-mining-drill:waiting_for_space_in_destination=10	electric-mining-drill:working=4	inserter:waiting_for_source_items=51	iron-chest:normal=6	offshore-pump:working=1	pipe:working=10	steam-engine:working=4	stone-furnace:no_fuel=12	transport-belt:working=440
+##### 689207087-logistic-science-pack-instant-mid-steam
+MODE	instant	product=logistic-science-pack	research=mid	power=steam	seed=689207087	mod=0.3.0
+KIT	tier=mid	furnace=steel-furnace	ins=fast-inserter	pole=medium-electric-pole	power=steam	missing=
+PLANTIME	Duration: 1432.723700ms
+PLAN	entities=692	wires=235	rate=45
+NOTE	mid blocks, steel-furnace, fast-inserter, medium-electric-pole, steam power
+NOTE	iron-ore: 9 drills at x=-59 y=-42, 7 steel-furnace
+NOTE	copper-ore: 3 drills at x=-25 y=-36, 2 steel-furnace
+NOTE	logistic-science-pack block at (-37,-12) 31x13, 45/min theoretical
+NOTE	belts: iron 28 tiles, copper 19 tiles
+NOTE	coal: 2 drills at x=-48 y=-10
+NOTE	coal belt to the iron furnaces: 83 tiles
+NOTE	coal: 2 drills at x=-50 y=1
+NOTE	coal belt to the copper furnaces: 122 tiles
+NOTE	coal: 4 drills at x=-38 y=5
+NOTE	coal belt to the boilers: 92 tiles
+NOTE	steam power: offshore pump at (-5,46), 3 boilers, 6 steam engines, 9 pipes
+NOTE	89 poles, 235 wires, 1 network
+APPLY	placed=692	failed=0	wires=235	wires_failed=0	cleared=4
+BUILT	entities=692	assemblers_with_recipe=12	electric_networks=1	tick=2
+T	3600	daytime=0.143	iron-ore=172/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=203/36
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=11	electric-mining-drill:working=9	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
+T	7200	daytime=0.286	iron-ore=182/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=432/51
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=12	electric-mining-drill:working=8	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
+T	10800	daytime=0.429	iron-ore=182/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=672/66
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=12	electric-mining-drill:working=8	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
+T	14400	daytime=0.572	iron-ore=182/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=902/78
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=12	electric-mining-drill:working=8	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
+T	18000	daytime=0.714	iron-ore=182/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1122/90
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=12	electric-mining-drill:working=8	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
+T	21600	daytime=0.857	iron-ore=182/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1362/102
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=12	electric-mining-drill:working=8	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
+T	25200	daytime=0.000	iron-ore=182/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1600/114
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=13	electric-mining-drill:working=7	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
+T	28800	daytime=0.143	iron-ore=182/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1789/123
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=14	electric-mining-drill:working=6	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
+T	32400	daytime=0.286	iron-ore=182/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=1907/132
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=15	electric-mining-drill:working=5	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
+T	36000	daytime=0.429	iron-ore=182/0	copper-ore=54/0	iron-plate=0/0	copper-plate=0/0	copper-cable=0/0	electronic-circuit=0/0	iron-gear-wheel=0/0	transport-belt=0/0	inserter=0/0	automation-science-pack=0/0	logistic-science-pack=0/0	coal=2015/138
+STATUS	assembling-machine-2:item_ingredient_shortage=12	boiler:working=3	burner-inserter:waiting_for_space_in_destination=3	electric-mining-drill:waiting_for_space_in_destination=16	electric-mining-drill:working=4	fast-inserter:waiting_for_source_items=43	iron-chest:normal=6	offshore-pump:working=1	pipe:working=11	steam-engine:working=6	steel-furnace:no_fuel=9	transport-belt:working=489
