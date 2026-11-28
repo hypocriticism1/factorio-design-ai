@@ -30,25 +30,36 @@ AM, FI, BELT, POLE, CHEST = "assembling-machine-2", "fast-inserter", "transport-
 
 
 def _circuit() -> dict:
+    """SimpleCircuitGenerator v0.2 layout, shifted down one row, with circuits leaving on their own belt
+    (y=0) through long-handed inserters. v0.4a/b showed that in the old layout (circuits dropped onto
+    the iron belt, one sink at its end) iron plates leaked into the output chests: 545 plates in 10 min
+    on an early-game map, which held circuits to 75/min."""
     ents = []
     for e in SimpleCircuitGenerator().build(1)["blueprint"]["entities"]:
-        ents.append({"name": e["name"], "x": e["position"]["x"], "y": e["position"]["y"],
-                     "dir": e.get("direction", 0), "recipe": e.get("recipe")})
-    for x in range(9, 15):                       # circuit lane continues to the sink
+        x, y, d = e["position"]["x"], e["position"]["y"] + 1, e.get("direction", 0)
+        name = e["name"]
+        if name == FI and y == 2.5 and d == S:            # old output inserter -> long-handed to y=0
+            name, d = "long-handed-inserter", S
+        ents.append({"name": name, "x": x, "y": y, "dir": d, "recipe": e.get("recipe")})
+    occupied = {(math.floor(e["x"]), math.floor(e["y"])) for e in ents}
+    for x in (2, 6):                                      # second long-handed per circuit machine
+        if (x, 2) not in occupied:
+            ents.append({"name": "long-handed-inserter", "x": x + 0.5, "y": 2.5, "dir": S, "recipe": None})
+    for x in range(0, 15):                                # circuit belt to the sink
         ents.append({"name": BELT, "x": x + 0.5, "y": 0.5, "dir": E})
     for x in (10, 12, 14):
         ents.append({"name": FI, "x": x + 0.5, "y": 1.5, "dir": N})
         ents.append({"name": CHEST, "x": x + 0.5, "y": 2.5, "dir": 0})
     ents.append({"name": POLE, "x": 11.5, "y": 1.5, "dir": 0})
-    return {"product": "electronic-circuit", "tier": "mid", "rate_per_min": 180, "w": 15, "h": 11, "entities": ents,
-            "inputs": [{"ore": "iron-ore", "x": -1, "y": 0, "dir": E},
-                       {"ore": "copper-ore", "x": -1, "y": 10, "dir": E}],
-            "forbidden": [(15, 0), (9, 10)],
+    return {"product": "electronic-circuit", "tier": "mid", "rate_per_min": 180, "w": 15, "h": 12, "entities": ents,
+            "inputs": [{"ore": "iron-ore", "x": -1, "y": 1, "dir": E},
+                       {"ore": "copper-ore", "x": -1, "y": 11, "dir": E}],
+            "forbidden": [(15, 0), (9, 1), (9, 11), (-1, 0)],
             "mining": {"iron-ore": (3, 5), "copper-ore": (5, 8)},
             "needs": {"iron-plate": 3.0, "copper-plate": 4.5}}
 
 
-AM1, YI, SPOLE = "assembling-machine-1", "inserter", "small-electric-pole"
+AM1, YI, SPOLE, LI = "assembling-machine-1", "inserter", "small-electric-pole", "long-handed-inserter"
 TIERS = {"mid": {"am": AM, "ins": FI, "pole": POLE}, "early": {"am": AM1, "ins": YI, "pole": SPOLE}}
 
 
@@ -163,7 +174,7 @@ def _circuit_early() -> dict:
 
 _SUPPLY = {POLE: 3.5, SPOLE: 2.5, "substation": 9}
 _REACH = {POLE: 9, SPOLE: 7.5, "substation": 18}
-_POWERED = {AM, AM1, FI, YI}
+_POWERED = {AM, AM1, FI, YI, LI}
 
 
 def _covers(p, e, r):
@@ -220,7 +231,7 @@ def _autopole(blk: dict, pole: str = SPOLE) -> dict:
 
 # ---------------------------------------------------------------------------------------------- checks
 _SIZE = {AM: (3, 3), "assembling-machine-1": (3, 3), FI: (1, 1), "inserter": (1, 1), BELT: (1, 1), POLE: (1, 1),
-         "small-electric-pole": (1, 1), CHEST: (1, 1)}
+         "small-electric-pole": (1, 1), CHEST: (1, 1), LI: (1, 1), "underground-belt": (1, 1)}
 _STEP = {N: (0, -1), E: (1, 0), S: (0, 1), W: (-1, 0)}
 
 
@@ -241,11 +252,12 @@ def check(block: dict) -> list[str]:
             occ[t] = i
     ents = block["entities"]
     for e in ents:
-        if e["name"] not in (FI, YI):
+        if e["name"] not in (FI, YI, LI):
             continue
         dx, dy = _STEP[e["dir"]]
+        r = 2 if e["name"] == LI else 1
         tx, ty = math.floor(e["x"]), math.floor(e["y"])
-        src, dst = occ.get((tx + dx, ty + dy)), occ.get((tx - dx, ty - dy))
+        src, dst = occ.get((tx + dx * r, ty + dy * r)), occ.get((tx - dx * r, ty - dy * r))
         if src is None or dst is None:
             errs.append(f"inserter at ({tx},{ty}) has no {'source' if src is None else 'target'}")
             continue
@@ -280,6 +292,14 @@ def check(block: dict) -> list[str]:
         nxt = occ.get((p["x"] + dx, p["y"] + dy))
         if nxt is None or ents[nxt]["name"] != BELT:
             errs.append(f"input port {p} does not point into a block belt")
+    if block.get("output"):
+        o = block["output"]
+        if (o["x"], o["y"]) in occ:
+            errs.append(f"output port {o} is occupied")
+        dx, dy = _STEP[o["dir"]]
+        prv = occ.get((o["x"] - dx, o["y"] - dy))
+        if prv is None or ents[prv]["name"] != BELT or ents[prv]["dir"] != o["dir"]:
+            errs.append(f"output port {o} is not fed by a block belt")
     for t in block["forbidden"]:
         if tuple(t) in occ:
             errs.append(f"forbidden tile {t} is occupied")

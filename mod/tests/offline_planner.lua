@@ -42,11 +42,17 @@ local planner = require("scripts.planner")
 local t0 = os.clock()
 local sc = planner.scan(surface, {x = 0, y = 0}, 224)
 local KITS = {
-  ["mid-solar"] = nil,
+  ["mid-solar-legacy"] = nil,   -- the verified v0.2 kit (no underground belts)
+  ["mid-solar"] = {tier = "mid", furnace = "electric-furnace", pole = "medium-electric-pole", ins = "fast-inserter",
+                   power = "solar", ug = true},
   ["early-steam"] = {tier = "early", furnace = "stone-furnace", pole = "small-electric-pole", ins = "inserter", power = "steam", ug = true},
   ["mid-steel-steam"] = {tier = "mid", furnace = "steel-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", coal_feed = "long", ug = true},
 }
-local p, err = planner.plan_factory(sc, arg[4] or "electronic-circuit", {kit = KITS[arg[5] or "mid-solar"]})
+local kit = KITS[arg[5] or "mid-solar-legacy"]
+local p, err
+local g = planner.graph(arg[4], (kit or planner.DEFAULT_KIT).tier)
+if g then p, err = planner.plan_graph(sc, g, kit or planner.DEFAULT_KIT)
+else p, err = planner.plan_factory(sc, arg[4] or "electronic-circuit", {kit = kit}) end
 if not p then print("FAIL", err) os.exit(1) end
 print(string.format("entities=%d wires=%d time=%.2fs", #p.ents, #p.wire_list, os.clock() - t0))
 for _, n in ipairs(p.notes) do print("  " .. n) end

@@ -5,7 +5,7 @@ local planner = require("scripts.planner")
 local applier = require("scripts.apply")
 
 local DEFAULT_RADIUS = 128
-local PRODUCTS = {"electronic-circuit", "automation-science-pack", "logistic-science-pack"}
+local PRODUCTS = {"electronic-circuit", "automation-science-pack", "logistic-science-pack", "military-science-pack"}
 local COLORS = {
   ["transport-belt"] = {0.9, 0.75, 0.1}, ["electric-mining-drill"] = {0.2, 0.6, 1.0},
   ["electric-furnace"] = {1.0, 0.4, 0.2}, ["assembling-machine-2"] = {0.3, 0.9, 0.3},
@@ -97,10 +97,18 @@ local function make_plan(surface, force, center, radius, opts, product)
   if #miss > 0 then
     return nil, "research these recipes first: " .. table.concat(miss, ", "), miss
   end
-  surface.request_to_generate_chunks(center, math.ceil((radius + 150) / 32))
+  surface.request_to_generate_chunks(center, math.ceil((radius + 200) / 32))
   surface.force_generate_chunk_requests()
-  local sc = planner.scan(surface, center, radius + 60, force)
-  local p, err = planner.plan_factory(sc, product, {kit = kit})
+  local sc = planner.scan(surface, center, radius + 100, force)
+  local graph = planner.graph(product, kit.tier)
+  local p, err
+  if graph then
+    p, err = planner.plan_graph(sc, graph, kit)
+  elseif planner.block(product, kit.tier) then
+    p, err = planner.plan_factory(sc, product, {kit = kit})
+  else
+    return nil, "this product needs mid-game buildings (assembling machine 2, fast inserters, medium poles)"
+  end
   if not p then return nil, err end
   local ents = {}
   for i, e in ipairs(p.ents) do
@@ -114,7 +122,7 @@ local function make_plan(surface, force, center, radius, opts, product)
   local notes = {kit_text(kit)}
   for _, n in ipairs(knotes) do notes[#notes + 1] = n end
   for _, n in ipairs(p.notes) do notes[#notes + 1] = n end
-  local block = planner.block(product, kit.tier)
+  local block = graph or planner.block(product, kit.tier)
   return {surface = surface.index, entities = ents, wires = p.wire_list or {}, notes = notes, kit = kit,
           product = product, rate_per_min = block.rate_per_min,
           block_at = p.block_at, area = {{x1, y1}, {x2, y2}}, enemies = sc.enemies, removable = sc.removable}
@@ -157,8 +165,9 @@ local function build_gui(player)
   local items, sel = {}, 1
   for i, name in ipairs(PRODUCTS) do
     local kit = make_kit(player.force, s.power)
+    local rate = planner.products[name] and planner.products[name][kit.tier]
     items[i] = {"", "[item=" .. name .. "] ", prototypes.item[name].localised_name, " ",
-                {"fda.per-min", planner.products[name][kit.tier]}}
+                rate and {"fda.per-min", rate} or {"fda.needs-mid"}}
     if name == (s.product or PRODUCTS[1]) then sel = i end
   end
   t.add{type = "drop-down", name = "fda_product", items = items, selected_index = sel}

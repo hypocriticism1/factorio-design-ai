@@ -13,11 +13,14 @@ local TECHS = {
            "logistic-science-pack", "logistics"},
   mid = {"steam-power", "electronics", "automation-science-pack", "automation", "electric-mining-drill",
          "logistic-science-pack", "logistics", "automation-2", "fast-inserter", "steel-processing",
-         "electric-energy-distribution-1", "advanced-material-processing"},
+         "electric-energy-distribution-1", "advanced-material-processing",
+         "military", "military-2", "stone-wall", "military-science-pack"},
 }
 local STAT_EVERY = 3600
 local ITEMS = {"iron-ore", "copper-ore", "iron-plate", "copper-plate", "copper-cable", "electronic-circuit",
-               "iron-gear-wheel", "transport-belt", "inserter", "automation-science-pack", "logistic-science-pack", "coal"}
+               "iron-gear-wheel", "transport-belt", "inserter", "automation-science-pack", "logistic-science-pack", "coal",
+               "military-science-pack", "piercing-rounds-magazine", "grenade", "stone-wall", "steel-plate",
+               "stone-brick", "firearm-magazine", "stone"}
 local F = "fda-modtest.txt"
 
 local function out(t, append) helpers.write_file(F, t, append) end
@@ -36,7 +39,10 @@ local function run()
   if RESEARCH == "all" then
     force.research_all_technologies()
   else
-    for _, t in ipairs(TECHS[RESEARCH]) do force.technologies[t].researched = true end
+    for _, t in ipairs(TECHS[RESEARCH]) do
+      local ok = pcall(function() force.technologies[t].researched = true end)
+      if not ok then out("NOTECH\t" .. t .. "\n", true) end
+    end
   end
   local k = remote.call("factorio-design-ai", "kit", "player", POWER)
   out(string.format("KIT\ttier=%s\tfurnace=%s\tins=%s\tpole=%s\tpower=%s\tcoal_feed=%s\tug=%s\tmissing=%s\n", k.kit.tier,
@@ -94,6 +100,7 @@ local function run()
   out(string.format("BUILT\tentities=%d\tassemblers_with_recipe=%d\telectric_networks=%d\ttick=%d\n",
                     #ents, recipes, nn, game.tick), true)
   storage.ents, storage.t0, storage.done = ents, game.tick, true
+  storage.block_at = plan.block_at
   pcall(function()
   -- diagnostics: underground pairing as built (API name differs between versions: try several)
   local ug, unpaired = 0, {}
@@ -124,6 +131,10 @@ local function stats()
   for _, e in pairs(storage.ents) do
     if e.valid and e.status then
       local k = e.name .. ":" .. status_name(e.status)
+      if e.type == "assembling-machine" then
+        local ok, rc = pcall(function() return e.get_recipe() end)
+        if ok and rc then k = "AM[" .. rc.name .. "]:" .. status_name(e.status) end
+      end
       counts[k] = (counts[k] or 0) + 1
     end
   end
@@ -131,7 +142,7 @@ local function stats()
   for k, v in pairs(counts) do cs[#cs + 1] = k .. "=" .. v end
   table.sort(cs)
   out(table.concat(parts, "\t") .. "\nSTATUS\t" .. table.concat(cs, "\t") .. "\n", true)
-  if game.tick - storage.t0 == 36000 - 36000 % STAT_EVERY then pcall(function()
+  if (game.tick - storage.t0) % 36000 == 0 then pcall(function()
     -- where coal and ore sit: furnaces without fuel, and the contents of belts next to them
     local lines = {}
     for _, e in pairs(storage.ents) do
@@ -163,6 +174,35 @@ local function stats()
       end
     end
     out("UGITEMS\t" .. table.concat(ul, " ") .. "\n", true)
+    -- what ended up in chests, and which lane carries what on belts next to assemblers' inserters
+    local chest = {}
+    for _, e in pairs(storage.ents) do
+      if e.valid and e.type == "container" then
+        for _, it in pairs(e.get_inventory(defines.inventory.chest).get_contents()) do
+          chest[it.name] = (chest[it.name] or 0) + it.count
+        end
+      end
+    end
+    local cs2 = {}
+    for k, v in pairs(chest) do cs2[#cs2 + 1] = k .. "=" .. v end
+    table.sort(cs2)
+    out("CHESTS\t" .. table.concat(cs2, "\t") .. "\n", true)
+    local lanes = {}
+    for _, e in pairs(storage.ents) do
+      local b = storage.block_at
+      if e.valid and e.type == "transport-belt" and b and math.abs(e.position.x - b[1] - 7) < 9 and math.abs(e.position.y - b[2] - 5) < 7 then
+        for i = 1, 2 do
+          for _, it in pairs(e.get_transport_line(i).get_contents()) do
+            local k = it.name .. "@L" .. i
+            lanes[k] = (lanes[k] or 0) + it.count
+          end
+        end
+      end
+    end
+    local ls = {}
+    for k, v in pairs(lanes) do ls[#ls + 1] = k .. "=" .. v end
+    table.sort(ls)
+    out("LANES(main block belts)\t" .. table.concat(ls, "\t") .. "\n", true)
   end) end
 end
 

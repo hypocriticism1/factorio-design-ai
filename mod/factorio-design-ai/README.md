@@ -8,9 +8,14 @@ Products, measured in Factorio 2.1.25 (10-minute runs on fresh random maps, rate
 
 | Product | Early game | Mid game | Late game |
 |---|---:|---:|---:|
-| Electronic circuit | 90/min (measured 93.8 to 100 on 3 maps) | 180/min (180.0) | 180/min (180.0 on 5 maps) |
-| Automation science pack | 60/min (60.0 on 3 maps) | 90/min (90.0) | 90/min (90.0 on 3 maps) |
-| Logistic science pack | 30/min (30.0 on 3 maps) | 45/min (45.2) | 45/min (45.0 to 45.4 on 3 maps) |
+| Electronic circuit | 90/min (measured 102.8 to 103.2 on 3 maps) | 180/min (180.0) | 180/min (180.0 on 5 maps) |
+| Automation science pack | 60/min (60.0 on 4 maps) | 90/min (90.0) | 90/min (90.0 on 3 maps) |
+| Logistic science pack | 30/min (30.0 on 4 maps) | 45/min (45.2) | 45/min (45.0 to 45.4 on 3 maps) |
+| Military science pack | - | 18/min (17.6 to 18.4 on 5 maps) | 18/min (17.6 on 2 maps) |
+
+Military science is built from several blocks joined by belts: firearm magazines, piercing rounds (steel and
+copper on one belt, a lane each), grenades, walls and steel furnaces feed the final assemblers. Every block
+takes its inputs on belts of its own and puts its product on a separate belt, so items never mix.
 
 The buildings come from what you have researched:
 
@@ -35,7 +40,7 @@ The mod tells you which recipes are missing before it plans.
 
 ## Commands and remote interface
 
-* `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`)
+* `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`, `military-science-pack`)
 * `remote.call("factorio-design-ai", "plan", surface_index, {x=, y=}, radius, {power = "steam"}, product)` returns a plan
   (`{entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}, notes = {...}}`) or `{error = msg}`.
 * `remote.call("factorio-design-ai", "apply", plan, force_name, "ghost" | "instant")` places any plan,
@@ -46,13 +51,13 @@ The mod tells you which recipes are missing before it plans.
 `mod/fda-modtest` is a test mod that sets a research state (early, mid, all), plans and places through the remote
 interface on a fresh map, lets the factory run for 36,000 ticks and records production statistics, machine states
 and diagnostics. `scripts/make_modtest_package.py` builds a Windows package that runs it with `--benchmark`.
-All runs are in `reports/mod/`; v0.3f is the final set (16 runs, all at or above target). In ghost mode the test
+All runs are in `reports/mod/`; v0.4d is the latest set (10 runs, all at or above target; military runs last 20 minutes). In ghost mode the test
 stands in for construction robots by reviving the ghosts and inserting the starting coal. The test builds by script,
 so it does not check that you have the items in your inventory.
 
 ## Limits (v0.3)
 
-* Three products, each at a fixed rate per research stage. More science packs are planned (military, chemical, ...).
+* Four products, each at a fixed rate per research stage. Chemical science and beyond need oil (planned).
 * Steam power needs water within about 200 tiles; coal belts can get long when nearby coal is taken.
 * Steam power needs a few coal by hand to start (boilers and burner inserters).
 * Enemies are treated as obstacles, not cleared. Pollution from the factory can attract attacks.

@@ -4,6 +4,7 @@
 -- electronic-circuit block, A*-routed plate belts, an optional solar + accumulator field, and the
 -- electric pole network. The result is a list of entities; apply.lua places them.
 local BLOCKS = require("scripts.blocks")
+local GRAPHS = require("scripts.graphs")
 
 local M = {}
 
@@ -35,7 +36,7 @@ function M.scan(surface, center, radius, force)
   for _, e in pairs(surface.find_entities_filtered{area = area, type = "resource"}) do
     local n = e.name
     sc.res[K(math.floor(e.position.x), math.floor(e.position.y))] = n   -- every resource: drills mine them all
-    if n == "iron-ore" or n == "copper-ore" or n == "coal" then
+    if n == "iron-ore" or n == "copper-ore" or n == "coal" or n == "stone" then
       local x, y = math.floor(e.position.x), math.floor(e.position.y)
       sc.ore[n] = sc.ore[n] or {}
       sc.ore[n][K(x, y)] = e.amount
@@ -150,6 +151,21 @@ function Plan:restore(s)
 end
 
 local function fail(msg) error({fda = true, msg = msg}) end
+local STEP4 = {[0] = {0, -1}, [4] = {1, 0}, [8] = {0, 1}, [12] = {-1, 0}}
+
+-- keep the port tile and n tiles behind it (the way a belt comes in) free until connect() / coal_supply()
+function Plan:reserve(port, n)
+  local st = STEP4[port[3]]
+  port.reserved = port.reserved or {}
+  for d = 0, n do
+    local k = K(port[1] - st[1] * d, port[2] - st[2] * d)
+    if not self.occ[k] and not self.sc.blocked[k] and (d == 0 or not self.forbidden[k]) then
+      self.forbidden[k] = true
+      port.reserved[#port.reserved + 1] = k
+    end
+  end
+  return port
+end
 
 -- Summed-area table of non-free tiles over a window: O(1) "is this rectangle free" queries.
 local function new_sat(plan, x0, y0, x1, y1)
@@ -298,7 +314,7 @@ function Plan:place_coal2_column(ore, bx, y0, pairs, furnaces, kit)
     self:add("electric-mining-drill", bx + 2.5, cy, W)
   end
   local y = y0 + 1
-  while true do
+  while pairs > 0 do
     self:add(kit.pole, bx - 3.5, y + 0.5)
     self:add(kit.pole, bx + 4.5, y + 0.5)
     if y >= yf - 5 then break end
@@ -315,7 +331,10 @@ function Plan:place_coal2_column(ore, bx, y0, pairs, furnaces, kit)
   for yy = yf, y_end - 1 do self:add("transport-belt", bx + 5.5, yy + 0.5, S) end
   self.notes[#self.notes + 1] = string.format("%s: %d drills at x=%d y=%d, %d %s (coal by long-handed inserters)",
                                               ore, 2 * pairs, bx, y0, furnaces, kit.furnace)
-  return {bx + 5, y_end}, {bx - 2, yf, E}
+  -- the coal belt (x = bx-1) may continue past the last furnace to the next coal consumer
+  local cport = self:reserve({bx - 2, yf, E}, 2)
+  cport.chain_out = {bx - 1, y_end}
+  return {bx + 5, y_end}, cport
 end
 
 -- one-sided drill column + coal-fuelled 2x2 furnaces. Returns plate out tile and the coal port.
@@ -326,7 +345,7 @@ function Plan:place_coal_column(ore, bx, y0, drills, furnaces, kit)
   self.forbidden[K(bx, y_end)] = true
   for k = 0, drills - 1 do self:add("electric-mining-drill", bx + 2.5, y0 + 3 * k + 1.5, W) end
   local y = y0 + 1
-  while true do
+  while drills > 0 do
     self:add(kit.pole, bx - 0.5, y + 0.5)
     if y >= yf - 5 then break end
     y = y + 5
@@ -343,7 +362,7 @@ function Plan:place_coal_column(ore, bx, y0, drills, furnaces, kit)
   end
   for yy = yf, y_end - 1 do self:add("transport-belt", bx + 5.5, yy + 0.5, S) end
   self.notes[#self.notes + 1] = string.format("%s: %d drills at x=%d y=%d, %d %s", ore, drills, bx, y0, furnaces, kit.furnace)
-  return {bx + 5, y_end}, {bx - 1, yf, E}
+  return {bx + 5, y_end}, self:reserve({bx - 1, yf, E}, 2)
 end
 
 -- both-sided drill column without furnaces (coal). Returns the out tile.
@@ -377,7 +396,7 @@ function Plan:place_column(ore, bx, y0, pairs, furnaces)
     self:add("electric-mining-drill", bx + 2.5, cy, W)
   end
   local y = y0 + 1
-  while true do
+  while pairs > 0 do
     self:add("medium-electric-pole", bx - 3.5, y + 0.5)
     self:add("medium-electric-pole", bx + 4.5, y + 0.5)
     if y >= yf - 5 then break end
@@ -512,8 +531,12 @@ function Plan:route(start, goal, limit, tunnel, margin)
   local open = {}
   heap_push(open, 0, sk, start[1], start[2])
   local seen = 1
+  -- a tile reached by coming out of an underground is a different search state (it may only go
+  -- straight on), so it gets its own key (negative) and does not block normal arrivals
   local function push(cur, nx, ny, cost, tun)
     local nk = K(nx, ny)
+    if tun then nk = -nk end
+    if came[nk] ~= nil then return end
     g[nk] = g[cur] + cost
     came[nk] = cur
     pos[nk] = {nx, ny}
@@ -532,8 +555,7 @@ function Plan:route(start, goal, limit, tunnel, margin)
       local straight = din and din[1] == d[1] and din[2] == d[2]
       if not via[cur] or straight then                      -- after an underground exit: straight on
         local nx, ny = p[1] + d[1], p[2] + d[2]
-        local nk = K(nx, ny)
-        if inbox(nx, ny) and came[nk] == nil and self:free_tile(nx, ny) then
+        if inbox(nx, ny) and came[K(nx, ny)] == nil and self:free_tile(nx, ny) then
           push(cur, nx, ny, 1 + ((din and not straight) and 0.2 or 0))
         end
       end
@@ -550,7 +572,7 @@ function Plan:route(start, goal, limit, tunnel, margin)
               if self.ug_axis[K(p[1] + d[1] * j, p[2] + d[2] * j)] == axis then clash = true break end
             end
             if clash then break end
-            if nk ~= gk and inbox(nx, ny) and came[nk] == nil and self:free_tile(nx, ny) then
+            if nk ~= gk and inbox(nx, ny) and came[-nk] == nil and self:free_tile(nx, ny) then
               push(cur, nx, ny, L + 3, true)
             end
           end
@@ -568,6 +590,13 @@ function Plan:route(start, goal, limit, tunnel, margin)
   end
   for i = 2, #path do
     if path[i].ug == "output" then path[i - 1].ug = "input" end
+  end
+  -- an underground exit may land on a tile the path already crossed: retry above ground
+  local seen_t = {}
+  for _, t in ipairs(path) do
+    local k = K(t[1], t[2])
+    if seen_t[k] then return tunnel and self:route(start, goal, limit, false, margin) or nil end
+    seen_t[k] = true
   end
   return path
 end
@@ -808,6 +837,7 @@ end
 
 -- a coal mining column whose belt is routed to port {x, y, dir}
 function Plan:coal_supply(port, pairs, kit, what)
+  for _, k in ipairs(port.reserved or {}) do self.forbidden[k] = nil end
   local last = "?"
   for rank = 0, 3 do
     local snap = self:snapshot()
@@ -825,6 +855,10 @@ function Plan:coal_supply(port, pairs, kit, what)
       end
       local path = self:route(out, {port[1], port[2]}, nil, self.tunnel)
                    or self:route(out, {port[1], port[2]}, nil, self.tunnel, 70)
+      if FDA_DEBUG and not path then
+        print("  coal route debug: notunnel", self:route(out, {port[1], port[2]}, nil, false) and "ok" or "nil",
+              "biglimit", self:route(out, {port[1], port[2]}, 2000000, self.tunnel, 120) and "ok" or "nil", "tunnel", tostring(self.tunnel))
+      end
       if not path then fail("no coal belt path to the " .. what) end
       self:lay_belt(path, port[3])
       self.notes[#self.notes + 1] = string.format("coal belt to the %s: %d tiles", what, #path)
@@ -861,6 +895,51 @@ function Plan:coal_supply(port, pairs, kit, what)
     last = err.msg
   end
   fail(last)
+end
+
+-- Feed several coal ports from one coal column: the column feeds the first port, and every port
+-- that has a chain_out (a coal belt running past long-handed inserters) passes coal on to the next.
+-- Ports that cannot be chained get a coal column of their own. `ports` = {{port, what, demand}}.
+function Plan:coal_network(ports, kit)
+  local total = 0
+  for _, p in ipairs(ports) do total = total + (p[3] or 0.1) end
+  local chainable, single = {}, {}
+  for _, p in ipairs(ports) do
+    if p[1].chain_out then chainable[#chainable + 1] = p else single[#single + 1] = p end
+  end
+  if #chainable > 0 then
+    -- nearest-neighbour order starting from the first port
+    local order, left = {chainable[1]}, {}
+    for i = 2, #chainable do left[#left + 1] = chainable[i] end
+    while #left > 0 do
+      local last = order[#order][1].chain_out
+      local bi, bd = 1, math.huge
+      for i, q in ipairs(left) do
+        local d = math.abs(q[1][1] - last[1]) + math.abs(q[1][2] - last[2])
+        if d < bd then bi, bd = i, d end
+      end
+      order[#order + 1] = table.remove(left, bi)
+    end
+    local need = 0
+    for _, p in ipairs(order) do need = need + (p[3] or 0.1) end
+    self:coal_supply(order[1][1], math.max(1, math.ceil(need * 1.2 - 1e-9)), kit, order[1][2])
+    for i = 2, #order do
+      local from = order[i - 1][1].chain_out
+      local snap = self:snapshot()
+      self.forbidden[K(from[1], from[2])] = nil
+      local ok, err = pcall(function() self:connect(from, order[i][1], "coal to " .. order[i][2]) end)
+      if ok then
+        self.notes[#self.notes + 1] = "coal passed on to the " .. order[i][2]
+      else
+        self:restore(snap)
+        if type(err) ~= "table" or not err.fda then error(err) end
+        self:coal_supply(order[i][1], 1, kit, order[i][2])
+      end
+    end
+  end
+  for _, p in ipairs(single) do
+    self:coal_supply(p[1], math.max(1, math.ceil((p[3] or 0.1) * 1.2 - 1e-9)), kit, p[2])
+  end
 end
 
 ---------------------------------------------------------------------------- wiring
@@ -974,10 +1053,31 @@ for tier, t in pairs(BLOCKS) do
 end
 
 -- recipes the product's block uses (all must be unlocked for the force, or its machines sit idle)
+for tier, t in pairs(GRAPHS) do
+  for name, g in pairs(t) do
+    M.products[name] = M.products[name] or {}
+    M.products[name][tier] = g.rate_per_min
+  end
+end
+
 function M.recipes(product, tier)
   local seen, list = {}, {}
-  for _, e in ipairs((M.block(product, tier) or {entities = {}}).entities) do
-    if e.recipe and not seen[e.recipe] then seen[e.recipe] = true; list[#list + 1] = e.recipe end
+  local function scan_block(b)
+    for _, e in ipairs((b or {entities = {}}).entities) do
+      if e.recipe and not seen[e.recipe] then seen[e.recipe] = true; list[#list + 1] = e.recipe end
+    end
+  end
+  scan_block(M.block(product, tier))
+  local g = (GRAPHS[tier or "mid"] or {})[product]
+  if g then
+    for _, nd in pairs(g.nodes) do
+      if nd.smelter then
+        if not seen[nd.output] then seen[nd.output] = true; list[#list + 1] = nd.output end
+      else scan_block(nd) end
+    end
+    for _, ed in ipairs(g.edges) do
+      if ed.item and ed.item ~= "coal" and not seen[ed.item] then seen[ed.item] = true; list[#list + 1] = ed.item end
+    end
   end
   return list
 end
@@ -1079,8 +1179,7 @@ function M.plan_factory(sc, product, opts)
           end
           if not done then fail("no block site with routable belts (" .. last_err .. ")") end
           if coal_smelting then
-            p:coal_supply(coal_ports["iron-ore"], 1, kit, "iron furnaces")
-            p:coal_supply(coal_ports["copper-ore"], 1, kit, "copper furnaces")
+            p:coal_network({{coal_ports["iron-ore"], "iron furnaces", 0.08}, {coal_ports["copper-ore"], "copper furnaces", 0.08}}, kit)
           end
           if kit.power == "solar" then
             p:solar_field({p.block_at[1] + 5, p.block_at[2] + 5})
@@ -1099,6 +1198,268 @@ function M.plan_factory(sc, product, opts)
         end
       end
     end
+  end
+  return nil, last_err
+end
+
+---------------------------------------------------------------------------- multi-block factories (v0.4)
+local PLATE_ORE = {["iron-plate"] = "iron-ore", ["copper-plate"] = "copper-ore", ["stone-brick"] = "stone"}
+local ORE_PER = {["stone-brick"] = 2}          -- ore per product
+local SMELT_TIME = {["steel-plate"] = 16}      -- seconds at speed 1 (plates and bricks: 3.2)
+
+function M.graph(product, tier) return (GRAPHS[tier or "mid"] or {})[product] end
+
+-- a placed graph block: entities at (cx, cy); returns {ports by name (abs x, y, dir), out tile}
+function Plan:place_gblock(block, cx, cy)
+  for _, e in ipairs(block.entities) do self:add(e.name, cx + e.x, cy + e.y, e.dir, e.recipe) end
+  local ports, port_tiles = {}, {}
+  for _, p in ipairs(block.inputs) do
+    ports[p.name] = {cx + p.x, cy + p.y, p.dir}
+    port_tiles[K(cx + p.x, cy + p.y)] = true
+  end
+  -- keep a short approach open in front of every input port until its own belt is routed
+  for _, p in ipairs(block.inputs) do
+    local st = STEP[p.dir]
+    local res = {}
+    for d = 0, 3 do
+      local x, y = cx + p.x - st[1] * d, cy + p.y - st[2] * d
+      local k = K(x, y)
+      if not self.occ[k] and (d == 0 or not self.forbidden[k]) and not self.sc.blocked[k] then
+        self.forbidden[k] = true
+        res[#res + 1] = k
+      end
+    end
+    ports[p.name].reserved = res
+  end
+  local out = block.output and {cx + block.output.x, cy + block.output.y}
+  if out then port_tiles[K(out[1], out[2])] = true end
+  for _, t in ipairs(block.forbidden) do
+    local k = K(cx + t[1], cy + t[2])
+    if not port_tiles[k] then self.forbidden[k] = true end
+  end
+  for i = 0, block.w - 1 do
+    for j = 0, block.h - 1 do
+      local k = K(cx + i, cy + j)
+      if not self.occ[k] and not port_tiles[k] then self.forbidden[k] = true end
+    end
+  end
+  return ports, out
+end
+
+-- sites (top-left) for a w x h rectangle plus margin, nearest to `near` first
+function Plan:rect_sites(near, w, h, radius, margin, step)
+  margin, step = margin or 2, step or 2
+  local fx, fy = math.floor(near[1]), math.floor(near[2])
+  local blocked = new_sat(self, fx - radius - margin - w, fy - radius - margin - h,
+                          fx + radius + margin + w, fy + radius + margin + h)
+  local c = {}
+  for dx = -radius, radius, step do
+    for dy = -radius, radius, step do
+      local cx, cy = fx + dx, fy + dy
+      if blocked(cx - margin, cy - margin, w + 2 * margin, h + 2 * margin) == 0 then
+        c[#c + 1] = {dx * dx + dy * dy, cx, cy}
+      end
+    end
+  end
+  table.sort(c, function(a, b)
+    if a[1] ~= b[1] then return a[1] < b[1] end
+    if a[2] ~= b[2] then return a[2] < b[2] end
+    return a[3] < b[3]
+  end)
+  return c
+end
+
+-- debugging aid (offline tests): character map around a point
+function Plan:dump(cx, cy, rx, ry, mark)
+  local ch = {["transport-belt"] = "=", ["underground-belt"] = "u", pipe = "p", boiler = "B", ["steam-engine"] = "E",
+              ["offshore-pump"] = "O", ["burner-inserter"] = "b", ["small-electric-pole"] = "+", ["medium-electric-pole"] = "+",
+              ["electric-mining-drill"] = "D", ["stone-furnace"] = "F", ["steel-furnace"] = "F", ["electric-furnace"] = "F",
+              inserter = "i", ["fast-inserter"] = "i", ["long-handed-inserter"] = "L", ["assembling-machine-1"] = "A",
+              ["assembling-machine-2"] = "A", ["iron-chest"] = "c", ["solar-panel"] = "S", accumulator = "a", substation = "#"}
+  for y = cy - ry, cy + ry do
+    local row = {}
+    for x = cx - rx, cx + rx do
+      local k = K(x, y)
+      local c = "."
+      if self.occ[k] then c = ch[self.ents[self.occ[k]].name] or "?"
+      elseif self.sc.blocked[k] then c = "~"
+      elseif self.forbidden[k] then c = "x" end
+      for _, m in ipairs(mark or {}) do if m[1] == x and m[2] == y then c = m[3] end end
+      row[#row + 1] = c
+    end
+    print(table.concat(row))
+  end
+end
+
+-- route a belt from tile `from` into port {x, y, dir}
+function Plan:connect(from, port, what)
+  for _, k in ipairs(port.reserved or {}) do self.forbidden[k] = nil end
+  local path = self:route(from, {port[1], port[2]}, nil, self.tunnel)
+             or self:route(from, {port[1], port[2]}, nil, self.tunnel, 70)
+  if not path then
+    if FDA_DEBUG == "map" and not self.dumped then
+      self.dumped = true
+      local function st(x, y)
+        local k = K(x, y)
+        return (self.occ[k] and self.ents[self.occ[k]].name) or self.sc.blocked[k] or (self.forbidden[k] and "forb") or "free"
+      end
+      print("NO PATH", what, from[1], from[2], "->", port[1], port[2], "start", st(from[1], from[2]), "goal", st(port[1], port[2]),
+            "goalW", st(port[1] - 1, port[2]), "goalN", st(port[1], port[2] - 1), "goalS", st(port[1], port[2] + 1))
+      self:dump(port[1], port[2], 30, 14, {{port[1], port[2], "@"}})
+      print("-- around the source")
+      self:dump(from[1], from[2], 20, 8, {{from[1], from[2], "S"}})
+    end
+    fail("no belt path for " .. what)
+  end
+  self:lay_belt(path, port[3])
+  return #path
+end
+
+-- furnaces fed by a plate belt (steel): a zero-drill column of the kit's kind; returns in port, out tile
+function Plan:place_smelter(node, near, kit, port, what)
+  local speed = FURNACE_SPEED[kit.furnace] * 3.2 / (SMELT_TIME[node.output] or 3.2)
+  local f = math.ceil(node.rate * 1.2 / speed - 1e-9)
+  local kind = kit.furnace == "electric-furnace" and "electric" or (kit.coal_feed == "long" and "coal2" or "coal")
+  local x0r, x1r, y1r = column_rect(kind, 0, 0, 0, f)
+  local w, h = x1r - x0r + 1, y1r + 2
+  local sites = self:rect_sites(near, w, h, 40, 1, 2)
+  for si = 1, math.min(#sites, 15) do
+    local c = sites[si]
+    local bx, y0 = c[2] - x0r, c[3] + 1
+    local snap = self:snapshot()
+    local ok, err = pcall(function()
+      local out, coal
+      if kind == "electric" then out = self:place_column(node.output, bx, y0, 0, f)
+      elseif kind == "coal2" then out, coal = self:place_coal2_column(node.output, bx, y0, 0, f, kit)
+      else out, coal = self:place_coal_column(node.output, bx, y0, 0, f, kit) end
+      local inport = {bx, y0 - 1, S, reserved = {}}
+      for d = 1, 4 do                         -- the plate belt arrives from the north: keep it open
+        local k = K(bx, y0 - d)
+        if not self.occ[k] and not self.sc.blocked[k] then
+          self.forbidden[k] = true
+          inport.reserved[#inport.reserved + 1] = k
+        end
+      end
+      self.smelted = {port = inport, out = out, coal = coal}
+      if port then self:connect(out, port, what) end
+    end)
+    if ok then return self.smelted end
+    self:restore(snap)
+    if type(err) ~= "table" or not err.fda then error(err) end
+  end
+  fail("no room for the " .. node.output .. " furnaces")
+end
+
+-- raw source for an edge: an ore column (plates, bricks) or a coal column, routed into `port`
+function Plan:raw_source(edge, port, kit, coal_ports)
+  local item, rate = edge.item, edge.rate * 1.2
+  if item == "coal" then
+    self:coal_supply(port, math.max(1, math.ceil(rate - 1e-9)), kit, edge.to .. " (coal)")
+    return
+  end
+  local ore = PLATE_ORE[item]
+  local ore_rate = rate * (ORE_PER[item] or 1)
+  local last = "?"
+  for rank = 0, 3 do
+    local snap = self:snapshot()
+    local ok, err = pcall(function()
+      local out, coal
+      if kit.furnace == "electric-furnace" then
+        local pairs_, f = math.ceil(ore_rate - 1e-9), math.ceil(rate / FURNACE_SPEED[kit.furnace] - 1e-9)
+        local bx, y0 = self:find_site(ore, "electric", pairs_, f, rank, {port[1], port[2]})
+        out = self:place_column(ore, bx, y0, pairs_, f)
+      elseif kit.coal_feed == "long" then
+        local pairs_, f = math.ceil(ore_rate - 1e-9), math.ceil(rate / FURNACE_SPEED[kit.furnace] - 1e-9)
+        local bx, y0 = self:find_site(ore, "coal2", pairs_, f, rank, {port[1], port[2]})
+        out, coal = self:place_coal2_column(ore, bx, y0, pairs_, f, kit)
+      else
+        local drills, f = math.ceil(ore_rate / 0.5 - 1e-9), math.ceil(rate / FURNACE_SPEED[kit.furnace] - 1e-9)
+        local bx, y0 = self:find_site(ore, "coal", drills, f, rank, {port[1], port[2]})
+        out, coal = self:place_coal_column(ore, bx, y0, drills, f, kit)
+      end
+      self:connect(out, port, item .. " to " .. edge.to)
+      if coal then coal_ports[#coal_ports + 1] = {coal, ore} end
+    end)
+    if ok then return end
+    self:restore(snap)
+    if type(err) ~= "table" or not err.fda then error(err) end
+    last = err.msg
+  end
+  fail(last)
+end
+
+function M.plan_graph(sc, graph, kit)
+  local last_err = "unknown"
+  local final = graph.nodes.final
+  local c0 = {sc.center.x, sc.center.y}
+  local probe = new_plan(sc)
+  local finals = probe:rect_sites(c0, final.w + 4, final.h + 4, 60, 2, 4)
+  for fi = 1, math.min(#finals, 12) do
+    local p = new_plan(sc)
+    p.pole = kit.pole
+    p.tunnel = kit.ug and true or false
+    local ok, err = pcall(function()
+      local placed = {}          -- node id -> {ports, out}
+      local fx, fy = finals[fi][2] + 2, finals[fi][3] + 2
+      local ports = p:place_gblock(final, fx, fy)
+      placed.final = {ports = ports}
+      p.block_at = {fx, fy}
+      p.notes[#p.notes + 1] = string.format("%s final block at (%d,%d)", graph.product, fx, fy)
+      local coal_ports = {}
+      for _, edge in ipairs(graph.edges) do
+        local target = placed[edge.to]
+        if not target then fail("graph order: " .. edge.to .. " not placed before its inputs") end
+        local port = target.ports[edge.port]
+        if edge.from == "raw" then
+          p:raw_source(edge, port, kit, coal_ports)
+        else
+          local node = graph.nodes[edge.from]
+          local done, last = false, "?"
+          if node.smelter then
+            local snap = p:snapshot()
+            local okS, eS = pcall(function()
+              local sm = p:place_smelter(node, {port[1] - 8, port[2] - 8}, kit, port, node.output .. " to " .. edge.to)
+              if sm.coal then coal_ports[#coal_ports + 1] = {sm.coal, node.output} end
+              placed[edge.from] = {ports = {["in"] = sm.port}}
+            end)
+            if okS then done = true else
+              p:restore(snap)
+              if type(eS) ~= "table" or not eS.fda then error(eS) end
+              last = eS.msg
+            end
+          else
+            local sites = p:rect_sites({port[1] - node.w - 4, port[2] - 2}, node.w + 4, node.h + 4, 40, 3, 2)
+            for si = 1, math.min(#sites, 15) do
+              local snap = p:snapshot()
+              local okB, eB = pcall(function()
+                local bx, by = sites[si][2] + 2, sites[si][3] + 2
+                local ports_b, out = p:place_gblock(node, bx, by)
+                p:connect(out, port, edge.from .. " to " .. edge.to)
+                placed[edge.from] = {ports = ports_b}
+                p.notes[#p.notes + 1] = string.format("%s block (%d machines) at (%d,%d)", node.product, node.machines, bx, by)
+              end)
+              if okB then done = true break end
+              p:restore(snap)
+              if type(eB) ~= "table" or not eB.fda then error(eB) end
+              last = eB.msg
+            end
+          end
+          if not done then fail(edge.from .. ": " .. last) end
+        end
+      end
+      local net = {}
+      for _, cp in ipairs(coal_ports) do net[#net + 1] = {cp[1], cp[2] .. " furnaces", 0.08} end
+      if #net > 0 then p:coal_network(net, kit) end
+      if kit.power == "solar" then
+        p:solar_field({p.block_at[1] + 5, p.block_at[2] + 5})
+      elseif kit.power == "steam" then
+        p:steam_power({p.block_at[1] + 5, p.block_at[2] + 5}, kit)
+      end
+      p.wire_list = p:wires()
+      p.kit = kit
+    end)
+    if ok then return p end
+    if type(err) == "table" and err.fda then last_err = err.msg else error(err) end
   end
   return nil, last_err
 end

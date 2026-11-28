@@ -1,4 +1,19 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.4.0
+Date: 2026-11-28
+  Features:
+    - Military science pack (18/min, mid game and later): the first factory made of several blocks
+      joined by belts - firearm magazines, piercing rounds, grenades, walls, steel furnaces and the
+      final assemblers, each with its own iron, copper, stone and coal supply.
+    - Coal chaining: a coal belt that feeds furnaces through long-handed inserters carries on to the
+      next group of furnaces, so one coal column feeds several.
+  Changes:
+    - Circuit block: circuits leave on their own belt (long-handed inserters). Before, iron plates
+      leaked into the output chests; early-game circuits rise from about 75 to 103/min.
+    - Input ports (and the tiles in front of them) are reserved until their own belt is routed.
+    - Belt routing: fixed a search bug around underground belt exits.
+    - The scan around the player is wider (radius + 100 tiles) to find coal and water.
+---------------------------------------------------------------------------------------------------
 Version: 0.3.0
 Date: 2026-11-28
   Features:
