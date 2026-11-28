@@ -12,10 +12,18 @@ Products, measured in Factorio 2.1.25 (10-minute runs on fresh random maps, rate
 | Automation science pack | 60/min (60.0 on 4 maps) | 90/min (90.0) | 90/min (90.0 on 3 maps) |
 | Logistic science pack | 30/min (30.0 on 4 maps) | 45/min (45.2) | 45/min (45.0 to 45.4 on 3 maps) |
 | Military science pack | - | 18/min (17.6 to 18.4 on 5 maps) | 18/min (17.6 on 2 maps) |
+| Chemical science pack | - | 15/min (14.4 to 15.6 on 4 maps, 20-minute runs) | 15/min (14.4 with solar) |
+| Plastic bar (+ sulfur) | - | 45/min plastic | 45/min plastic |
 
 Military science is built from several blocks joined by belts: firearm magazines, piercing rounds (steel and
 copper on one belt, a lane each), grenades, walls and steel furnaces feed the final assemblers. Every block
 takes its inputs on belts of its own and puts its product on a separate belt, so items never mix.
+
+Chemical science adds oil. The oil block (two refineries on basic oil processing, a plastic plant and a sulfur
+plant) stands next to the rest of the factory; pumpjacks go on the nearest oil field the map has generated, up to
+1000 tiles away, and a crude oil pipeline brings the oil in. Long pipes get a pump every 150 tiles (Factorio 2
+stops fluid in longer pipelines) and a power line beside them for the pumps and pumpjacks. Engines (steel, pipes,
+gears), advanced circuits (circuits, plastic, cable) and sulfur feed the final assemblers.
 
 The buildings come from what you have researched:
 
@@ -41,7 +49,7 @@ The mod tells you which recipes are missing before it plans.
 
 ## Commands and remote interface
 
-* `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`, `military-science-pack`)
+* `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`, `military-science-pack`, `chemical-science-pack`, `plastic-bar`)
 * `remote.call("factorio-design-ai", "plan", surface_index, {x=, y=}, radius, {power = "steam"}, product)` returns a plan
   (`{entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}, notes = {...}}`) or `{error = msg}`.
 * `remote.call("factorio-design-ai", "apply", plan, force_name, "ghost" | "instant")` places any plan,
@@ -52,16 +60,18 @@ The mod tells you which recipes are missing before it plans.
 `mod/fda-modtest` is a test mod that sets a research state (early, mid, all), plans and places through the remote
 interface on a fresh map, lets the factory run for 36,000 ticks and records production statistics, machine states
 and diagnostics. `scripts/make_modtest_package.py` builds a Windows package that runs it with `--benchmark`.
-All runs are in `reports/mod/`; v0.5a is the latest set (6 runs, all at target; military runs last 20 minutes, the iron column split to 3 blocks in every run). In ghost mode the test
+All runs are in `reports/mod/`; v0.6g and v0.6h are the latest (chemical science on 5 maps, ghost mode included, at 14.4 to 15.6/min; military and circuits re-checked). For oil products the test also records the map around the plan (`fda-scan.txt`) so failures can be replayed offline. In ghost mode the test
 stands in for construction robots by reviving the ghosts and inserting the starting coal. The test builds by script,
 so it does not check that you have the items in your inventory.
 
-## Limits (v0.3)
+## Limits (v0.6)
 
-* Four products, each at a fixed rate per research stage. Chemical science and beyond need oil (planned).
-* Steam power needs water within about 200 tiles; coal belts can get long when nearby coal is taken.
+* Six products, each at a fixed rate per research stage. Production (purple) and utility (yellow) science are not planned yet.
+* Planning a chemical science factory takes 5 to 20 seconds in the game; the game pauses meanwhile.
+* Oil must be in the explored (generated) map. A small oil field may give less crude than needed (the plan says how much).
+* Steam power needs water within about 200 tiles; coal belts can get long (100 to 400 tiles) when nearby coal is taken.
 * Steam power needs a few coal by hand to start (boilers and burner inserters).
-* Enemies are treated as obstacles, not cleared. Pollution from the factory can attract attacks.
+* Enemies are treated as obstacles, not cleared. Long pipelines and pumpjacks far away are easy targets.
 * Ghost mode needs construction robots (or you) to build it; nothing is taken from your inventory.
 
 ## License

@@ -29,13 +29,57 @@ end
 
 ---------------------------------------------------------------------------- scan
 -- ore[name][K] = amount, ore_box[name] = {x1, y1, x2, y2}, blocked[K] = reason
+local scan_area
 function M.scan(surface, center, radius, force)
   local area = {{center.x - radius, center.y - radius}, {center.x + radius, center.y + radius}}
   local sc = {ore = {}, ore_box = {}, blocked = {}, center = {x = math.floor(center.x), y = math.floor(center.y)},
-              radius = radius, removable = 0, enemies = 0, water = {}, res = {}}
+              radius = radius, removable = 0, enemies = 0, water = {}, res = {}, wells = {}}
+  -- the game decides where an offshore pump may stand; the plan only asks
+  sc.can_place = function(name, x, y, dir)
+    return surface.can_place_entity{name = name, position = {x, y}, direction = dir, force = force or "player",
+                                    build_check_type = defines.build_check_type.manual}
+  end
+  scan_area(sc, surface, area)
+  return sc
+end
+
+-- Oil is rarely near the ores. When the scanned wells give less than `need` crude oil/s, find the
+-- nearest wells in the generated map (up to max_r tiles away) until they do, and scan the strip
+-- between the base and them too, so the crude pipeline can be planned around water and cliffs.
+-- Returns the distance to the farthest well used, or nil when the map has no oil.
+local function well_rate(amount) return 10 * amount / 300000 end
+function M.scan_oil(sc, surface, max_r, need)
+  need = (need or 0) * 1.2
+  local have = 0
+  for _, w in ipairs(sc.wells) do have = have + well_rate(w.amount) end
+  if have >= need and #sc.wells > 0 then return 0 end
+  local c = sc.center
+  local all = {}
+  for _, w in pairs(surface.find_entities_filtered{name = "crude-oil",
+                    area = {{c.x - max_r, c.y - max_r}, {c.x + max_r, c.y + max_r}}}) do
+    all[#all + 1] = {math.abs(w.position.x - c.x) + math.abs(w.position.y - c.y), w.position.x, w.position.y, w.amount}
+  end
+  if #all == 0 then return nil end
+  table.sort(all, function(a, b) return a[1] < b[1] end)
+  local x0, y0, x1, y1, got, far = c.x, c.y, c.x, c.y, 0, 0
+  for i = 1, math.min(#all, 10) do
+    local w = all[i]
+    x0, y0, x1, y1 = math.min(x0, w[2]), math.min(y0, w[3]), math.max(x1, w[2]), math.max(y1, w[3])
+    got, far = got + well_rate(w[4]), w[1]
+    if got >= need then break end
+  end
+  local m = 60
+  scan_area(sc, surface, {{x0 - m, y0 - m}, {x1 + m, y1 + m}})
+  return far
+end
+
+scan_area = function(sc, surface, area)
   for _, e in pairs(surface.find_entities_filtered{area = area, type = "resource"}) do
     local n = e.name
-    sc.res[K(math.floor(e.position.x), math.floor(e.position.y))] = n   -- every resource: drills mine them all
+    local rk = K(math.floor(e.position.x), math.floor(e.position.y))
+    local again = sc.res[rk] ~= nil   -- overlapping scans
+    sc.res[rk] = n   -- every resource: drills mine them all
+    if n == "crude-oil" and not again then sc.wells[#sc.wells + 1] = {x = e.position.x, y = e.position.y, amount = e.amount} end
     if n == "iron-ore" or n == "copper-ore" or n == "coal" or n == "stone" then
       local x, y = math.floor(e.position.x), math.floor(e.position.y)
       sc.ore[n] = sc.ore[n] or {}
@@ -52,13 +96,9 @@ function M.scan(surface, center, radius, force)
   end
   for _, t in pairs(surface.find_tiles_filtered{area = area, name = WATER}) do
     local k = K(t.position.x, t.position.y)
+    local again = sc.blocked[k] == "water"
     sc.blocked[k] = "water"
-    if t.name ~= "out-of-map" then sc.water[#sc.water + 1] = {t.position.x, t.position.y} end
-  end
-  -- the game decides where an offshore pump may stand; the plan only asks
-  sc.can_place = function(name, x, y, dir)
-    return surface.can_place_entity{name = name, position = {x, y}, direction = dir, force = force or "player",
-                                    build_check_type = defines.build_check_type.manual}
+    if not again and t.name ~= "out-of-map" then sc.water[#sc.water + 1] = {t.position.x, t.position.y} end
   end
   local function block_box(bb, why)
     for x = math.floor(bb.left_top.x), math.ceil(bb.right_bottom.x) - 1 do
@@ -81,7 +121,6 @@ function M.scan(surface, center, radius, force)
       block_box(e.bounding_box, "built")
     end
   end
-  return sc
 end
 
 ---------------------------------------------------------------------------- plan object
@@ -91,7 +130,7 @@ M._Plan = Plan  -- exposed for offline profiling
 
 local function new_plan(sc)
   return setmetatable({sc = sc, ents = {}, occ = {}, forbidden = {}, notes = {}, pole = "medium-electric-pole",
-                       ug_axis = {}, tunnel = false}, Plan)
+                       ug_axis = {}, tunnel = false, fnet = {}, pug_axis = {}}, Plan)
 end
 
 function Plan:free_tile(x, y)
@@ -143,11 +182,15 @@ function Plan:snapshot()
   for k, v in pairs(self.forbidden) do forb[k] = v end
   for i, n in ipairs(self.notes) do notes[i] = n end
   for k, v in pairs(self.ug_axis) do ug[k] = v end
-  return {ents, occ, forb, notes, ug}
+  local fn, pa = {}, {}
+  for k, v in pairs(self.fnet) do fn[k] = v end
+  for k, v in pairs(self.pug_axis) do pa[k] = v end
+  return {ents, occ, forb, notes, ug, fn, pa}
 end
 
 function Plan:restore(s)
   self.ents, self.occ, self.forbidden, self.notes, self.ug_axis = s[1], s[2], s[3], s[4], s[5]
+  self.fnet, self.pug_axis = s[6] or {}, s[7] or {}
 end
 
 local function fail(msg) error({fda = true, msg = msg}) end
@@ -155,7 +198,8 @@ local STEP4 = {[0] = {0, -1}, [4] = {1, 0}, [8] = {0, 1}, [12] = {-1, 0}}
 
 -- keep the port tile and n tiles behind it (the way a belt comes in) free until connect() / coal_supply()
 function Plan:reserve(port, n)
-  local st = STEP4[port[3]]
+  local st = STEP4[port[3]] or {0, 0}
+  if not port[3] then n = 0 end                  -- fluid port: just the tile
   port.reserved = port.reserved or {}
   for d = 0, n do
     local k = K(port[1] - st[1] * d, port[2] - st[2] * d)
@@ -168,7 +212,8 @@ function Plan:reserve(port, n)
 end
 
 -- Summed-area table of non-free tiles over a window: O(1) "is this rectangle free" queries.
-local function new_sat(plan, x0, y0, x1, y1)
+local MINED = {["iron-ore"] = true, ["copper-ore"] = true, coal = true, stone = true}
+local function new_sat(plan, x0, y0, x1, y1, ore)
   local w = x1 - x0 + 1
   local t = {}
   local stride = w + 1
@@ -180,7 +225,9 @@ local function new_sat(plan, x0, y0, x1, y1)
     t[base] = 0
     local acc = 0
     for i = 1, w do
-      if not plan:free_tile(x0 + i - 1, y) then acc = acc + 1 end
+      if ore then
+        if MINED[plan.sc.res[K(x0 + i - 1, y)] or ""] then acc = acc + 1 end
+      elseif not plan:free_tile(x0 + i - 1, y) then acc = acc + 1 end
       t[base + i] = t[prev + i] + acc
     end
   end
@@ -253,14 +300,34 @@ function Plan:find_site(ore, kind, a, f, rank, near)
   -- ore coverage does not depend on the plan: score once per scan
   self.sc.score_cache = self.sc.score_cache or {}
   local one = kind == "coal"
-  local ck = ore .. ":" .. a .. (one and ":1" or "")
+  -- candidate sites are only those next to an ore tile (scoring a wide scan's whole bounding box of
+  -- the ore took over a minute on one test map), within 250 tiles of where the column is wanted
+  local wx, wy = math.floor(c[1] / 50) * 50, math.floor(c[2] / 50) * 50
+  local ck = ore .. ":" .. a .. (one and ":1" or "") .. ":" .. wx .. ":" .. wy
   local sites = self.sc.score_cache[ck]
   if not sites then
     sites = {}
-    for bx = box[1], box[3] do
-      for y0 = box[2] - 2, box[4] do
-        local score = mining_score(tiles, bx, y0, a, one, self.sc.res, ore)
-        if score then sites[#sites + 1] = {bx, y0, score} end
+    local cand = {}
+    for k, amt in pairs(tiles) do
+      local x, y = math.floor(k / 2000003) - 1000000, (k % 2000003) - 1000000
+      -- (wx, wy) is the 50-tile cell of `near`: measure from its middle (v0.6g: a coal field 260
+      -- tiles east was left out because the window started from the cell's corner)
+      if math.abs(x - wx - 25) < 300 and math.abs(y - wy - 25) < 300 then
+        for dx = -5, 4 do
+          for dy = -5, 2 do cand[K(x + dx, y + dy)] = true end
+        end
+      end
+    end
+    local keys = {}
+    for k in pairs(cand) do keys[#keys + 1] = k end
+    table.sort(keys)
+    for _, k in ipairs(keys) do
+      local bx, y0 = math.floor(k / 2000003) - 1000000, (k % 2000003) - 1000000
+      do
+        do
+          local score = mining_score(tiles, bx, y0, a, one, self.sc.res, ore)
+          if score then sites[#sites + 1] = {bx, y0, score} end
+        end
       end
     end
     self.sc.score_cache[ck] = sites
@@ -272,6 +339,19 @@ function Plan:find_site(ore, kind, a, f, rank, near)
       -- smelting columns prefer rich ground; a coal feed just takes the nearest workable spot
       cands[#cands + 1] = {kind == "mine" and 12 or math.min(score, 25), math.sqrt((bx - c[1]) ^ 2 + (y0 - c[2]) ^ 2), bx, y0}
     end
+  end
+  if #cands == 0 and FDA_DEBUG == "site" then
+    print("NOSITE", ore, kind, a, "near", c[1], c[2], "sites", #sites)
+    local lo = {}
+    for _, st in ipairs(sites) do
+      local x0, x1, y1 = column_rect(kind or "electric", st[1], st[2], a, f)
+      for x = x0, x1 do for y = st[2], y1 do
+        local k = K(x, y)
+        local why = self.sc.blocked[k] or (self.occ[k] and self.ents[self.occ[k]].name)
+        if why then lo[why] = (lo[why] or 0) + 1 end
+      end end
+    end
+    for k, v in pairs(lo) do print("  blocker", k, v) end
   end
   if #cands == 0 then fail("no free " .. ore .. " site large enough (" .. (one and a or 2 * a) .. " drills)") end
   table.sort(cands, function(p, q)
@@ -497,8 +577,13 @@ end
 -- underground entrance on a straight stretch, then 1..4 tiles of anything, then the exit, which must
 -- continue straight. Returns a list of {x, y[, ug = "input"|"output"]} from start to goal.
 local UG_MAX = 5
-function Plan:route(start, goal, limit, tunnel, margin)
-  if not self:free_tile(start[1], start[2]) or not self:free_tile(goal[1], goal[2]) then return nil end
+-- opt (pipes): {pass = function(x, y) -> bool, ug_max = 10, axis = table of underground spans}
+function Plan:route(start, goal, limit, tunnel, margin, opt)
+  opt = opt or {}
+  local pass = opt.pass or function(x, y) return self:free_tile(x, y) end
+  local UG = opt.ug_max or UG_MAX
+  local AX = opt.axis or self.ug_axis
+  if not pass(start[1], start[2]) or not pass(goal[1], goal[2]) then return nil end
   limit = limit or 200000
   local sk, gk = K(start[1], start[2]), K(goal[1], goal[2])
   local dirs4 = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
@@ -514,10 +599,10 @@ function Plan:route(start, goal, limit, tunnel, margin)
     while #todo > 0 and n <= 600 do
       local t = table.remove(todo)
       for _, d in ipairs(dirs4) do
-        for L = 1, tunnel and UG_MAX or 1 do
+        for L = 1, tunnel and UG or 1 do
           local x, y = t[1] + d[1] * L, t[2] + d[2] * L
           local k = K(x, y)
-          if not seen[k] and inbox(x, y) and self:free_tile(x, y) then
+          if not seen[k] and inbox(x, y) and pass(x, y) then
             seen[k] = true
             n = n + 1
             todo[#todo + 1] = {x, y}
@@ -527,22 +612,26 @@ function Plan:route(start, goal, limit, tunnel, margin)
     end
     if #todo == 0 and n <= 600 and not seen[bkey] then return nil end
   end
+  -- long routes (oil fields, far ores) use weighted A*: a few percent longer at most, many times faster
+  local dist0 = math.abs(goal[1] - start[1]) + math.abs(goal[2] - start[2])
+  local HW = dist0 > 200 and (opt.hw or 2) or dist0 > 60 and (opt.hw or 1.5) or 1
   local came, g, pos, via = {[sk] = false}, {[sk] = 0}, {[sk] = start}, {}
   local open = {}
   heap_push(open, 0, sk, start[1], start[2])
   local seen = 1
   -- a tile reached by coming out of an underground is a different search state (it may only go
   -- straight on), so it gets its own key (negative) and does not block normal arrivals
-  local function push(cur, nx, ny, cost, tun)
+  local function push(cur, nx, ny, cost, tun, dkey)
     local nk = K(nx, ny)
     if tun then nk = -nk end
+    if dkey then nk = 5e15 + nk * 4 + dkey end
     if came[nk] ~= nil then return end
     g[nk] = g[cur] + cost
     came[nk] = cur
     pos[nk] = {nx, ny}
     if tun then via[nk] = true end
     seen = seen + 1
-    heap_push(open, g[nk] + math.abs(goal[1] - nx) + math.abs(goal[2] - ny), nk, nx, ny)
+    heap_push(open, g[nk] + HW * (math.abs(goal[1] - nx) + math.abs(goal[2] - ny)), nk, nx, ny)
   end
   while #open > 0 and seen < limit do
     local cur = heap_pop(open)[2]
@@ -551,34 +640,48 @@ function Plan:route(start, goal, limit, tunnel, margin)
     local prev = came[cur] and pos[came[cur]]
     local din = prev and {(p[1] - prev[1]) / math.max(1, math.abs(p[1] - prev[1]) + math.abs(p[2] - prev[2])),
                           (p[2] - prev[2]) / math.max(1, math.abs(p[1] - prev[1]) + math.abs(p[2] - prev[2]))}
-    for _, d in ipairs(dirs4) do
+    for di, d in ipairs(dirs4) do
       local straight = din and din[1] == d[1] and din[2] == d[2]
       if not via[cur] or straight then                      -- after an underground exit: straight on
         local nx, ny = p[1] + d[1], p[2] + d[2]
-        if inbox(nx, ny) and came[K(nx, ny)] == nil and self:free_tile(nx, ny) then
-          push(cur, nx, ny, 1 + ((din and not straight) and 0.2 or 0))
+        local nk0 = K(nx, ny)
+        if inbox(nx, ny) and pass(nx, ny) then
+          if came[nk0] == nil then
+            push(cur, nx, ny, 1 + ((din and not straight) and 0.2 or 0))
+          elseif opt.pass and tunnel and nk0 ~= gk and nk0 ~= sk and not pass(nx + d[1], ny + d[2]) then
+            -- the tile was reached from another side; arriving this way it may still start an
+            -- underground in this direction (v0.6f: a crude pipe could not get past a water pipe)
+            push(cur, nx, ny, 1 + ((din and not straight) and 0.2 or 0), false, di)
+          end
         end
       end
       -- underground: cur becomes the entrance (entered straight, not the start, not an exit itself)
       if tunnel and straight and not via[cur] and cur ~= sk then
         local axis = d[1] ~= 0 and "h" or "v"
-        if not self.ug_axis[K(p[1], p[2])] or self.ug_axis[K(p[1], p[2])] ~= axis then
-          for L = 2, UG_MAX do
+        if not AX[K(p[1], p[2])] or AX[K(p[1], p[2])] ~= axis then
+          for L = 2, UG do
             local nx, ny = p[1] + d[1] * L, p[2] + d[2] * L
             local nk = K(nx, ny)
-            if self.ug_axis[nk] == axis then break end
+            if AX[nk] == axis then break end
             local clash = false
             for j = 1, L - 1 do
-              if self.ug_axis[K(p[1] + d[1] * j, p[2] + d[2] * j)] == axis then clash = true break end
+              if AX[K(p[1] + d[1] * j, p[2] + d[2] * j)] == axis then clash = true break end
             end
             if clash then break end
-            if nk ~= gk and inbox(nx, ny) and came[-nk] == nil and self:free_tile(nx, ny) then
-              push(cur, nx, ny, L + 3, true)
+            if nk ~= gk and inbox(nx, ny) and came[-nk] == nil and pass(nx, ny) then
+              -- scaled with the heuristic weight: otherwise weighted A* chains undergrounds across
+              -- open land (v0.6f: a 400-tile crude pipe of pipe-to-ground pairs had no room for pumps)
+              push(cur, nx, ny, L * HW + 3, true)
             end
           end
         end
       end
     end
+  end
+  if RSTAT then
+    RSTAT.n = RSTAT.n + 1; RSTAT.seen = RSTAT.seen + seen
+    if came[gk] == nil then RSTAT.fail = RSTAT.fail + 1; RSTAT.fseen = RSTAT.fseen + seen end
+    if seen > 20000 then print("BIG", seen, came[gk] ~= nil, start[1], start[2], goal[1], goal[2], debug.traceback("", 2):match("\n[^\n]*\n[^\n]*\n([^\n]*)")) end
   end
   if came[gk] == nil then return nil end
   local path, k = {}, gk
@@ -595,7 +698,7 @@ function Plan:route(start, goal, limit, tunnel, margin)
   local seen_t = {}
   for _, t in ipairs(path) do
     local k = K(t[1], t[2])
-    if seen_t[k] then return tunnel and self:route(start, goal, limit, false, margin) or nil end
+    if seen_t[k] then return tunnel and self:route(start, goal, limit, false, margin, opt) or nil end
     seen_t[k] = true
   end
   return path
@@ -641,7 +744,7 @@ function Plan:lay_belt(path, last_dir)
 end
 
 ---------------------------------------------------------------------------- power
-local LOAD_KW = {["underground-belt"] = 0, splitter = 0, ["electric-mining-drill"] = 90, ["electric-furnace"] = 180, ["assembling-machine-2"] = 150,
+local LOAD_KW = {["underground-belt"] = 0, splitter = 0, pumpjack = 90, ["oil-refinery"] = 420, ["chemical-plant"] = 210, pump = 30, ["electric-mining-drill"] = 90, ["electric-furnace"] = 180, ["assembling-machine-2"] = 150,
                  ["fast-inserter"] = 15, ["assembling-machine-1"] = 75, ["inserter"] = 13, ["offshore-pump"] = 0, ["long-handed-inserter"] = 20}
 
 function Plan:load_kw()
@@ -724,8 +827,12 @@ function Plan:place_steam_block(ox, oy, B, kit, water_east)
     self:add("burner-inserter", X + 1.5, oy + 12.5, S)
     self:add(kit.pole, X + 3.5, oy + 2.5)
     self:add(kit.pole, X + 3.5, oy + 7.5)
-    if i < B - 1 then self:add("pipe", X + 3.5, oy + 11.5) end
+    if i < B - 1 then
+      self:add("pipe", X + 3.5, oy + 11.5)
+      self.fnet[K(X + 3, oy + 11)] = "water"
+    end
     self.forbidden[K(X + 1, oy - 1)] = true
+    self.fnet[K(X + 1, oy - 1)] = "x"                     -- steam engine's free steam connection
   end
   for x = 0, 4 * B - 2 do self:add("transport-belt", ox + x + 0.5, oy + 13.5, E) end
   -- water enters at whichever end of the boiler row faces the pump; coal always from the west
@@ -733,6 +840,8 @@ function Plan:place_steam_block(ox, oy, B, kit, water_east)
   local coal_port = {ox - 1, oy + 13, E}
   self.forbidden[K(ox + 4 * B - 1, oy + 13)] = true
   if water_east then self.forbidden[K(ox - 1, oy + 11)] = true else self.forbidden[K(ox + 4 * B - 1, oy + 11)] = true end
+  -- the boiler row's unused water end must not touch another fluid either
+  if water_east then self.fnet[K(ox - 1, oy + 11)] = "water" else self.fnet[K(ox + 4 * B - 1, oy + 11)] = "water" end
   for x = ox - 1, ox + 4 * B - 1 do
     for y = oy - 1, oy + 13 do
       local k = K(x, y)
@@ -807,11 +916,11 @@ function Plan:steam_power(near, kit)
                               {cport[1] - 1, cport[2] + 1}, {cport[1] - 2, cport[2]}}
                 local was = {}
                 for i, t in ipairs(keep) do was[i] = self.forbidden[K(t[1], t[2])]; self.forbidden[K(t[1], t[2])] = true end
-                local path = self:route(out, wport)
+                self.fnet[K(wport[1], wport[2])] = "water"
+                local okp, np = pcall(function() return self:pipe_connect(out, wport, "water", "the boilers") end)
                 for i, t in ipairs(keep) do self.forbidden[K(t[1], t[2])] = was[i] end
-                if not path then fail("no pipe path to the boilers") end
-                for _, t in ipairs(path) do self:add("pipe", t[1] + 0.5, t[2] + 0.5) end
-                self.steam = {coal_port = cport, boilers = B, at = {sites[si][2], sites[si][3]}, pipe = #path}
+                if not okp then error(np) end
+                self.steam = {coal_port = cport, boilers = B, at = {sites[si][2], sites[si][3]}, pipe = np}
                 self:coal_supply(cport, math.max(1, math.ceil(B * 0.45 - 1e-9)), kit, "boilers")
               end)
               if ok2 then return end
@@ -1005,7 +1114,9 @@ function Plan:wires()
       end
     end
     local sa, sb = near_free(ea), near_free(eb)
-    local path = sa and sb and self:route(sa, sb, 60000)
+    -- follow a path around obstacles for short gaps; long lines (far pumpjacks) go straight, which
+    -- is cheap, and each pole steps aside if its spot is taken
+    local path = sa and sb and best[1] < 60 and self:route(sa, sb, 20000, false, 10)
     if FDA_DEBUG then print("bridge", #groups, ea.x, ea.y, eb.x, eb.y, best[1], sa and "sa" or "-", sb and "sb" or "-", path and #path or "nopath") end
     local steps = math.ceil(best[1] / (REACH[self.pole] - 1))
     if path then
@@ -1076,7 +1187,9 @@ function M.recipes(product, tier)
       else scan_block(nd) end
     end
     for _, ed in ipairs(g.edges) do
-      if ed.item and ed.item ~= "coal" and not seen[ed.item] then seen[ed.item] = true; list[#list + 1] = ed.item end
+      if ed.item and ed.item ~= "coal" and ed.item ~= "crude-oil" and ed.item ~= "water" and not seen[ed.item] then
+        seen[ed.item] = true; list[#list + 1] = ed.item
+      end
     end
   end
   return list
@@ -1214,14 +1327,19 @@ function Plan:place_gblock(block, cx, cy)
   for _, e in ipairs(block.entities) do self:add(e.name, cx + e.x, cy + e.y, e.dir, e.recipe) end
   local ports, port_tiles = {}, {}
   for _, p in ipairs(block.inputs) do
-    ports[p.name] = {cx + p.x, cy + p.y, p.dir}
+    ports[p.name] = {cx + p.x, cy + p.y, p.dir, fluid = p.fluid and p.item or nil}
     port_tiles[K(cx + p.x, cy + p.y)] = true
   end
+  for key, f in pairs(block.fluids or {}) do
+    local x, y = key:match("^(-?%d+),(-?%d+)$")
+    self.fnet[K(cx + tonumber(x), cy + tonumber(y))] = f
+  end
+  for _, t in ipairs(block.fluid_targets or {}) do self.fnet[K(cx + t[1], cy + t[2])] = "x" end
   -- keep a short approach open in front of every input port until its own belt is routed
   for _, p in ipairs(block.inputs) do
-    local st = STEP[p.dir]
+    local st = STEP[p.dir] or {0, 0}
     local res = {}
-    for d = 0, 3 do
+    for d = 0, p.dir and 3 or 0 do
       local x, y = cx + p.x - st[1] * d, cy + p.y - st[2] * d
       local k = K(x, y)
       if not self.occ[k] and (d == 0 or not self.forbidden[k]) and not self.sc.blocked[k] then
@@ -1230,9 +1348,21 @@ function Plan:place_gblock(block, cx, cy)
       end
     end
     ports[p.name].reserved = res
+    -- a fluid port's approach is claimed for its fluid, so other pipes keep one tile away from it
+    if p.fluid then
+      for d = 0, 3 do self.fnet[K(cx + p.x - st[1] * d, cy + p.y - st[2] * d)] = p.item end
+    end
   end
   local out = block.output and {cx + block.output.x, cy + block.output.y}
   if out then port_tiles[K(out[1], out[2])] = true end
+  local outs
+  if block.outputs then
+    outs = {}
+    for item, o in pairs(block.outputs) do
+      outs[item] = {cx + o.x, cy + o.y}
+      port_tiles[K(cx + o.x, cy + o.y)] = true
+    end
+  end
   for _, t in ipairs(block.forbidden) do
     local k = K(cx + t[1], cy + t[2])
     if not port_tiles[k] then self.forbidden[k] = true end
@@ -1243,25 +1373,30 @@ function Plan:place_gblock(block, cx, cy)
       if not self.occ[k] and not port_tiles[k] then self.forbidden[k] = true end
     end
   end
-  return ports, out
+  return ports, out, outs
 end
 
 -- sites (top-left) for a w x h rectangle plus margin, nearest to `near` first
-function Plan:rect_sites(near, w, h, radius, margin, step)
+-- avoid_ore: sites on ore patches go last (a factory block on the coal field takes the coal away from
+-- the furnaces; v0.6 test map 689207087 then belted coal in from 300 tiles away)
+function Plan:rect_sites(near, w, h, radius, margin, step, avoid_ore)
   margin, step = margin or 2, step or 2
   local fx, fy = math.floor(near[1]), math.floor(near[2])
-  local blocked = new_sat(self, fx - radius - margin - w, fy - radius - margin - h,
-                          fx + radius + margin + w, fy + radius + margin + h)
+  local bx0, by0, bx1, by1 = fx - radius - margin - w, fy - radius - margin - h, fx + radius + margin + w, fy + radius + margin + h
+  local blocked = new_sat(self, bx0, by0, bx1, by1)
+  local ore = avoid_ore and new_sat(self, bx0, by0, bx1, by1, true)
   local c = {}
   for dx = -radius, radius, step do
     for dy = -radius, radius, step do
       local cx, cy = fx + dx, fy + dy
       if blocked(cx - margin, cy - margin, w + 2 * margin, h + 2 * margin) == 0 then
-        c[#c + 1] = {dx * dx + dy * dy, cx, cy}
+        local on_ore = ore and ore(cx, cy, w, h) > 0 and 1 or 0
+        c[#c + 1] = {dx * dx + dy * dy, cx, cy, on_ore}
       end
     end
   end
   table.sort(c, function(a, b)
+    if (a[4] or 0) ~= (b[4] or 0) then return (a[4] or 0) < (b[4] or 0) end
     if a[1] ~= b[1] then return a[1] < b[1] end
     if a[2] ~= b[2] then return a[2] < b[2] end
     return a[3] < b[3]
@@ -1494,16 +1629,366 @@ function Plan:shared_source(group, kit, coal_ports)
   return false, last
 end
 
+---------------------------------------------------------------------------- fluids (v0.6)
+-- self.fnet[K] = fluid name of every pipe tile and fluid-box target tile ("x" = keep every pipe away).
+-- A pipe of fluid f may stand on a tile only if that tile and its 4 neighbours hold no other fluid,
+-- so separate networks never touch. Underground pipes (pipe-to-ground, up to 10 tiles) cross belts.
+local PJ_POS = {[0] = {1, -1}, [4] = {1, 1}, [8] = {-1, 1}, [12] = {-1, -1}}   -- pumpjack output (data.raw)
+
+function Plan:fluid_ok(x, y, fluid)
+  if not self:free_tile(x, y) then return false end
+  local f = self.fnet[K(x, y)]
+  if f and f ~= fluid then return false end
+  for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+    local g = self.fnet[K(x + d[1], y + d[2])]
+    if g and g ~= fluid then return false end
+  end
+  return true
+end
+
+-- Factorio 2.x stops fluid in a pipe network longer than ~320 tiles ("pipeline overextended", seen in
+-- the v0.6a test). A pump splits the network, so long pipes get one every PUMP_EVERY tiles (the pump
+-- takes two straight above-ground tiles and faces the flow, which runs from path[1] to path[#path]).
+local PUMP_EVERY, PUMP_MAX = 150, 280
+function Plan:lay_pipe(path, fluid)
+  local function dir_to(a, b)
+    local dx, dy = b[1] - a[1], b[2] - a[2]
+    if dx > 0 then return E elseif dx < 0 then return W elseif dy > 0 then return S else return N end
+  end
+  -- path lists entities: an underground pair skips the tiles between, so measure in tiles
+  local pump_at = {}
+  if self.pumps then
+    local cum, since = 0, 0
+    local worst = 0
+    for i = 2, #path do
+      local step = math.abs(path[i][1] - path[i - 1][1]) + math.abs(path[i][2] - path[i - 1][2])
+      cum = cum + step
+      since = since + step
+      -- a pump takes path[i], path[i+1] (plain pipe tiles in a straight line, in line with the
+      -- pipe before and after it; those may be underground ends, which connect straight on)
+      if since >= PUMP_EVERY and i <= #path - 2 and not path[i].ug and not path[i + 1].ug
+         and not pump_at[i - 1]
+         and dir_to(path[i - 1], path[i]) == dir_to(path[i], path[i + 1])
+         and dir_to(path[i], path[i + 1]) == dir_to(path[i + 1], path[i + 2]) then
+        pump_at[i] = dir_to(path[i], path[i + 1])
+        since = 0
+      end
+      if since > worst then worst = since end
+    end
+    if worst > PUMP_MAX then
+      if FDA_DEBUG then
+        local m = {}
+        for i = 1, #path do m[#m + 1] = path[i].ug and (path[i].ug == "input" and "[" or "]") or "-" end
+        print("PUMPLESS", worst, #path, path[1][1], path[1][2], path[#path][1], path[#path][2], table.concat(m))
+      end
+      self.notes[#self.notes + 1] = string.format("warning: %d tiles of pipe without a pump", worst)
+      fail("no room for the pumps a long pipe needs")
+    end
+  end
+  local skip = false
+  for i, t in ipairs(path) do
+    if skip then
+      skip = false
+      self.fnet[K(t[1], t[2])] = fluid
+    elseif pump_at[i] then
+      local o = path[i + 1]
+      local idx = self:add("pump", (t[1] + o[1]) / 2 + 0.5, (t[2] + o[2]) / 2 + 0.5, pump_at[i])
+      self.fnet[K(t[1], t[2])] = fluid
+      self:pole_near(self.ents[idx], 1)
+      skip = true
+    elseif t.ug == "input" then
+      local d = dir_to(t, path[i + 1])
+      self:add("pipe-to-ground", t[1] + 0.5, t[2] + 0.5, (d + 8) % 16)
+      local o = path[i + 1]
+      local axis = (o[1] ~= t[1]) and "h" or "v"
+      local sx = o[1] > t[1] and 1 or (o[1] < t[1] and -1 or 0)
+      local sy = o[2] > t[2] and 1 or (o[2] < t[2] and -1 or 0)
+      local x, y = t[1], t[2]
+      while true do
+        self.pug_axis[K(x, y)] = axis
+        if x == o[1] and y == o[2] then break end
+        x, y = x + sx, y + sy
+      end
+    elseif t.ug == "output" then
+      self:add("pipe-to-ground", t[1] + 0.5, t[2] + 0.5, dir_to(path[i - 1], t))
+    else
+      self:add("pipe", t[1] + 0.5, t[2] + 0.5)
+    end
+    self.fnet[K(t[1], t[2])] = fluid
+  end
+  -- a long pipe (oil from a far field) gets a power line beside it: the pumps on it and the
+  -- pumpjacks at its end need electricity (v0.6f: pumpjacks 400 tiles out had none, no crude came)
+  if #path > 40 then
+    local reach = ({["small-electric-pole"] = 7.5, ["medium-electric-pole"] = 9, substation = 18})[self.pole] or 7.5
+    local gap = reach - 1.5
+    local last
+    for i = #path, 1, -1 do
+      local t = path[i]
+      if not last or (t[1] - last[1]) ^ 2 + (t[2] - last[2]) ^ 2 > gap * gap then
+        for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}}) do
+          local x, y = t[1] + d[1], t[2] + d[2]
+          local k = K(x, y)
+          if (not last or (x - last[1]) ^ 2 + (y - last[2]) ^ 2 <= reach * reach)
+             and self:pole_ok(x + 0.5, y + 0.5) and not self.forbidden[k] and not self.fnet[k] then
+            self:add(self.pole, x + 0.5, y + 0.5)
+            last = {x, y}
+            break
+          end
+        end
+      end
+    end
+  end
+end
+
+function Plan:pipe_connect(from, goal, fluid, what)
+  if goal.reserved then for _, k in ipairs(goal.reserved) do self.forbidden[k] = nil end end
+  local opt = {pass = function(x, y) return self:fluid_ok(x, y, fluid) end, ug_max = 10, axis = self.pug_axis}
+  local far = math.abs(goal[1] - from[1]) + math.abs(goal[2] - from[2]) > 150
+  local path = (not far and self:route(from, {goal[1], goal[2]}, nil, true, nil, opt))
+             or self:route(from, {goal[1], goal[2]}, far and 400000 or nil, true, 70, opt)
+  if not path and FDA_DEBUG == "pipe" and far then
+    local big = self:route(from, {goal[1], goal[2]}, 3000000, true, 120, opt)
+    print("PIPEDIAG", from[1], from[2], goal[1], goal[2], "biglimit", big and #big or "nil")
+    if not big then
+      -- flood from the goal: how big is its region?
+      local seen, n, todo = {[K(goal[1], goal[2])] = true}, 1, {{goal[1], goal[2]}}
+      local minx, maxx, miny, maxy = goal[1], goal[1], goal[2], goal[2]
+      while #todo > 0 and n < 300000 do
+        local t = table.remove(todo, 1)
+        for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+          local x, y = t[1] + d[1], t[2] + d[2]
+          if not seen[K(x, y)] and self:fluid_ok(x, y, fluid) then
+            seen[K(x, y)] = true; n = n + 1; todo[#todo + 1] = {x, y}
+            minx, maxx, miny, maxy = math.min(minx, x), math.max(maxx, x), math.min(miny, y), math.max(maxy, y)
+          end
+        end
+      end
+      print("PIPEDIAG flood", n, minx, maxx, miny, maxy)
+      for y = goal[2] - 2, goal[2] + 3 do
+        local r = {}
+        for x = goal[1] - 12, goal[1] + 8 do
+          local f = self.fnet[K(x, y)]
+          r[#r + 1] = (x == goal[1] and y == goal[2]) and "@" or self:fluid_ok(x, y, fluid) and "o" or (f and f:sub(1, 1)) or (self.forbidden[K(x, y)] and "x") or (self.occ[K(x, y)] and "#") or "-"
+        end
+        print(table.concat(r))
+      end
+      local x, y = goal[1] + 2, goal[2] + 1
+      print("T", x, y, self:free_tile(x, y), tostring(self.sc.blocked[K(x, y)]), tostring(self.fnet[K(x, y)]))
+      for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do print(" nb", d[1], d[2], tostring(self.fnet[K(x + d[1], y + d[2])])) end
+      for _, st in ipairs({{goal[1] + 2, goal[2]}, {goal[1] + 3, goal[2]}, {goal[1] + 2, goal[2] - 3}, {goal[1] + 7, goal[2]}, {goal[1] + 8, goal[2]}, {goal[1] + 9, goal[2]}}) do
+        local r = self:route(st, {goal[1], goal[2]}, 200000, true, 30, opt)
+        print("SHORT", st[1], st[2], self:fluid_ok(st[1], st[2], fluid), r and #r or "nil")
+      end
+      for y = goal[2] - 4, goal[2] + 4 do
+        local r = {}
+        for x = goal[1] - 2, goal[1] + 10 do
+          local a = self.pug_axis[K(x, y)]
+          r[#r + 1] = a or (self:fluid_ok(x, y, fluid) and "o" or "-")
+        end
+        print("AX", table.concat(r))
+      end
+      print("reserved", goal.reserved and #goal.reserved, "forb", self.forbidden[K(goal[1] + 1, goal[2])], self.forbidden[K(goal[1], goal[2])])
+    end
+  end
+  if not path then fail("no pipe path for " .. what) end
+  self:lay_pipe(path, fluid)
+  return #path
+end
+
+-- a pole next to an entity (pumpjacks stand away from everything else)
+function Plan:pole_near(e, r)
+  for d = 1, 3 do
+    for ox = -r - d, r + d do
+      for _, oy in ipairs({-r - d, r + d}) do
+        for _, xy in ipairs({{e.x + ox, e.y + oy}, {e.x + oy, e.y + ox}}) do
+          local px, py = math.floor(xy[1]) + 0.5, math.floor(xy[2]) + 0.5
+          if self:pole_ok(px, py) and not self.forbidden[K(math.floor(px), math.floor(py))]
+             and not self.fnet[K(math.floor(px), math.floor(py))] then
+            self:add(self.pole, px, py)
+            return
+          end
+        end
+      end
+    end
+  end
+end
+
+-- pumpjacks on the oil wells nearest to `port` until they give `need` crude oil/s (10/s at 100 % yield)
+function Plan:oil_field(port, need)
+  local wells = {}
+  for _, w in ipairs(self.sc.wells) do
+    wells[#wells + 1] = {(w.x - port[1]) ^ 2 + (w.y - port[2]) ^ 2, w}
+  end
+  if #wells == 0 then fail("no crude oil within the scanned area") end
+  table.sort(wells, function(a, b) return a[1] < b[1] end)
+  local total, placed, tried_first = 0, 0, 0
+  local nblocked, npipe, lasterr = 0, 0, "-"
+  for i = 1, math.min(#wells, 40) do
+    if total >= need * 1.2 or placed >= 10 then break end
+    local w = wells[i][2]
+    if not self:free_rect(math.floor(w.x) - 1, math.floor(w.y) - 1, 3, 3) then nblocked = nblocked + 1 end
+    if self:free_rect(math.floor(w.x) - 1, math.floor(w.y) - 1, 3, 3) then
+      for _, d in ipairs({N, E, S, W}) do
+        local pp = PJ_POS[d]
+        local st = STEP[d]
+        local out = {math.floor(w.x + pp[1]) + st[1], math.floor(w.y + pp[2]) + st[2]}
+        local snap = self:snapshot()
+        local ok, err = pcall(function()
+          local idx = self:add("pumpjack", w.x, w.y, d)
+          self.fnet[K(out[1], out[2])] = nil
+          local goal = port
+          if placed > 0 then
+            -- join the crude network at the nearest free tile next to it
+            local best
+            for k, f in pairs(self.fnet) do
+              if f == "crude-oil" then
+                local x, y = math.floor(k / 2000003) - 1000000, (k % 2000003) - 1000000
+                for _, dd in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+                  local nx, ny = x + dd[1], y + dd[2]
+                  if self:fluid_ok(nx, ny, "crude-oil") then
+                    local dist = math.abs(nx - out[1]) + math.abs(ny - out[2])
+                    if not best or dist < best[1] then best = {dist, nx, ny} end
+                  end
+                end
+              end
+            end
+            if not best then fail("crude network closed") end
+            goal = {best[2], best[3]}
+          end
+          self:pipe_connect(out, goal, "crude-oil", "crude oil")
+          self:pole_near(self.ents[idx], 1.5)
+        end)
+        if ok then
+          placed = placed + 1
+          total = total + well_rate(w.amount)
+          break
+        end
+        self:restore(snap)
+        if type(err) ~= "table" or not err.fda then error(err) end
+        npipe, lasterr = npipe + 1, err.msg
+        -- the first (long) pipe hardly depends on the pumpjack's direction: next well instead
+        if placed == 0 and math.sqrt(wells[i][1]) > 100 then break end
+      end
+      if placed == 0 then
+        -- the first pipe is the long one; if two wells cannot reach the refineries, none will
+        tried_first = tried_first + 1
+        if tried_first >= 2 then break end
+      end
+    end
+  end
+  if placed == 0 then
+    fail(string.format("no pumpjack could be connected to the refineries (%d wells, %d blocked, %d pipe failures: %s; port %d,%d)",
+                       #wells, nblocked, npipe, lasterr, port[1], port[2]))
+  end
+  self.notes[#self.notes + 1] = string.format("oil: %d pumpjacks, about %.0f crude oil/s (need %.0f)", placed, total, need)
+end
+
+-- offshore pumps on the shore nearest to `near` (the game checks each placement)
+function Plan:pump_sites(near, max_d)
+  local sc = self.sc
+  if not sc.can_place then fail("cannot check offshore pump placement") end
+  local cands, seen = {}, {}
+  for _, w in ipairs(sc.water) do
+    local dd = (w[1] - near[1]) ^ 2 + (w[2] - near[2]) ^ 2
+    if dd < max_d * max_d then
+      for _, st in pairs(STEP) do
+        local x, y = w[1] + st[1], w[2] + st[2]
+        local k = K(x, y)
+        if not seen[k] and not sc.blocked[k] then
+          seen[k] = true
+          cands[#cands + 1] = {dd, x, y}
+        end
+      end
+    end
+  end
+  table.sort(cands, function(p, q)
+    if p[1] ~= q[1] then return p[1] < q[1] end
+    if p[2] ~= q[2] then return p[2] < q[2] end
+    return p[3] < q[3]
+  end)
+  return cands
+end
+
+function Plan:water_source(port)
+  local tried, fails = 0, 0
+  for _, c in ipairs(self:pump_sites(port, 350)) do
+    if tried >= 12 then break end
+    for _, dir in ipairs({N, E, S, W}) do
+      local px, py = c[2] + 0.5, c[3] + 0.5
+      if self:free_tile(c[2], c[3]) and self.sc.can_place("offshore-pump", px, py, dir) then
+        local out = M.pump_output(px, py, dir)
+        if self:fluid_ok(out[1], out[2], "water") then
+          tried = tried + 1
+          local snap = self:snapshot()
+          local ok, err = pcall(function()
+            self:add("offshore-pump", px, py, dir)
+            self:pipe_connect(out, port, "water", "water")
+          end)
+          if ok then
+            self.notes[#self.notes + 1] = string.format("water: offshore pump at (%d,%d)", c[2], c[3])
+            return
+          end
+          self:restore(snap)
+          fails = fails + 1
+          if FDA_DEBUG == "water" and fails == 1 then
+            print("WATER FAIL", out[1], out[2], "->", port[1], port[2], "startok", self:fluid_ok(out[1], out[2], "water"))
+            self:add("offshore-pump", px, py, dir)
+            if port.reserved then for _, k in ipairs(port.reserved) do self.forbidden[k] = nil end end
+            local seen, todo = {[K(out[1], out[2])] = true}, {out}
+            while #todo > 0 do
+              local t = table.remove(todo)
+              for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+                local x, y = t[1] + d[1], t[2] + d[2]
+                if not seen[K(x, y)] and math.abs(x - port[1]) < 40 and math.abs(y - port[2]) < 40 and self:fluid_ok(x, y, "water") then
+                  seen[K(x, y)] = true; todo[#todo + 1] = {x, y}
+                end
+              end
+            end
+            for y = port[2] - 14, out[2] + 2 do
+              local r = {}
+              for x = port[1] - 25, port[1] + 15 do
+                local k = K(x, y)
+                local c = seen[k] and "o" or (self.occ[k] and (self.ents[self.occ[k]].name == "pipe" and "p" or "#")) or (self.forbidden[k] and "x") or (self.fnet[k] and "f") or (self.sc.blocked[k] and "~") or "-"
+                if x == port[1] and y == port[2] then c = "@" end
+                r[#r + 1] = c
+              end
+              print(table.concat(r))
+            end
+            for _, xy in ipairs({{0, 0}, {1, 0}, {2, 0}, {1, -1}, {1, 1}, {0, -1}, {0, 1}}) do
+              local k = K(port[1] + xy[1], port[2] + xy[2])
+              print("N", xy[1], xy[2], tostring(self.fnet[k]), self.occ[k] and self.ents[self.occ[k]].name, self.forbidden[k])
+            end
+            self:restore(snap)
+            self:dump(port[1], port[2], 25, 12, {{port[1], port[2], "@"}})
+            for y = port[2] - 3, port[2] + 3 do
+              local r = {}
+              for x = port[1] - 6, port[1] + 6 do
+                local f = self.fnet[K(x, y)]
+                r[#r + 1] = self:fluid_ok(x, y, "water") and "o" or (f and f:sub(1, 1) or "-")
+              end
+              print(table.concat(r))
+            end
+          end
+          if fails >= 4 then fail("no pipe path from the shore to the chemical plants") end
+          if type(err) ~= "table" or not err.fda then error(err) end
+        end
+      end
+    end
+  end
+  fail("no water for the chemical plants within 350 tiles")
+end
+
 function M.plan_graph(sc, graph, kit)
-  local last_err = "unknown"
+  local last_err, errs = "unknown", {}
   local final = graph.nodes.final
   local c0 = {sc.center.x, sc.center.y}
   local probe = new_plan(sc)
-  local finals = probe:rect_sites(c0, final.w + 4, final.h + 4, 60, 2, 4)
+  local finals = probe:rect_sites(c0, final.w + 4, final.h + 4, 60, 2, 4, true)
   for fi = 1, math.min(#finals, 12) do
     local p = new_plan(sc)
     p.pole = kit.pole
     p.tunnel = kit.ug and true or false
+    p.pumps = kit.pump
     local ok, err = pcall(function()
       local placed = {}          -- node id -> {ports, out}
       local fx, fy = finals[fi][2] + 2, finals[fi][3] + 2
@@ -1521,7 +2006,13 @@ function M.plan_graph(sc, graph, kit)
         else
           local node = graph.nodes[edge.from]
           local done, last = false, "?"
-          if node.smelter then
+          if placed[edge.from] then
+            -- a node with several outputs (the oil block) is placed once; later edges use its other outputs
+            local src = placed[edge.from].outs and placed[edge.from].outs[edge.out]
+            if not src then fail(edge.from .. ": no output for " .. tostring(edge.out)) end
+            p:connect(src, port, (edge.out or edge.from) .. " to " .. edge.to)
+            done = true
+          elseif node.smelter then
             local snap = p:snapshot()
             local okS, eS = pcall(function()
               local sm = p:place_smelter(node, {port[1] - 8, port[2] - 8}, kit, port, node.output .. " to " .. edge.to)
@@ -1534,14 +2025,15 @@ function M.plan_graph(sc, graph, kit)
               last = eS.msg
             end
           else
-            local sites = p:rect_sites({port[1] - node.w - 4, port[2] - 2}, node.w + 4, node.h + 4, 40, 3, 2)
+            local sites = p:rect_sites({port[1] - node.w - 4, port[2] - 2}, node.w + 4, node.h + 4, 40, 3, 2, true)
             for si = 1, math.min(#sites, 15) do
               local snap = p:snapshot()
               local okB, eB = pcall(function()
                 local bx, by = sites[si][2] + 2, sites[si][3] + 2
-                local ports_b, out = p:place_gblock(node, bx, by)
+                local ports_b, out, outs = p:place_gblock(node, bx, by)
+                if outs then out = outs[edge.out] end
                 p:connect(out, port, edge.from .. " to " .. edge.to)
-                placed[edge.from] = {ports = ports_b}
+                placed[edge.from] = {ports = ports_b, outs = outs}
                 p.notes[#p.notes + 1] = string.format("%s block (%d machines) at (%d,%d)", node.product, node.machines, bx, by)
               end)
               if okB then done = true break end
@@ -1553,6 +2045,29 @@ function M.plan_graph(sc, graph, kit)
           if not done then fail(edge.from .. ": " .. last) end
         end
       end
+      -- fluids first (pipes are the hardest to fit), then belts
+      local belts_raw = {}
+      -- water first (a short pipe next to the block), then crude; if that fails the other order
+      local function fluids(order)
+        for _, item in ipairs(order) do
+          for _, r in ipairs(raws) do
+            if r[1].item == item then
+              if item == "water" then p:water_source(r[2]) else p:oil_field(r[2], r[1].rate) end
+            end
+          end
+        end
+      end
+      local fsnap = p:snapshot()
+      local okF, eF = pcall(fluids, {"water", "crude-oil"})
+      if not okF then
+        if type(eF) ~= "table" or not eF.fda then error(eF) end
+        p:restore(fsnap)
+        fluids({"crude-oil", "water"})
+      end
+      for _, r in ipairs(raws) do
+        if r[1].item ~= "water" and r[1].item ~= "crude-oil" then belts_raw[#belts_raw + 1] = r end
+      end
+      raws = belts_raw
       -- raw materials: one shared column per item when splitters are available
       local groups, order = {}, {}
       for _, r in ipairs(raws) do
@@ -1583,9 +2098,13 @@ function M.plan_graph(sc, graph, kit)
       p.kit = kit
     end)
     if ok then return p end
-    if type(err) == "table" and err.fda then last_err = err.msg else error(err) end
+    if type(err) == "table" and err.fda then
+      last_err = err.msg
+      errs[#errs + 1] = string.format("site %d (%d,%d): %s", fi, finals[fi][2], finals[fi][3], err.msg)
+      if FDA_DEBUG then print("SITEFAIL", errs[#errs]) end
+    else error(err) end
   end
-  return nil, last_err
+  return nil, last_err .. (#errs > 1 and (" | " .. table.concat(errs, " | ")) or "")
 end
 
 function M.plan_circuit_factory(sc, opts) return M.plan_factory(sc, "electronic-circuit", opts) end

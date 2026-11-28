@@ -61,6 +61,7 @@ foreach ($line in $runs) {
   Start-Process -FilePath $exe -ArgumentList @("--config", "`"$cfg`"", "--mod-directory", "`"$mods`"", "--benchmark", "`"$save`"", "--benchmark-ticks", "$ticks", "--disable-audio") -Wait -NoNewWindow
   Copy-Item -Force $st (Join-Path $out "fda-modtest.txt") -ErrorAction SilentlyContinue
   Copy-Item -Force (Join-Path $wd "factorio-current.log") (Join-Path $out "run.log")
+  $sc = Join-Path $so "fda-scan.txt"; if (Test-Path $sc) { Move-Item -Force $sc (Join-Path $out "fda-scan.txt") }
 }
 Write-Host "All done. Results in $res"
 '''
@@ -83,6 +84,10 @@ def main():
     for m in ("factorio-design-ai", "fda-modtest"):
         shutil.copytree(ROOT / "mod" / m, out / "mods" / m)
     seeds = [int(s) for s in a.seeds] + [secrets.randbelow(2**32 - 1) for _ in range(a.random)]
+    for r in a.runs:   # every seed named in a run needs its map-gen file
+        tok = r.replace(",", " ").split()[0]
+        if tok.isdigit() and int(tok) not in seeds:
+            seeds.append(int(tok))
     (out / "seeds.txt").write_text("\n".join(map(str, seeds)) + "\n")
     products = a.products
     if a.runs:

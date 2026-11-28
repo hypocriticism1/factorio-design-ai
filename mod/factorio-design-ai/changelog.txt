@@ -1,4 +1,22 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.0
+Date: 2026-11-28
+  Features:
+    - Chemical science pack (15/min, mid game and later): engines, advanced circuits, electronic
+      circuits, copper cable, gears, pipes, steel and an oil block, joined by belts.
+    - Oil block: two refineries (basic oil processing), a plastic plant and a sulfur plant, with an
+      offshore pump for water and a coal belt. Plastic bar is also a product of its own (45/min).
+    - Oil fields: pumpjacks on the nearest wells of the generated map (up to 1000 tiles away) until
+      they give enough crude oil, joined by one crude oil pipeline.
+    - Long pipelines get a pump every 150 tiles and a power line beside them.
+  Changes:
+    - Belt and pipe routing: long routes use a weighted search (several times faster); pipes may
+      pass under another pipe to reach a port.
+    - Factory blocks are kept off ore patches when another site is free.
+    - Coal and ore sites are looked for evenly around where they are needed (a coal field 260 tiles
+      east of the factory was missed before).
+    - Fluid ports keep other fluids one tile away from their approach.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.0
 Date: 2026-11-28
   Features:

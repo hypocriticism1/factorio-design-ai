@@ -72,6 +72,109 @@ def row_block(recipe: str, n: int, in1: list[str], in2: str | None = None, final
     return blk
 
 
+# fluid connection points (Factorio 2.x data.raw, entity facing north): position relative to the
+# centre, connection direction. Rotated with the entity.
+FLUID_CONN = {
+    "oil-refinery": [((-1, 2), S), ((1, 2), S), ((-2, -2), N), ((0, -2), N), ((2, -2), N)],
+    "chemical-plant": [((-1, -1), N), ((1, -1), N), ((-1, 1), S), ((1, 1), S)],
+}
+
+
+def _rot(p, d):
+    x, y = p
+    return {N: (x, y), E: (-y, x), S: (-x, -y), W: (y, -x)}[d]
+
+
+def conn_tiles(name, cx, cy, d):
+    """target tiles (where a pipe connects) of every fluid box, in fluid_boxes order"""
+    out = []
+    for (px, py), cd in FLUID_CONN[name]:
+        rx, ry = _rot((px, py), d)
+        dd = (cd + d) % 16
+        st = {N: (0, -1), E: (1, 0), S: (0, 1), W: (-1, 0)}[dd]
+        out.append((math.floor(cx + rx) + st[0], math.floor(cy + ry) + st[1]))
+    return out
+
+
+def oil_block(final: bool = False) -> dict:
+    """Basic oil processing: crude oil (pipe port) -> 2 oil refineries -> petroleum gas -> a plastic
+    chemical plant (+ coal on a belt) and a sulfur chemical plant (+ water, pipe port).
+    Refineries face north (crude in at their bottom-right box, petroleum out at top-left), chemical plants
+    face south (inputs at their bottom). Every pipe network touches only its own fluid's connections.
+    Products leave through long-handed inserters: plastic west, sulfur east (or into chests)."""
+    ents, fl = [], {}
+
+    def add(name, x, y, d=0, recipe=None):
+        ents.append({"name": name, "x": x, "y": y, "dir": d, "recipe": recipe})
+
+    def pipe(x, y, fluid):
+        add("pipe", x + 0.5, y + 0.5)
+        fl[(x, y)] = fluid
+
+    # pre-shift coordinates; shifted by (+1, +5) at the end so the footprint starts at (0, 0)
+    add("oil-refinery", 2.5, 7.5, N, "basic-oil-processing")
+    add("oil-refinery", 8.5, 7.5, N, "basic-oil-processing")
+    add("chemical-plant", 2.5, -0.5, S, "plastic-bar")
+    add("chemical-plant", 8.5, -0.5, S, "sulfur")
+    r1, r2 = conn_tiles("oil-refinery", 2.5, 7.5, N), conn_tiles("oil-refinery", 8.5, 7.5, N)
+    pl, su = conn_tiles("chemical-plant", 2.5, -0.5, S), conn_tiles("chemical-plant", 8.5, -0.5, S)
+    assert r1[1] == (3, 10) and r2[1] == (9, 10) and r1[2] == (0, 4) and r2[2] == (6, 4), (r1, r2)
+    assert set(pl[:2]) == {(1, 1), (3, 1)} and su[0] == (9, 1) and su[1] == (7, 1), (pl, su)
+    for t in [(3, 10), (3, 11), (9, 10)] + [(x, 11) for x in range(4, 11)]:
+        pipe(*t, "crude-oil")
+    # petroleum: every refinery output is joined (v0.6b: with only the top-left output piped the
+    # refineries stopped at "output full" - basic oil processing does not use that box)
+    for t in [(0, 4), (2, 4), (4, 4), (6, 4), (8, 4), (10, 4), (2, 2), (1, 1), (2, 1), (3, 1), (7, 2), (7, 1)] \
+            + [(x, 3) for x in range(0, 11)]:
+        pipe(*t, "petroleum-gas")
+    for t in [(9, 1), (10, 1)]:
+        pipe(*t, "water")
+    # items
+    add(FI, 2.5, -2.5, N)                       # coal (y=-4) -> plastic plant
+    add(LI, 1.5, -2.5, S)                       # plastic -> y=-5
+    add(LI, 3.5, -2.5, S)
+    add(LI, 8.5, -2.5, S)                       # sulfur -> y=-5
+    for x in range(0, 4):
+        add(BELT, x + 0.5, -3.5, E)             # coal belt
+    if final:
+        for x in (1, 3, 8):
+            add(CHEST, x + 0.5, -4.5)
+    else:
+        for x in range(0, 4):
+            add(BELT, x + 0.5, -4.5, W)         # plastic leaves west
+        for x in range(7, 11):
+            add(BELT, x + 0.5, -4.5, E)         # sulfur leaves east
+    # every fluid-box target that is not used is marked so routed pipes keep away from it
+    blocked_conn = [t for t in r1 + r2 + pl + su if t not in fl]
+    dx, dy = 1, 5
+    for e in ents:
+        e["x"] += dx
+        e["y"] += dy
+    inputs = [{"name": "coal", "item": "coal", "x": -1 + dx, "y": -4 + dy, "dir": E},
+              # fluid ports: "dir" only says where the pipe comes from (east), so the approach stays reserved
+              {"name": "crude", "item": "crude-oil", "x": 11 + dx, "y": 11 + dy, "dir": W, "fluid": True},
+              {"name": "water", "item": "water", "x": 11 + dx, "y": 1 + dy, "dir": W, "fluid": True}]
+    blk = {"product": "plastic-bar" if final else "oil", "tier": "mid", "w": 13, "h": 17, "entities": ents,
+           "inputs": inputs, "forbidden": [(4 + dx, -4 + dy)], "machines": 4,
+           "fluids": {f"{x + dx},{y + dy}": f for (x, y), f in fl.items()},
+           "fluid_targets": [[x + dx, y + dy] for x, y in blocked_conn],
+           "outputs": None if final else {"plastic-bar": {"x": -1 + dx, "y": -5 + dy, "dir": W},
+                                          "sulfur": {"x": 11 + dx, "y": -5 + dy, "dir": E}},
+           "output": None}
+    blk = _autopole(blk, POLE)
+    for p in blk["inputs"]:
+        p["ore"] = p["item"]
+    return blk
+
+
+def oil_test() -> dict:
+    """v0.6 step 1: the oil block alone, plastic and sulfur into chests (checks the fluid geometry)."""
+    return {"product": "plastic-bar", "tier": "mid", "rate_per_min": 45, "nodes": {"final": oil_block(final=True)},
+            "edges": [{"to": "final", "port": "coal", "from": "raw", "item": "coal", "rate": 0.375},
+                      {"to": "final", "port": "crude", "from": "raw", "item": "crude-oil", "rate": 21},
+                      {"to": "final", "port": "water", "from": "raw", "item": "water", "rate": 2}]}
+
+
 def military(tier: str = "mid") -> dict:
     """Military science pack, 18/min (mid tier; measured 17.6 to 18.4 on 5 maps in v0.4d). Crafting times at assembling machine 2 (speed 0.75):
     military 13.3 s / 2 packs, piercing rounds 8 s, grenade 10.7 s, firearm magazine 1.3 s, wall 0.67 s."""
@@ -103,7 +206,50 @@ def military(tier: str = "mid") -> dict:
     return {"product": "military-science-pack", "tier": tier, "rate_per_min": 18, "nodes": nodes, "edges": edges}
 
 
-GRAPHS = {"mid": {"military-science-pack": military("mid")}}
+def chemical(tier: str = "mid") -> dict:
+    """Chemical science pack, 15/min (mid tier, assembling machine 2 at speed 0.75):
+    final 4 machines (32 s / 2 packs), engines 4 (13.3 s), advanced circuits 4 (8 s), circuits 2,
+    copper cable 2 + 2 (a long-handed inserter moves ~1.2 items/s, so cable needs two machines per
+    block), gears 1, pipes 1, steel furnaces, and the oil block (plastic, sulfur)."""
+    nodes = {
+        "final": row_block("chemical-science-pack", 4, ["engine-unit", "advanced-circuit"], "sulfur",
+                           final=True, tier=tier),
+        "engines": row_block("engine-unit", 4, ["steel-plate", "pipe"], "iron-gear-wheel", tier=tier),
+        "advanced": row_block("advanced-circuit", 4, ["electronic-circuit", "plastic-bar"], "copper-cable", tier=tier),
+        "oil": oil_block(final=False),
+        "circuits": row_block("electronic-circuit", 2, ["iron-plate"], "copper-cable", tier=tier),
+        "cable_adv": row_block("copper-cable", 2, ["copper-plate"], tier=tier),
+        "cable_circ": row_block("copper-cable", 3, ["copper-plate"], tier=tier),
+        "gears": row_block("iron-gear-wheel", 1, ["iron-plate"], tier=tier),
+        "pipes": row_block("pipe", 1, ["iron-plate"], tier=tier),
+        "steel": {"smelter": True, "input": "iron-plate", "output": "steel-plate", "rate": 0.25},
+    }
+    edges = [
+        {"to": "final", "port": "in1a", "from": "engines"},
+        {"to": "final", "port": "in1b", "from": "advanced"},
+        {"to": "final", "port": "in2", "from": "oil", "out": "sulfur"},
+        {"to": "advanced", "port": "in1a", "from": "circuits"},
+        {"to": "advanced", "port": "in1b", "from": "oil", "out": "plastic-bar"},
+        {"to": "advanced", "port": "in2", "from": "cable_adv"},
+        {"to": "engines", "port": "in1a", "from": "steel"},
+        {"to": "engines", "port": "in1b", "from": "pipes"},
+        {"to": "engines", "port": "in2", "from": "gears"},
+        {"to": "circuits", "port": "in2", "from": "cable_circ"},
+        {"to": "oil", "port": "crude", "from": "raw", "item": "crude-oil", "rate": 21},
+        {"to": "oil", "port": "water", "from": "raw", "item": "water", "rate": 2},
+        {"to": "oil", "port": "coal", "from": "raw", "item": "coal", "rate": 0.375},
+        {"to": "circuits", "port": "in1", "from": "raw", "item": "iron-plate", "rate": 0.75},
+        {"to": "cable_adv", "port": "in1", "from": "raw", "item": "copper-plate", "rate": 0.75},
+        {"to": "cable_circ", "port": "in1", "from": "raw", "item": "copper-plate", "rate": 1.125},
+        {"to": "gears", "port": "in1", "from": "raw", "item": "iron-plate", "rate": 0.5},
+        {"to": "pipes", "port": "in1", "from": "raw", "item": "iron-plate", "rate": 0.5},
+        {"to": "steel", "port": "in", "from": "raw", "item": "iron-plate", "rate": 1.25},
+    ]
+    return {"product": "chemical-science-pack", "tier": tier, "rate_per_min": 15, "nodes": nodes, "edges": edges}
+
+
+GRAPHS = {"mid": {"military-science-pack": military("mid"), "plastic-bar": oil_test(),
+                  "chemical-science-pack": chemical("mid")}}
 
 
 def to_lua() -> str:

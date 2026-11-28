@@ -14,13 +14,16 @@ local TECHS = {
   mid = {"steam-power", "electronics", "automation-science-pack", "automation", "electric-mining-drill",
          "logistic-science-pack", "logistics", "automation-2", "fast-inserter", "steel-processing",
          "electric-energy-distribution-1", "advanced-material-processing",
-         "military", "military-2", "stone-wall", "military-science-pack"},
+         "military", "military-2", "stone-wall", "military-science-pack",
+         "oil-processing", "plastics", "sulfur-processing", "fluid-handling",
+         "advanced-circuit", "engine", "chemical-science-pack"},
 }
 local STAT_EVERY = 3600
 local ITEMS = {"iron-ore", "copper-ore", "iron-plate", "copper-plate", "copper-cable", "electronic-circuit",
                "iron-gear-wheel", "transport-belt", "inserter", "automation-science-pack", "logistic-science-pack", "coal",
                "military-science-pack", "piercing-rounds-magazine", "grenade", "stone-wall", "steel-plate",
-               "stone-brick", "firearm-magazine", "stone"}
+               "stone-brick", "firearm-magazine", "stone", "plastic-bar", "sulfur",
+               "pipe", "engine-unit", "advanced-circuit", "chemical-science-pack"}
 local F = "fda-modtest.txt"
 
 local function out(t, append) helpers.write_file(F, t, append) end
@@ -49,7 +52,54 @@ local function run()
                     k.kit.furnace, k.kit.ins, k.kit.pole, k.kit.power, tostring(k.kit.coal_feed), tostring(k.kit.ug),
                     table.concat(k.missing, ",")), true)
   local prof = helpers.create_profiler()
-  local plan = remote.call("factorio-design-ai", "plan", s.index, {x = 0, y = 0}, 128, {power = POWER}, PRODUCT)
+  -- oil is rarely near the start: make sure the map out to the nearest oil well exists (the planner
+  -- pipes the crude oil to a factory at the start).
+  local center, radius = {x = 0, y = 0}, 128
+  local oil_dist = 0
+  if PRODUCT == "plastic-bar" or PRODUCT == "chemical-science-pack" then
+    for _, r in ipairs({256, 512, 800}) do
+      s.request_to_generate_chunks({0, 0}, math.ceil(r / 32))
+      s.force_generate_chunk_requests()
+      local best
+      for _, w in pairs(s.find_entities_filtered{name = "crude-oil", area = {{-r, -r}, {r, r}}}) do
+        local d = w.position.x ^ 2 + w.position.y ^ 2
+        if not best or d < best[1] then best = {d, w.position} end
+      end
+      if best then
+        -- the factory stays at the start (ores); the planner pipes the crude oil in from the well
+        oil_dist = math.floor(math.sqrt(best[1]))
+        out(string.format("OIL\tnearest well at (%d,%d), %d tiles\n", best[2].x, best[2].y, oil_dist), true)
+        -- a player who found one well has seen the land around it: other wells of the field too
+        local r2 = oil_dist + 150
+        if r2 > r then
+          s.request_to_generate_chunks({0, 0}, math.ceil(r2 / 32))
+          s.force_generate_chunk_requests()
+        end
+        break
+      end
+    end
+  end
+  if PRODUCT == "chemical-science-pack" or PRODUCT == "plastic-bar" then
+    -- record the map for offline planner tests (same format as fda-sim's fda-scan.txt)
+    local r = math.max(radius + 100, oil_dist + 150)
+    s.request_to_generate_chunks({center.x, center.y}, math.ceil(r / 32) + 1)
+    s.force_generate_chunk_requests()
+    local area = {{center.x - r, center.y - r}, {center.x + r, center.y + r}}
+    local lines = {string.format("S\t%d\t%d\t%d\t%d", s.map_gen_settings.seed, r, center.x, center.y)}
+    for _, e in pairs(s.find_entities_filtered{area = area, type = "resource"}) do
+      lines[#lines + 1] = string.format("R\t%s\t%.1f\t%.1f\t%d", e.name, e.position.x, e.position.y, e.amount)
+    end
+    for _, t in pairs(s.find_tiles_filtered{area = area, name = {"water", "deepwater", "water-green", "deepwater-green",
+                                                                    "water-shallow", "water-mud"}}) do
+      lines[#lines + 1] = string.format("W\t%d\t%d", t.position.x, t.position.y)
+    end
+    for _, c in pairs(s.find_entities_filtered{area = area, type = "cliff"}) do
+      local b = c.bounding_box
+      lines[#lines + 1] = string.format("C\t%.1f\t%.1f\t%.1f\t%.1f", b.left_top.x, b.left_top.y, b.right_bottom.x, b.right_bottom.y)
+    end
+    helpers.write_file("fda-scan.txt", table.concat(lines, "\n") .. "\n")
+  end
+  local plan = remote.call("factorio-design-ai", "plan", s.index, center, radius, {power = POWER}, PRODUCT)
   prof.stop()
   out({"", "PLANTIME\t", prof, "\n"}, true)
   if plan.error then

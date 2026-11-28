@@ -20,16 +20,29 @@ WATERSET = {}
 for _, t in ipairs(water) do WATERSET[t.position.x .. "," .. t.position.y] = true end
 defines = {build_check_type = {manual = 0}}
 for _, t in ipairs(water) do t.name = "water" end
+local function inarea(pos, a)
+  if not a then return true end
+  return pos.x >= a[1][1] and pos.x <= a[2][1] and pos.y >= a[1][2] and pos.y <= a[2][2]
+end
+local function filt(list, a, name)
+  local out = {}
+  for _, e in ipairs(list) do
+    local pos = e.position or {x = e.bounding_box.left_top.x, y = e.bounding_box.left_top.y}
+    if (not name or e.name == name) and inarea(pos, a) then out[#out + 1] = e end
+  end
+  return out
+end
 local surface = {
   find_entities_filtered = function(q)
-    if q.type == "resource" then return res end
-    if q.type == "cliff" then return cliffs end
+    if q.name == "crude-oil" then return filt(res, q.area, "crude-oil") end
+    if q.type == "resource" then return filt(res, q.area) end
+    if q.type == "cliff" then return filt(cliffs, q.area) end
     local all = {}
-    for _, e in ipairs(res) do all[#all + 1] = e end
-    for _, e in ipairs(cliffs) do all[#all + 1] = e end
+    for _, e in ipairs(filt(res, q.area)) do all[#all + 1] = e end
+    for _, e in ipairs(filt(cliffs, q.area)) do all[#all + 1] = e end
     return all
   end,
-  find_tiles_filtered = function() return water end,
+  find_tiles_filtered = function(q) return filt(water, q.area) end,
   -- stub for the game's placement rule: a pump facing dir needs water in that direction
   can_place_entity = function(q)
     if q.name ~= "offshore-pump" then return true end
@@ -38,15 +51,34 @@ local surface = {
     return WATERSET[wx .. "," .. wy] == true
   end,
 }
+RSTAT = os.getenv("FDA_RSTAT") and {n = 0, seen = 0, fail = 0, fseen = 0}
 local planner = require("scripts.planner")
 local t0 = os.clock()
-local sc = planner.scan(surface, {x = 0, y = 0}, 224)
+local cx, cy, rad = 0, 0, 224
+for line in io.lines(arg[2]) do
+  local a, b, r = line:match("^S\t%d+\t(%d+)\t(-?%d+)\t(-?%d+)")
+  if a then cx, cy, rad = tonumber(b), tonumber(r), tonumber(a) - 100 end
+  break
+end
+if os.getenv("FDA_CENTER") then
+  local a, b, r = os.getenv("FDA_CENTER"):match("(-?%d+),(-?%d+),(%d+)")
+  cx, cy, rad = tonumber(a), tonumber(b), tonumber(r)
+end
+if os.getenv("FDA_PROF") then
+  PROF = {}
+  debug.sethook(function()
+    local info = debug.getinfo(2, "Sl")
+    if info then local k = info.short_src:match("[^/]*$") .. ":" .. (info.currentline or 0); PROF[k] = (PROF[k] or 0) + 1 end
+  end, "", 1000)
+end
+local sc = planner.scan(surface, {x = cx, y = cy}, rad)
+if os.getenv("FDA_OIL") then print("scan_oil", planner.scan_oil(sc, surface, 1000, tonumber(os.getenv("FDA_OIL")) or 21)) end
 local KITS = {
   ["mid-solar-legacy"] = nil,   -- the verified v0.2 kit (no underground belts)
   ["mid-solar"] = {tier = "mid", furnace = "electric-furnace", pole = "medium-electric-pole", ins = "fast-inserter",
-                   power = "solar", ug = true, split = true},
-  ["early-steam"] = {tier = "early", furnace = "stone-furnace", pole = "small-electric-pole", ins = "inserter", power = "steam", ug = true, split = true},
-  ["mid-steel-steam"] = {tier = "mid", furnace = "steel-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", coal_feed = "long", ug = true, split = true},
+                   power = "solar", ug = true, split = true, pump = true},
+  ["early-steam"] = {tier = "early", furnace = "stone-furnace", pole = "small-electric-pole", ins = "inserter", power = "steam", ug = true, split = true, pump = true},
+  ["mid-steel-steam"] = {tier = "mid", furnace = "steel-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", coal_feed = "long", ug = true, split = true, pump = true},
 }
 local kit = KITS[arg[5] or "mid-solar-legacy"]
 local p, err
@@ -54,6 +86,14 @@ local g = planner.graph(arg[4], (kit or planner.DEFAULT_KIT).tier)
 if g then p, err = planner.plan_graph(sc, g, kit or planner.DEFAULT_KIT)
 else p, err = planner.plan_factory(sc, arg[4] or "electronic-circuit", {kit = kit}) end
 if not p then print("FAIL", err) os.exit(1) end
+if RSTAT then print("RSTAT", RSTAT.n, RSTAT.seen, RSTAT.fail, RSTAT.fseen) end
+if PROF then
+  debug.sethook()
+  local arr = {}
+  for k, v in pairs(PROF) do arr[#arr + 1] = {k, v} end
+  table.sort(arr, function(a, b) return a[2] > b[2] end)
+  for i = 1, math.min(25, #arr) do print("PROF", arr[i][1], arr[i][2]) end
+end
 print(string.format("entities=%d wires=%d time=%.2fs", #p.ents, #p.wire_list, os.clock() - t0))
 for _, n in ipairs(p.notes) do print("  " .. n) end
 local f = io.open(arg[3], "w")

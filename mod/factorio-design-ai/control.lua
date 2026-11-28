@@ -5,7 +5,8 @@ local planner = require("scripts.planner")
 local applier = require("scripts.apply")
 
 local DEFAULT_RADIUS = 128
-local PRODUCTS = {"electronic-circuit", "automation-science-pack", "logistic-science-pack", "military-science-pack"}
+local PRODUCTS = {"electronic-circuit", "automation-science-pack", "logistic-science-pack", "military-science-pack",
+                  "chemical-science-pack", "plastic-bar"}
 local COLORS = {
   ["transport-belt"] = {0.9, 0.75, 0.1}, ["electric-mining-drill"] = {0.2, 0.6, 1.0},
   ["electric-furnace"] = {1.0, 0.4, 0.2}, ["assembling-machine-2"] = {0.3, 0.9, 0.3},
@@ -14,7 +15,8 @@ local COLORS = {
   ["iron-chest"] = {0.7, 0.5, 0.3}, ["assembling-machine-1"] = {0.3, 0.9, 0.3}, ["inserter"] = {0.6, 0.6, 1.0},
   ["small-electric-pole"] = {0.8, 0.8, 0.8}, ["stone-furnace"] = {1.0, 0.4, 0.2}, ["steel-furnace"] = {1.0, 0.4, 0.2},
   ["boiler"] = {1, 1, 1}, ["steam-engine"] = {0.7, 0.7, 0.8}, ["offshore-pump"] = {0, 1, 1}, ["pipe"] = {0, 0.7, 0.7},
-  ["burner-inserter"] = {1, 0.3, 0.3}, ["underground-belt"] = {0.6, 0.45, 0.05}, ["long-handed-inserter"] = {0.9, 0.3, 0.3}, splitter = {0.9, 0.8, 0.1},
+  ["burner-inserter"] = {1, 0.3, 0.3}, pumpjack = {0.4, 0.3, 0.6}, ["oil-refinery"] = {0.5, 0.5, 0.6},
+  ["chemical-plant"] = {0.4, 0.6, 0.6}, ["pipe-to-ground"] = {0, 0.7, 0.7}, pump = {0, 0.5, 0.9}, ["underground-belt"] = {0.6, 0.45, 0.05}, ["long-handed-inserter"] = {0.9, 0.3, 0.3}, splitter = {0.9, 0.8, 0.1},
 }
 local POWERS = {"steam", "solar", "none"}
 
@@ -58,6 +60,7 @@ local function make_kit(force, power)
   kit.ins = en("fast-inserter") and "fast-inserter" or "inserter"
   kit.ug = en("underground-belt") or nil       -- belts may cross belts underground
   kit.split = en("splitter") or nil            -- one ore column may feed several blocks
+  kit.pump = en("pump") or nil                 -- pumps split long pipelines
   if not en("electric-mining-drill") then miss[#miss + 1] = "electric-mining-drill" end
   power = power or "steam"
   if power == "solar" and not (en("solar-panel") and en("accumulator") and en("substation") and en("medium-electric-pole")) then
@@ -102,6 +105,17 @@ local function make_plan(surface, force, center, radius, opts, product)
   surface.force_generate_chunk_requests()
   local sc = planner.scan(surface, center, radius + 100, force)
   local graph = planner.graph(product, kit.tier)
+  if graph then
+    for _, e in ipairs(graph.edges) do
+      if e.item == "crude-oil" then
+        -- oil is often far away: look for it in the explored map, out to 1000 tiles
+        if not planner.scan_oil(sc, surface, 1000, e.rate) then
+          return nil, "no crude oil found in the explored map (within 1000 tiles)", {}
+        end
+        break
+      end
+    end
+  end
   local p, err
   if graph then
     p, err = planner.plan_graph(sc, graph, kit)

@@ -174,11 +174,11 @@ def _circuit_early() -> dict:
 
 _SUPPLY = {POLE: 3.5, SPOLE: 2.5, "substation": 9}
 _REACH = {POLE: 9, SPOLE: 7.5, "substation": 18}
-_POWERED = {AM, AM1, FI, YI, LI}
+_POWERED = {AM, AM1, FI, YI, LI, "oil-refinery", "chemical-plant"}
 
 
 def _covers(p, e, r):
-    w, h = (3, 3) if e["name"] in (AM, AM1) else (1, 1)
+    w, h = _SIZE.get(e["name"], (1, 1))
     bx0, bx1 = e["x"] - w / 2 + 0.15, e["x"] + w / 2 - 0.15
     by0, by1 = e["y"] - h / 2 + 0.15, e["y"] + h / 2 - 0.15
     return p[0] - r < bx1 and bx0 < p[0] + r and p[1] - r < by1 and by0 < p[1] + r
@@ -231,7 +231,8 @@ def _autopole(blk: dict, pole: str = SPOLE) -> dict:
 
 # ---------------------------------------------------------------------------------------------- checks
 _SIZE = {AM: (3, 3), "assembling-machine-1": (3, 3), FI: (1, 1), "inserter": (1, 1), BELT: (1, 1), POLE: (1, 1),
-         "small-electric-pole": (1, 1), CHEST: (1, 1), LI: (1, 1), "underground-belt": (1, 1)}
+         "small-electric-pole": (1, 1), CHEST: (1, 1), LI: (1, 1), "underground-belt": (1, 1), "pipe": (1, 1),
+         "pipe-to-ground": (1, 1), "oil-refinery": (5, 5), "chemical-plant": (3, 3)}
 _STEP = {N: (0, -1), E: (1, 0), S: (0, 1), W: (-1, 0)}
 
 
@@ -288,6 +289,11 @@ def check(block: dict) -> list[str]:
     for p in block["inputs"]:
         if (p["x"], p["y"]) in occ:
             errs.append(f"input port {p} is occupied")
+        if p.get("fluid"):
+            fl = block.get("fluids", {})
+            if not any(fl.get(f"{p['x'] + a},{p['y'] + b}") == p["item"] for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                errs.append(f"fluid port {p['name']} is not next to a {p['item']} pipe")
+            continue
         dx, dy = _STEP[p["dir"]]
         nxt = occ.get((p["x"] + dx, p["y"] + dy))
         if nxt is None or ents[nxt]["name"] != BELT:
