@@ -28,6 +28,7 @@ The buildings come from what you have researched:
 
 Every plan has its own iron, copper and coal mining (no other ore under the drills), belts routed around water,
 cliffs and buildings (A*, crossing belts underground once Logistics is researched) and one connected pole network.
+When several blocks need the same plate, one larger mining column feeds them through a splitter hub (Logistics).
 The mod tells you which recipes are missing before it plans.
 
 ## Options
@@ -51,7 +52,7 @@ The mod tells you which recipes are missing before it plans.
 `mod/fda-modtest` is a test mod that sets a research state (early, mid, all), plans and places through the remote
 interface on a fresh map, lets the factory run for 36,000 ticks and records production statistics, machine states
 and diagnostics. `scripts/make_modtest_package.py` builds a Windows package that runs it with `--benchmark`.
-All runs are in `reports/mod/`; v0.4d is the latest set (10 runs, all at or above target; military runs last 20 minutes). In ghost mode the test
+All runs are in `reports/mod/`; v0.5a is the latest set (6 runs, all at target; military runs last 20 minutes, the iron column split to 3 blocks in every run). In ghost mode the test
 stands in for construction robots by reviving the ghosts and inserting the starting coal. The test builds by script,
 so it does not check that you have the items in your inventory.
 

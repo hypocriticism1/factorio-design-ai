@@ -44,9 +44,9 @@ local sc = planner.scan(surface, {x = 0, y = 0}, 224)
 local KITS = {
   ["mid-solar-legacy"] = nil,   -- the verified v0.2 kit (no underground belts)
   ["mid-solar"] = {tier = "mid", furnace = "electric-furnace", pole = "medium-electric-pole", ins = "fast-inserter",
-                   power = "solar", ug = true},
-  ["early-steam"] = {tier = "early", furnace = "stone-furnace", pole = "small-electric-pole", ins = "inserter", power = "steam", ug = true},
-  ["mid-steel-steam"] = {tier = "mid", furnace = "steel-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", coal_feed = "long", ug = true},
+                   power = "solar", ug = true, split = true},
+  ["early-steam"] = {tier = "early", furnace = "stone-furnace", pole = "small-electric-pole", ins = "inserter", power = "steam", ug = true, split = true},
+  ["mid-steel-steam"] = {tier = "mid", furnace = "steel-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", coal_feed = "long", ug = true, split = true},
 }
 local kit = KITS[arg[5] or "mid-solar-legacy"]
 local p, err

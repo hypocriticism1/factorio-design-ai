@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.0
+Date: 2026-11-28
+  Features:
+    - Splitters (once Logistics is researched): when several blocks need the same plate, one larger
+      mining column feeds them all through a splitter hub placed near them. Military science now
+      uses one iron column instead of three; plans are 10-30 % smaller.
+  Changes:
+    - Hub outputs are matched to blocks by trying every assignment until all belts route.
+    - Military science plans on more maps (offline check: 10 of 10 combinations, was 9).
+---------------------------------------------------------------------------------------------------
 Version: 0.4.0
 Date: 2026-11-28
   Features:

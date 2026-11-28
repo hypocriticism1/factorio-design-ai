@@ -14,7 +14,7 @@ local COLORS = {
   ["iron-chest"] = {0.7, 0.5, 0.3}, ["assembling-machine-1"] = {0.3, 0.9, 0.3}, ["inserter"] = {0.6, 0.6, 1.0},
   ["small-electric-pole"] = {0.8, 0.8, 0.8}, ["stone-furnace"] = {1.0, 0.4, 0.2}, ["steel-furnace"] = {1.0, 0.4, 0.2},
   ["boiler"] = {1, 1, 1}, ["steam-engine"] = {0.7, 0.7, 0.8}, ["offshore-pump"] = {0, 1, 1}, ["pipe"] = {0, 0.7, 0.7},
-  ["burner-inserter"] = {1, 0.3, 0.3}, ["underground-belt"] = {0.6, 0.45, 0.05}, ["long-handed-inserter"] = {0.9, 0.3, 0.3},
+  ["burner-inserter"] = {1, 0.3, 0.3}, ["underground-belt"] = {0.6, 0.45, 0.05}, ["long-handed-inserter"] = {0.9, 0.3, 0.3}, splitter = {0.9, 0.8, 0.1},
 }
 local POWERS = {"steam", "solar", "none"}
 
@@ -57,6 +57,7 @@ local function make_kit(force, power)
   end
   kit.ins = en("fast-inserter") and "fast-inserter" or "inserter"
   kit.ug = en("underground-belt") or nil       -- belts may cross belts underground
+  kit.split = en("splitter") or nil            -- one ore column may feed several blocks
   if not en("electric-mining-drill") then miss[#miss + 1] = "electric-mining-drill" end
   power = power or "steam"
   if power == "solar" and not (en("solar-panel") and en("accumulator") and en("substation") and en("medium-electric-pole")) then
@@ -75,7 +76,7 @@ end
 local function kit_text(kit)
   return string.format("%s blocks, %s%s, %s, %s, %s power", kit.tier, kit.furnace,
                        kit.coal_feed == "long" and " (long-handed coal feed)" or "", kit.ins, kit.pole, kit.power)
-    .. (kit.ug and ", underground belts" or "")
+    .. (kit.ug and ", underground belts" or "") .. (kit.split and ", splitters" or "")
 end
 
 local function missing_recipes(force, product, tier)

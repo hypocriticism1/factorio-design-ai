@@ -641,7 +641,7 @@ function Plan:lay_belt(path, last_dir)
 end
 
 ---------------------------------------------------------------------------- power
-local LOAD_KW = {["underground-belt"] = 0, ["electric-mining-drill"] = 90, ["electric-furnace"] = 180, ["assembling-machine-2"] = 150,
+local LOAD_KW = {["underground-belt"] = 0, splitter = 0, ["electric-mining-drill"] = 90, ["electric-furnace"] = 180, ["assembling-machine-2"] = 150,
                  ["fast-inserter"] = 15, ["assembling-machine-1"] = 75, ["inserter"] = 13, ["offshore-pump"] = 0, ["long-handed-inserter"] = 20}
 
 function Plan:load_kw()
@@ -1350,42 +1350,148 @@ function Plan:place_smelter(node, near, kit, port, what)
   fail("no room for the " .. node.output .. " furnaces")
 end
 
--- raw source for an edge: an ore column (plates, bricks) or a coal column, routed into `port`
+-- an ore column (plates, bricks) for `rate` items/s near `near`; returns its out tile
+function Plan:make_column(item, rate, near, rank, kit, coal_ports)
+  local ore = PLATE_ORE[item]
+  local ore_rate = rate * (ORE_PER[item] or 1)
+  local out, coal
+  local f = math.ceil(rate / FURNACE_SPEED[kit.furnace] - 1e-9)
+  if kit.furnace == "electric-furnace" then
+    local pairs_ = math.ceil(ore_rate - 1e-9)
+    local bx, y0 = self:find_site(ore, "electric", pairs_, f, rank, near)
+    out = self:place_column(ore, bx, y0, pairs_, f)
+  elseif kit.coal_feed == "long" then
+    local pairs_ = math.ceil(ore_rate - 1e-9)
+    local bx, y0 = self:find_site(ore, "coal2", pairs_, f, rank, near)
+    out, coal = self:place_coal2_column(ore, bx, y0, pairs_, f, kit)
+  else
+    local drills = math.ceil(ore_rate / 0.5 - 1e-9)
+    local bx, y0 = self:find_site(ore, "coal", drills, f, rank, near)
+    out, coal = self:place_coal_column(ore, bx, y0, drills, f, kit)
+  end
+  if coal then coal_ports[#coal_ports + 1] = {coal, ore} end
+  return out
+end
+
+-- raw source for one edge: its own column (or coal column), routed into `port`
 function Plan:raw_source(edge, port, kit, coal_ports)
   local item, rate = edge.item, edge.rate * 1.2
   if item == "coal" then
     self:coal_supply(port, math.max(1, math.ceil(rate - 1e-9)), kit, edge.to .. " (coal)")
     return
   end
-  local ore = PLATE_ORE[item]
-  local ore_rate = rate * (ORE_PER[item] or 1)
   local last = "?"
   for rank = 0, 3 do
     local snap = self:snapshot()
+    local n_coal = #coal_ports
     local ok, err = pcall(function()
-      local out, coal
-      if kit.furnace == "electric-furnace" then
-        local pairs_, f = math.ceil(ore_rate - 1e-9), math.ceil(rate / FURNACE_SPEED[kit.furnace] - 1e-9)
-        local bx, y0 = self:find_site(ore, "electric", pairs_, f, rank, {port[1], port[2]})
-        out = self:place_column(ore, bx, y0, pairs_, f)
-      elseif kit.coal_feed == "long" then
-        local pairs_, f = math.ceil(ore_rate - 1e-9), math.ceil(rate / FURNACE_SPEED[kit.furnace] - 1e-9)
-        local bx, y0 = self:find_site(ore, "coal2", pairs_, f, rank, {port[1], port[2]})
-        out, coal = self:place_coal2_column(ore, bx, y0, pairs_, f, kit)
-      else
-        local drills, f = math.ceil(ore_rate / 0.5 - 1e-9), math.ceil(rate / FURNACE_SPEED[kit.furnace] - 1e-9)
-        local bx, y0 = self:find_site(ore, "coal", drills, f, rank, {port[1], port[2]})
-        out, coal = self:place_coal_column(ore, bx, y0, drills, f, kit)
-      end
+      local out = self:make_column(item, rate, {port[1], port[2]}, rank, kit, coal_ports)
       self:connect(out, port, item .. " to " .. edge.to)
-      if coal then coal_ports[#coal_ports + 1] = {coal, ore} end
     end)
     if ok then return end
     self:restore(snap)
+    for i = #coal_ports, n_coal + 1, -1 do coal_ports[i] = nil end
     if type(err) ~= "table" or not err.fda then error(err) end
     last = err.msg
   end
   fail(last)
+end
+
+-- splitter hub with k outputs (k >= 2): a chain of splitters facing east. Local (0,0) is the entry
+-- tile (the trunk belt's last tile); splitter i sits at x = 1+2i, rows i..i+1; the upper output of
+-- every splitter but the last, and both outputs of the last, lead to consumers.
+function Plan:place_hub(k, near)
+  local w, h = 2 * k - 1, k
+  for _, c in ipairs(self:rect_sites(near, w + 2, h + 2, 30, 1, 1)) do
+    local ox, oy = c[2] + 1, c[3] + 1
+    local snap = self:snapshot()
+    local ok, res = pcall(function()
+      local outs = {}
+      for i = 0, k - 2 do
+        self:add("splitter", ox + 1 + 2 * i + 0.5, oy + i + 1, E)
+        if i < k - 2 then
+          self:add("transport-belt", ox + 2 + 2 * i + 0.5, oy + i + 1.5, E)
+          outs[#outs + 1] = {ox + 2 + 2 * i, oy + i}
+        else
+          outs[#outs + 1] = {ox + 2 + 2 * i, oy + i}
+          outs[#outs + 1] = {ox + 2 + 2 * i, oy + i + 1}
+        end
+      end
+      local keep = {[K(ox, oy)] = true}
+      for _, o in ipairs(outs) do keep[K(o[1], o[2])] = true end
+      for x = ox, ox + w - 1 do
+        for y = oy, oy + h - 1 do
+          local kk = K(x, y)
+          if not self.occ[kk] and not keep[kk] then self.forbidden[kk] = true end
+        end
+      end
+      for _, o in ipairs(outs) do self.forbidden[K(o[1], o[2])] = true end   -- reserved until routed
+      return {entry = self:reserve({ox, oy, E}, 2), outs = outs}
+    end)
+    if ok then return res end
+    self:restore(snap)
+    if type(res) ~= "table" or not res.fda then error(res) end
+  end
+  fail("no room for a splitter hub")
+end
+
+-- one column for several edges of the same item, split to each consumer through a splitter hub
+function Plan:shared_source(group, kit, coal_ports)
+  local item = group[1][1].item
+  local total, cx, cy = 0, 0, 0
+  for _, g in ipairs(group) do
+    total = total + g[1].rate
+    cx, cy = cx + g[2][1], cy + g[2][2]
+  end
+  cx, cy = cx / #group, cy / #group
+  -- upper hub outputs feed the consumers that lie further north
+  table.sort(group, function(a, b) return a[2][2] < b[2][2] end)
+  local last = "?"
+  for rank = 0, 2 do
+    local snap = self:snapshot()
+    local n_coal = #coal_ports
+    local ok, err = pcall(function()
+      local out = self:make_column(item, total * 1.2, {cx, cy}, rank, kit, coal_ports)
+      local hub = self:place_hub(#group, {(cx * 2 + out[1]) / 3, (cy * 2 + out[2]) / 3})
+      self:connect(out, hub.entry, item .. " trunk")
+      -- try every assignment of hub outputs to consumers (k <= 4 -> at most 24)
+      local perms = {}
+      local function permute(arr, n)
+        if n <= 1 then local c = {} for i, v in ipairs(arr) do c[i] = v end perms[#perms + 1] = c return end
+        for i = 1, n do
+          arr[i], arr[n] = arr[n], arr[i]
+          permute(arr, n - 1)
+          arr[i], arr[n] = arr[n], arr[i]
+        end
+      end
+      local idx = {}
+      for i = 1, #group do idx[i] = i end
+      permute(idx, #group)
+      local routed, why = false, "?"
+      for _, perm in ipairs(perms) do
+        local snap2 = self:snapshot()
+        local okp, ep = pcall(function()
+          for i, gi in ipairs(perm) do
+            local o, g = hub.outs[i], group[gi]
+            self.forbidden[K(o[1], o[2])] = nil
+            self:connect(o, g[2], item .. " to " .. g[1].to)
+          end
+        end)
+        if okp then routed = true break end
+        self:restore(snap2)
+        if type(ep) ~= "table" or not ep.fda then error(ep) end
+        why = ep.msg
+      end
+      if not routed then fail(why) end
+      self.notes[#self.notes + 1] = string.format("%s: one column (%.2f/s) split to %d blocks", item, total, #group)
+    end)
+    if ok then return true end
+    self:restore(snap)
+    for i = #coal_ports, n_coal + 1, -1 do coal_ports[i] = nil end
+    if type(err) ~= "table" or not err.fda then error(err) end
+    last = err.msg
+  end
+  return false, last
 end
 
 function M.plan_graph(sc, graph, kit)
@@ -1405,13 +1511,13 @@ function M.plan_graph(sc, graph, kit)
       placed.final = {ports = ports}
       p.block_at = {fx, fy}
       p.notes[#p.notes + 1] = string.format("%s final block at (%d,%d)", graph.product, fx, fy)
-      local coal_ports = {}
+      local coal_ports, raws = {}, {}
       for _, edge in ipairs(graph.edges) do
         local target = placed[edge.to]
         if not target then fail("graph order: " .. edge.to .. " not placed before its inputs") end
         local port = target.ports[edge.port]
         if edge.from == "raw" then
-          p:raw_source(edge, port, kit, coal_ports)
+          raws[#raws + 1] = {edge, port}
         else
           local node = graph.nodes[edge.from]
           local done, last = false, "?"
@@ -1445,6 +1551,24 @@ function M.plan_graph(sc, graph, kit)
             end
           end
           if not done then fail(edge.from .. ": " .. last) end
+        end
+      end
+      -- raw materials: one shared column per item when splitters are available
+      local groups, order = {}, {}
+      for _, r in ipairs(raws) do
+        local it = r[1].item
+        if not groups[it] then groups[it] = {}; order[#order + 1] = it end
+        table.insert(groups[it], r)
+      end
+      table.sort(order, function(a, b) return #groups[a] > #groups[b] end)
+      for _, it in ipairs(order) do
+        local grp = groups[it]
+        local shared = false
+        local why
+        if #grp >= 2 and kit.split and it ~= "coal" then shared, why = p:shared_source(grp, kit, coal_ports) end
+        if FDA_DEBUG and #grp >= 2 and not shared then print("shared source failed", it, why) end
+        if not shared then
+          for _, r in ipairs(grp) do p:raw_source(r[1], r[2], kit, coal_ports) end
         end
       end
       local net = {}
