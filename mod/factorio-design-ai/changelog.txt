@@ -1,4 +1,17 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.1
+Date: 2026-11-29
+  Changes:
+    - Planning is several times faster: chemical science takes 2 to 4 seconds in the game (was 5
+      to 20), other products under 2.5 seconds.
+    - Routing finds out sooner when a port cannot be reached (an underground needs a straight free
+      tile before and after it), and can start an underground from a tile reached from the side.
+    - Steam power: shore spots are tried along the whole shore; no further tries once no coal
+      field is left for the boilers.
+    - The scan counts trees and rocks instead of reading each one.
+    - Coal belts get one wider search before a site is given up.
+    - Less map is generated before a plan (radius + 110 tiles instead of + 200).
+---------------------------------------------------------------------------------------------------
 Version: 0.6.0
 Date: 2026-11-28
   Features:

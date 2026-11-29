@@ -101,8 +101,11 @@ local function make_plan(surface, force, center, radius, opts, product)
   if #miss > 0 then
     return nil, "research these recipes first: " .. table.concat(miss, ", "), miss
   end
-  surface.request_to_generate_chunks(center, math.ceil((radius + 200) / 32))
+  local t_gen = helpers.create_profiler()
+  surface.request_to_generate_chunks(center, math.ceil((radius + 110) / 32))
   surface.force_generate_chunk_requests()
+  t_gen.stop()
+  local t_scan = helpers.create_profiler()
   local sc = planner.scan(surface, center, radius + 100, force)
   local graph = planner.graph(product, kit.tier)
   if graph then
@@ -116,6 +119,8 @@ local function make_plan(surface, force, center, radius, opts, product)
       end
     end
   end
+  t_scan.stop()
+  local t_plan = helpers.create_profiler()
   local p, err
   if graph then
     p, err = planner.plan_graph(sc, graph, kit)
@@ -124,7 +129,8 @@ local function make_plan(surface, force, center, radius, opts, product)
   else
     return nil, "this product needs mid-game buildings (assembling machine 2, fast inserters, medium poles)"
   end
-  if not p then return nil, err end
+  t_plan.stop()
+  if not p then return nil, err, nil, {gen = t_gen, scan = t_scan, plan = t_plan} end
   local ents = {}
   for i, e in ipairs(p.ents) do
     ents[i] = {name = e.name, x = e.x, y = e.y, w = e.w, h = e.h, dir = e.dir, recipe = e.recipe, ug = e.ug}
@@ -140,7 +146,8 @@ local function make_plan(surface, force, center, radius, opts, product)
   local block = graph or planner.block(product, kit.tier)
   return {surface = surface.index, entities = ents, wires = p.wire_list or {}, notes = notes, kit = kit,
           product = product, rate_per_min = block.rate_per_min,
-          block_at = p.block_at, area = {{x1, y1}, {x2, y2}}, enemies = sc.enemies, removable = sc.removable}
+          block_at = p.block_at, area = {{x1, y1}, {x2, y2}}, enemies = sc.enemies, removable = sc.removable,
+          timing = {gen = t_gen, scan = t_scan, plan = t_plan}}
 end
 
 local function clear_preview(s)
@@ -339,10 +346,10 @@ remote.add_interface("factorio-design-ai", {
   plan = function(surface_index, center, radius, opts, product)
     local surface = game.surfaces[surface_index or 1]
     if type(opts) ~= "table" then opts = {power = opts == false and "none" or "steam"} end
-    local ok, plan, err, miss = pcall(make_plan, surface, game.forces.player, center or {x = 0, y = 0},
-                                      radius or DEFAULT_RADIUS, opts, product)
+    local ok, plan, err, miss, timing = pcall(make_plan, surface, game.forces.player, center or {x = 0, y = 0},
+                                              radius or DEFAULT_RADIUS, opts, product)
     if not ok then return {error = tostring(plan)} end
-    return plan or {error = tostring(err), missing_recipes = miss}
+    return plan or {error = tostring(err), missing_recipes = miss, timing = timing}
   end,
   apply = function(plan, force_name, mode)
     local surface = game.surfaces[plan.surface or 1]

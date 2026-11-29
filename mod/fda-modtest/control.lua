@@ -99,9 +99,13 @@ local function run()
     end
     helpers.write_file("fda-scan.txt", table.concat(lines, "\n") .. "\n")
   end
+  prof.reset()
   local plan = remote.call("factorio-design-ai", "plan", s.index, center, radius, {power = POWER}, PRODUCT)
   prof.stop()
   out({"", "PLANTIME\t", prof, "\n"}, true)
+  if plan.timing then
+    out({"", "TIME\tgen ", plan.timing.gen, "\tscan ", plan.timing.scan, "\tplan ", plan.timing.plan, "\n"}, true)
+  end
   if plan.error then
     out("PLANFAIL\t" .. plan.error .. "\n", true)
     storage.done = true

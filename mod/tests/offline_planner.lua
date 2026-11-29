@@ -37,12 +37,14 @@ local surface = {
     if q.name == "crude-oil" then return filt(res, q.area, "crude-oil") end
     if q.type == "resource" then return filt(res, q.area) end
     if q.type == "cliff" then return filt(cliffs, q.area) end
+    if q.invert then return {} end
     local all = {}
     for _, e in ipairs(filt(res, q.area)) do all[#all + 1] = e end
     for _, e in ipairs(filt(cliffs, q.area)) do all[#all + 1] = e end
     return all
   end,
   find_tiles_filtered = function(q) return filt(water, q.area) end,
+  count_entities_filtered = function(q) return 0 end,
   -- stub for the game's placement rule: a pump facing dir needs water in that direction
   can_place_entity = function(q)
     if q.name ~= "offshore-pump" then return true end

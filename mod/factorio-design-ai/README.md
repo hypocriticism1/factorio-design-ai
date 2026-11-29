@@ -60,14 +60,14 @@ The mod tells you which recipes are missing before it plans.
 `mod/fda-modtest` is a test mod that sets a research state (early, mid, all), plans and places through the remote
 interface on a fresh map, lets the factory run for 36,000 ticks and records production statistics, machine states
 and diagnostics. `scripts/make_modtest_package.py` builds a Windows package that runs it with `--benchmark`.
-All runs are in `reports/mod/`; v0.6g and v0.6h are the latest (chemical science on 5 maps, ghost mode included, at 14.4 to 15.6/min; military and circuits re-checked). For oil products the test also records the map around the plan (`fda-scan.txt`) so failures can be replayed offline. In ghost mode the test
+All runs are in `reports/mod/`; v0.6i is the latest (8 runs, all at target: chemical science 14.4 to 14.8/min on 4 maps, ghost mode included; planning 2 to 4 seconds). For oil products the test also records the map around the plan (`fda-scan.txt`) so failures can be replayed offline. In ghost mode the test
 stands in for construction robots by reviving the ghosts and inserting the starting coal. The test builds by script,
 so it does not check that you have the items in your inventory.
 
 ## Limits (v0.6)
 
 * Six products, each at a fixed rate per research stage. Production (purple) and utility (yellow) science are not planned yet.
-* Planning a chemical science factory takes 5 to 20 seconds in the game; the game pauses meanwhile.
+* Planning takes 2 to 4 seconds for chemical science and under 2.5 seconds for the rest; the game pauses meanwhile.
 * Oil must be in the explored (generated) map. A small oil field may give less crude than needed (the plan says how much).
 * Steam power needs water within about 200 tiles; coal belts can get long (100 to 400 tiles) when nearby coal is taken.
 * Steam power needs a few coal by hand to start (boilers and burner inserters).

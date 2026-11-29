@@ -108,13 +108,13 @@ scan_area = function(sc, surface, area)
     end
   end
   for _, c in pairs(surface.find_entities_filtered{area = area, type = "cliff"}) do block_box(c.bounding_box, "cliff") end
-  -- everything already built (any force) is an obstacle; trees and rocks are removable
-  for _, e in pairs(surface.find_entities_filtered{area = area}) do
-    local t = e.type
-    if t == "tree" or t == "simple-entity" or t == "fish" or t == "corpse" or t == "resource" or t == "cliff"
-       or t == "character" or t == "item-entity" or t == "decorative" then
-      if t == "tree" or t == "simple-entity" then sc.removable = sc.removable + 1 end
-    elseif e.force and e.force.name == "enemy" then
+  -- everything already built (any force) is an obstacle; trees and rocks are removable. Asking the
+  -- game for everything but nature keeps a wide scan fast (a forest is tens of thousands of trees)
+  sc.removable = sc.removable + surface.count_entities_filtered{area = area, type = {"tree", "simple-entity"}}
+  for _, e in pairs(surface.find_entities_filtered{area = area, invert = true,
+                    type = {"tree", "simple-entity", "fish", "corpse", "resource", "cliff", "character",
+                            "item-entity"}}) do
+    if e.force and e.force.name == "enemy" then
       sc.enemies = sc.enemies + 1
       block_box(e.bounding_box, "enemy")
     else
@@ -577,6 +577,7 @@ end
 -- underground entrance on a straight stretch, then 1..4 tiles of anything, then the exit, which must
 -- continue straight. Returns a list of {x, y[, ug = "input"|"output"]} from start to goal.
 local UG_MAX = 5
+local POCKET = 600
 -- opt (pipes): {pass = function(x, y) -> bool, ug_max = 10, axis = table of underground spans}
 function Plan:route(start, goal, limit, tunnel, margin, opt)
   opt = opt or {}
@@ -596,13 +597,19 @@ function Plan:route(start, goal, limit, tunnel, margin, opt)
   for _, ab in ipairs({{goal, sk}, {start, gk}}) do
     local a, bkey = ab[1], ab[2]
     local seen, n, todo = {[K(a[1], a[2])] = true}, 1, {a}
-    while #todo > 0 and n <= 600 do
+    while #todo > 0 and n <= POCKET do
       local t = table.remove(todo)
       for _, d in ipairs(dirs4) do
-        for L = 1, tunnel and UG or 1 do
+        -- an underground needs a straight free tile before its entrance and after its exit
+        local jump = tunnel and pass(t[1] - d[1], t[2] - d[2])
+        local axis = d[1] ~= 0 and "h" or "v"
+        if jump and AX[K(t[1], t[2])] == axis then jump = false end
+        for L = 1, jump and UG or 1 do
           local x, y = t[1] + d[1] * L, t[2] + d[2] * L
           local k = K(x, y)
-          if not seen[k] and inbox(x, y) and pass(x, y) then
+          if L > 1 and AX[k] == axis then break end   -- an underground of the same axis is in the way
+          if not seen[k] and inbox(x, y) and pass(x, y)
+             and (L == 1 or pass(x + d[1], y + d[2]) or K(x + d[1], y + d[2]) == bkey) then
             seen[k] = true
             n = n + 1
             todo[#todo + 1] = {x, y}
@@ -610,7 +617,19 @@ function Plan:route(start, goal, limit, tunnel, margin, opt)
         end
       end
     end
-    if #todo == 0 and n <= 600 and not seen[bkey] then return nil end
+    if FDA_DEBUG == "pocket" and goal[1] == -41 and goal[2] == -13 and a == goal then
+      print("POCKET", n, #todo, seen[bkey])
+      if n > POCKET then
+        local r = {}
+        for y = goal[2] - 8, goal[2] + 8 do
+          local row = {}
+          for x = goal[1] - 14, goal[1] + 14 do row[#row + 1] = seen[K(x, y)] and "o" or (pass(x, y) and "." or "#") end
+          print(table.concat(row))
+        end
+        FDA_DEBUG = "x"
+      end
+    end
+    if #todo == 0 and n <= POCKET and not seen[bkey] then return nil end
   end
   -- long routes (oil fields, far ores) use weighted A*: a few percent longer at most, many times faster
   local dist0 = math.abs(goal[1] - start[1]) + math.abs(goal[2] - start[2])
@@ -648,7 +667,7 @@ function Plan:route(start, goal, limit, tunnel, margin, opt)
         if inbox(nx, ny) and pass(nx, ny) then
           if came[nk0] == nil then
             push(cur, nx, ny, 1 + ((din and not straight) and 0.2 or 0))
-          elseif opt.pass and tunnel and nk0 ~= gk and nk0 ~= sk and not pass(nx + d[1], ny + d[2]) then
+          elseif not opt.nodstate and tunnel and nk0 ~= gk and nk0 ~= sk and not pass(nx + d[1], ny + d[2]) then
             -- the tile was reached from another side; arriving this way it may still start an
             -- underground in this direction (v0.6f: a crude pipe could not get past a water pipe)
             push(cur, nx, ny, 1 + ((din and not straight) and 0.2 or 0), false, di)
@@ -698,7 +717,16 @@ function Plan:route(start, goal, limit, tunnel, margin, opt)
   local seen_t = {}
   for _, t in ipairs(path) do
     local k = K(t[1], t[2])
-    if seen_t[k] then return tunnel and self:route(start, goal, limit, false, margin, opt) or nil end
+    if seen_t[k] then
+      -- a path through the same tile twice: search again without the extra states, then above ground
+      if tunnel and not opt.nodstate then
+        local o2 = {}
+        for kk, v in pairs(opt) do o2[kk] = v end
+        o2.nodstate = true
+        return self:route(start, goal, limit, tunnel, margin, o2)
+      end
+      return tunnel and self:route(start, goal, limit, false, margin, opt) or nil
+    end
     seen_t[k] = true
   end
   return path
@@ -881,9 +909,16 @@ function Plan:steam_power(near, kit)
   end)
   local W4, H = 4 * B + 1, 16
   local tried = 0
+  local tried_at = {}
   for _, c in ipairs(cands) do
-    if tried >= 8 then break end
-    for _, dir in ipairs({N, E, S, W}) do
+    if tried >= 12 then break end
+    -- spread the tries along the shore: the land next to one shore spot is often all taken
+    local near_tried = false
+    for _, t in ipairs(tried_at) do
+      if math.abs(t[1] - c[2]) + math.abs(t[2] - c[3]) < 16 then near_tried = true break end
+    end
+    if not near_tried then tried_at[#tried_at + 1] = {c[2], c[3]} end
+    for _, dir in ipairs(near_tried and {} or {N, E, S, W}) do
       local px, py = c[2] + 0.5, c[3] + 0.5
       if self:free_tile(c[2], c[3]) and sc.can_place("offshore-pump", px, py, dir) then
         local out = pump_output(px, py, dir)
@@ -927,6 +962,8 @@ function Plan:steam_power(near, kit)
               if FDA_DEBUG then print("steam site", sites[si][2], sites[si][3], type(err2) == "table" and err2.msg or err2) end
               self:restore(snap2)
               if type(err2) ~= "table" or not err2.fda then error(err2) end
+              -- no coal anywhere does not get better at another shore spot
+              if err2.msg:find("no free coal site", 1, true) then error(err2) end
             end
             fail("no site for the boilers near the pump")
           end)
@@ -937,9 +974,27 @@ function Plan:steam_power(near, kit)
           end
           self:restore(snap)
           if type(err) ~= "table" or not err.fda then error(err) end
+          if err.msg:find("no free coal site", 1, true) then error(err) end
         end
       end
     end
+  end
+  if FDA_DEBUG then
+    local a, b, c2 = 0, 0, 0
+    for _, c in ipairs(cands) do
+      if not self:free_tile(c[2], c[3]) then a = a + 1 else
+        local any = false
+        for _, dir in ipairs({N, E, S, W}) do
+          if sc.can_place("offshore-pump", c[2] + 0.5, c[3] + 0.5, dir) then
+            any = true
+            local out = pump_output(c[2] + 0.5, c[3] + 0.5, dir)
+            if not self:free_tile(out[1], out[2]) then c2 = c2 + 1 end
+          end
+        end
+        if not any then b = b + 1 end
+      end
+    end
+    print("STEAMFAIL cands", #cands, "occupied", a, "noplace", b, "outblocked", c2)
   end
   fail("no usable shore for steam power within 200 tiles")
 end
@@ -964,7 +1019,9 @@ function Plan:coal_supply(port, pairs, kit, what)
       end
       local path = self:route(out, {port[1], port[2]}, nil, self.tunnel)
                    or self:route(out, {port[1], port[2]}, nil, self.tunnel, 70)
+                   or (rank == 0 and self:route(out, {port[1], port[2]}, 600000, self.tunnel, 130))
       if FDA_DEBUG and not path then
+        if not DUMPED then DUMPED = true; self:dump(port[1], port[2], 14, 8, {{port[1], port[2], "@"}}) end
         print("  coal route debug: notunnel", self:route(out, {port[1], port[2]}, nil, false) and "ok" or "nil",
               "biglimit", self:route(out, {port[1], port[2]}, 2000000, self.tunnel, 120) and "ok" or "nil", "tunnel", tostring(self.tunnel))
       end
