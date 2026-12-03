@@ -928,10 +928,13 @@ function Plan:steam_power(near, kit)
           local ok, err = pcall(function()
             self:add("offshore-pump", px, py, dir)
             self.forbidden[K(out[1], out[2])] = nil
-            local blocked = new_sat(self, out[1] - 30 - W4, out[2] - 30 - H, out[1] + 30 + W4, out[2] + 30 + H)
+            -- the boilers may stand up to 60 tiles from the pump (a water pipe joins them): the land
+            -- by the shore is often taken by the factory (v0.7e: 5 of 9 sites failed here)
+            local R = 60
+            local blocked = new_sat(self, out[1] - R - 2 - W4, out[2] - R - 2 - H, out[1] + R + 2 + W4, out[2] + R + 2 + H)
             local sites = {}
-            for dx = -28, 28, 2 do
-              for dy = -28, 28, 2 do
+            for dx = -R, R, 3 do
+              for dy = -R, R, 3 do
                 local ox, oy = out[1] + dx, out[2] + dy
                 if blocked(ox - 2, oy - 2, W4 + 2, H + 2) == 0 then sites[#sites + 1] = {dx * dx + dy * dy, ox, oy} end
               end
@@ -1000,14 +1003,17 @@ function Plan:steam_power(near, kit)
 end
 
 -- a coal mining column whose belt is routed to port {x, y, dir}
-function Plan:coal_supply(port, pairs, kit, what)
+function Plan:coal_supply(port, pairs, kit, what, ore)
+  ore = ore or "coal"
   for _, k in ipairs(port.reserved or {}) do self.forbidden[k] = nil end
   local last = "?"
+  local nopath = 0
   for rank = 0, 3 do
+    if nopath >= 2 then break end   -- two mining sites could not reach the port: a third will not
     local snap = self:snapshot()
     local ok, err = pcall(function()
-      local bx, y0 = self:find_site("coal", "mine", pairs, 0, rank, {port[1], port[2]})
-      local out = self:place_mine_column("coal", bx, y0, pairs, kit)
+      local bx, y0 = self:find_site(ore, "mine", pairs, 0, rank, {port[1], port[2]})
+      local out = self:place_mine_column(ore, bx, y0, pairs, kit)
       if FDA_DEBUG then
         local nb = {}
         for _, d in ipairs({{-1, 0}, {1, 0}, {0, -1}, {0, 1}}) do
@@ -1025,13 +1031,14 @@ function Plan:coal_supply(port, pairs, kit, what)
         print("  coal route debug: notunnel", self:route(out, {port[1], port[2]}, nil, false) and "ok" or "nil",
               "biglimit", self:route(out, {port[1], port[2]}, 2000000, self.tunnel, 120) and "ok" or "nil", "tunnel", tostring(self.tunnel))
       end
-      if not path then fail("no coal belt path to the " .. what) end
+      if not path then fail("no " .. ore .. " belt path to the " .. what) end
       self:lay_belt(path, port[3])
-      self.notes[#self.notes + 1] = string.format("coal belt to the %s: %d tiles", what, #path)
+      self.notes[#self.notes + 1] = string.format("%s belt to the %s: %d tiles", ore, what, #path)
     end)
     if ok then return end
     self:restore(snap)
     if type(err) ~= "table" or not err.fda then error(err) end
+    if err.msg:find("belt path", 1, true) then nopath = nopath + 1 end
     if FDA_DEBUG then
       local nb = {}
       for _, d in ipairs({{-1, 0}, {1, 0}, {0, -1}, {0, 1}}) do
@@ -1244,7 +1251,8 @@ function M.recipes(product, tier)
       else scan_block(nd) end
     end
     for _, ed in ipairs(g.edges) do
-      if ed.item and ed.item ~= "coal" and ed.item ~= "crude-oil" and ed.item ~= "water" and not seen[ed.item] then
+      local mined = {coal = true, stone = true, ["crude-oil"] = true, water = true}
+      if ed.item and not mined[ed.item] and not seen[ed.item] then
         seen[ed.item] = true; list[#list + 1] = ed.item
       end
     end
@@ -1498,12 +1506,37 @@ function Plan:connect(from, port, what)
       print("NO PATH", what, from[1], from[2], "->", port[1], port[2], "start", st(from[1], from[2]), "goal", st(port[1], port[2]),
             "goalW", st(port[1] - 1, port[2]), "goalN", st(port[1], port[2] - 1), "goalS", st(port[1], port[2] + 1))
       self:dump(port[1], port[2], 30, 14, {{port[1], port[2], "@"}})
+      for _, dd in ipairs({{0, -6}, {0, -3}, {0, -2}, {-6, 0}, {0, 6}}) do
+        local st2 = {port[1] + dd[1], port[2] + dd[2]}
+        local r = self:route(st2, {port[1], port[2]}, nil, self.tunnel)
+        print("TRY from", st2[1], st2[2], r and #r or "nil", "nodstate", (self:route(st2, {port[1], port[2]}, nil, self.tunnel, nil, {nodstate = true}) or {}) and "x")
+      end
+      do
+        local seen, todo, n = {[K(from[1], from[2])] = true}, {{from[1], from[2]}}, 0
+        local tgt = K(port[1], port[2] - 6)
+        local minx, maxx, miny, maxy = 1e9, -1e9, 1e9, -1e9
+        while #todo > 0 and n < 60000 do
+          local t = table.remove(todo, 1); n = n + 1
+          minx, maxx, miny, maxy = math.min(minx, t[1]), math.max(maxx, t[1]), math.min(miny, t[2]), math.max(maxy, t[2])
+          for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+            local x, y = t[1] + d[1], t[2] + d[2]
+            if not seen[K(x, y)] and self:free_tile(x, y) and math.abs(x - port[1]) < 60 and math.abs(y - port[2]) < 60 then
+              seen[K(x, y)] = true; todo[#todo + 1] = {x, y}
+            end
+          end
+        end
+        print("FLOOD from start (no tunnels)", n, "reaches north-of-goal", seen[tgt] and "yes" or "no", minx, maxx, miny, maxy)
+      end
       print("-- around the source")
       self:dump(from[1], from[2], 20, 8, {{from[1], from[2], "S"}})
     end
     fail("no belt path for " .. what)
   end
   self:lay_belt(path, port[3])
+  if FDA_DEBUG == "conn" then
+    print("CONN", what, from[1], from[2], "->", port[1], port[2], port[3], "len", #path,
+          "last", path[#path][1], path[#path][2])
+  end
   return #path
 end
 
@@ -1525,7 +1558,7 @@ function Plan:place_smelter(node, near, kit, port, what)
       elseif kind == "coal2" then out, coal = self:place_coal2_column(node.output, bx, y0, 0, f, kit)
       else out, coal = self:place_coal_column(node.output, bx, y0, 0, f, kit) end
       local inport = {bx, y0 - 1, S, reserved = {}}
-      for d = 1, 4 do                         -- the plate belt arrives from the north: keep it open
+      for d = 1, 8 do                         -- the plate belt arrives from the north: keep it open
         local k = K(bx, y0 - d)
         if not self.occ[k] and not self.sc.blocked[k] then
           self.forbidden[k] = true
@@ -1568,12 +1601,16 @@ end
 -- raw source for one edge: its own column (or coal column), routed into `port`
 function Plan:raw_source(edge, port, kit, coal_ports)
   local item, rate = edge.item, edge.rate * 1.2
-  if item == "coal" then
-    self:coal_supply(port, math.max(1, math.ceil(rate - 1e-9)), kit, edge.to .. " (coal)")
+  if item == "coal" or item == "stone" then
+    -- raw ore straight from a mining column (a pair of drills mines ~1 ore/s)
+    self:coal_supply(port, math.max(1, math.ceil(rate - 1e-9)), kit, edge.to .. " (" .. item .. ")", item)
     return
   end
   local last = "?"
+  local nopath = 0
   for rank = 0, 3 do
+    -- the port could not be reached from two sites: it will not be from a third (v0.7d: 179 s spent)
+    if nopath >= 2 then break end
     local snap = self:snapshot()
     local n_coal = #coal_ports
     local ok, err = pcall(function()
@@ -1585,6 +1622,7 @@ function Plan:raw_source(edge, port, kit, coal_ports)
     for i = #coal_ports, n_coal + 1, -1 do coal_ports[i] = nil end
     if type(err) ~= "table" or not err.fda then error(err) end
     last = err.msg
+    if last:find("no belt path", 1, true) then nopath = nopath + 1 end
   end
   fail(last)
 end
@@ -1611,13 +1649,17 @@ function Plan:place_hub(k, near)
       end
       local keep = {[K(ox, oy)] = true}
       for _, o in ipairs(outs) do keep[K(o[1], o[2])] = true end
-      for x = ox, ox + w - 1 do
-        for y = oy, oy + h - 1 do
-          local kk = K(x, y)
-          if not self.occ[kk] and not keep[kk] then self.forbidden[kk] = true end
-        end
+      -- only the tiles behind a splitter's inputs must stay empty (a belt there would feed it);
+      -- forbidding the whole hub rectangle walled some outputs in (v0.7: an output with no way out)
+      for i = 0, k - 2 do
+        local kk = K(ox + 2 * i, oy + i + 1)
+        if not self.occ[kk] and not keep[kk] then self.forbidden[kk] = true end
       end
-      for _, o in ipairs(outs) do self.forbidden[K(o[1], o[2])] = true end   -- reserved until routed
+      -- reserved until routed, with the tile ahead (a belt routed earlier along an output walled it in)
+      for _, o in ipairs(outs) do
+        self.forbidden[K(o[1], o[2])] = true
+        if not self.occ[K(o[1] + 1, o[2])] then self.forbidden[K(o[1] + 1, o[2])] = true end
+      end
       return {entry = self:reserve({ox, oy, E}, 2), outs = outs}
     end)
     if ok then return res end
@@ -1639,7 +1681,9 @@ function Plan:shared_source(group, kit, coal_ports)
   -- upper hub outputs feed the consumers that lie further north
   table.sort(group, function(a, b) return a[2][2] < b[2][2] end)
   local last = "?"
+  local hopeless = false
   for rank = 0, 2 do
+    if hopeless then break end
     local snap = self:snapshot()
     local n_coal = #coal_ports
     local ok, err = pcall(function()
@@ -1660,21 +1704,40 @@ function Plan:shared_source(group, kit, coal_ports)
       for i = 1, #group do idx[i] = i end
       permute(idx, #group)
       local routed, why = false, "?"
+      local bad = {}   -- "i:gi" pairs that failed as the first route of a permutation
       for _, perm in ipairs(perms) do
+        local skip = false
+        for i, gi in ipairs(perm) do if bad[i .. ":" .. gi] then skip = true end end
         local snap2 = self:snapshot()
-        local okp, ep = pcall(function()
+        local okp, ep = true, nil
+        if skip then okp, ep = false, {fda = true, msg = why} else
+        okp, ep = pcall(function()
           for i, gi in ipairs(perm) do
             local o, g = hub.outs[i], group[gi]
-            self.forbidden[K(o[1], o[2])] = nil
-            self:connect(o, g[2], item .. " to " .. g[1].to)
+            self.forbidden[K(o[1], o[2])] = nil; self.forbidden[K(o[1] + 1, o[2])] = nil
+            local okc, ec = pcall(self.connect, self, o, g[2], item .. " to " .. g[1].to)
+            if not okc then
+              -- the first route of a permutation sees the same map every time: remember the failure
+              bad[i .. ":" .. gi] = true
+              error(ec)
+            end
           end
         end)
+        end
         if okp then routed = true break end
         self:restore(snap2)
         if type(ep) ~= "table" or not ep.fda then error(ep) end
         why = ep.msg
       end
-      if not routed then fail(why) end
+      if not routed then
+        -- a consumer no hub output could reach will not be reached from another column either
+        for gi = 1, #group do
+          local all = true
+          for i = 1, #group do if not bad[i .. ":" .. gi] then all = false end end
+          if all then hopeless = true end
+        end
+        fail(why)
+      end
       self.notes[#self.notes + 1] = string.format("%s: one column (%.2f/s) split to %d blocks", item, total, #group)
     end)
     if ok then return true end
@@ -2035,8 +2098,19 @@ function Plan:water_source(port)
   fail("no water for the chemical plants within 350 tiles")
 end
 
+-- step timings for the test harness (game profilers; nothing offline)
+M.steps = {}
+local function prof_start()
+  if helpers and helpers.create_profiler then return helpers.create_profiler() end
+end
+local function prof_note(label, pr)
+  if pr then pr.stop(); M.steps[#M.steps + 1] = {"", label, " ", pr} end
+end
+
 function M.plan_graph(sc, graph, kit)
+  M.steps = {}
   local last_err, errs = "unknown", {}
+  local short_n, short_msg = 0, nil
   local final = graph.nodes.final
   local c0 = {sc.center.x, sc.center.y}
   local probe = new_plan(sc)
@@ -2046,6 +2120,8 @@ function M.plan_graph(sc, graph, kit)
     p.pole = kit.pole
     p.tunnel = kit.ug and true or false
     p.pumps = kit.pump
+    local pr_site = prof_start()
+    local pr = prof_start()
     local ok, err = pcall(function()
       local placed = {}          -- node id -> {ports, out}
       local fx, fy = finals[fi][2] + 2, finals[fi][3] + 2
@@ -2054,6 +2130,23 @@ function M.plan_graph(sc, graph, kit)
       p.block_at = {fx, fy}
       p.notes[#p.notes + 1] = string.format("%s final block at (%d,%d)", graph.product, fx, fy)
       local coal_ports, raws = {}, {}
+      -- a node feeding several blocks (steel, circuits, advanced circuits for production science)
+      -- sends its belt through a splitter hub, one hub output per consumer
+      local ncons = {}
+      for _, e in ipairs(graph.edges) do
+        if e.from ~= "raw" and not e.out then ncons[e.from] = (ncons[e.from] or 0) + 1 end
+      end
+      local function deliver(from, out, port, what)
+        local k = ncons[from] or 1
+        if k < 2 then p:connect(out, port, what) return nil end
+        if not kit.split then fail(from .. " feeds " .. k .. " blocks: splitters are not researched") end
+        local hub = p:place_hub(k, {(out[1] * 2 + port[1]) / 3, (out[2] * 2 + port[2]) / 3})
+        p:connect(out, hub.entry, from .. " trunk")
+        local o = table.remove(hub.outs, 1)
+        p.forbidden[K(o[1], o[2])] = nil; p.forbidden[K(o[1] + 1, o[2])] = nil
+        p:connect(o, port, what)
+        return hub.outs
+      end
       for _, edge in ipairs(graph.edges) do
         local target = placed[edge.to]
         if not target then fail("graph order: " .. edge.to .. " not placed before its inputs") end
@@ -2063,7 +2156,20 @@ function M.plan_graph(sc, graph, kit)
         else
           local node = graph.nodes[edge.from]
           local done, last = false, "?"
-          if placed[edge.from] then
+          if placed[edge.from] and placed[edge.from].hub then
+            -- the next splitter hub output of a shared node; the nearest free one
+            local hub = placed[edge.from].hub
+            local bi, bd = nil, math.huge
+            for i, o in ipairs(hub) do
+              local d = math.abs(o[1] - port[1]) + math.abs(o[2] - port[2])
+              if d < bd then bi, bd = i, d end
+            end
+            if not bi then fail(edge.from .. ": no hub output left") end
+            local o = table.remove(hub, bi)
+            p.forbidden[K(o[1], o[2])] = nil; p.forbidden[K(o[1] + 1, o[2])] = nil
+            p:connect(o, port, edge.from .. " to " .. edge.to)
+            done = true
+          elseif placed[edge.from] then
             -- a node with several outputs (the oil block) is placed once; later edges use its other outputs
             local src = placed[edge.from].outs and placed[edge.from].outs[edge.out]
             if not src then fail(edge.from .. ": no output for " .. tostring(edge.out)) end
@@ -2072,9 +2178,12 @@ function M.plan_graph(sc, graph, kit)
           elseif node.smelter then
             local snap = p:snapshot()
             local okS, eS = pcall(function()
-              local sm = p:place_smelter(node, {port[1] - 8, port[2] - 8}, kit, port, node.output .. " to " .. edge.to)
+              local shared = (ncons[edge.from] or 1) > 1
+              local sm = p:place_smelter(node, {port[1] - 8, port[2] - 8}, kit, not shared and port or nil,
+                                         node.output .. " to " .. edge.to)
               if sm.coal then coal_ports[#coal_ports + 1] = {sm.coal, node.output} end
               placed[edge.from] = {ports = {["in"] = sm.port}}
+              if shared then placed[edge.from].hub = deliver(edge.from, sm.out, port, node.output .. " to " .. edge.to) end
             end)
             if okS then done = true else
               p:restore(snap)
@@ -2088,9 +2197,13 @@ function M.plan_graph(sc, graph, kit)
               local okB, eB = pcall(function()
                 local bx, by = sites[si][2] + 2, sites[si][3] + 2
                 local ports_b, out, outs = p:place_gblock(node, bx, by)
-                if outs then out = outs[edge.out] end
-                p:connect(out, port, edge.from .. " to " .. edge.to)
-                placed[edge.from] = {ports = ports_b, outs = outs}
+                local hub
+                if outs then
+                  p:connect(outs[edge.out], port, edge.from .. " to " .. edge.to)
+                else
+                  hub = deliver(edge.from, out, port, edge.from .. " to " .. edge.to)
+                end
+                placed[edge.from] = {ports = ports_b, outs = outs, hub = hub}
                 p.notes[#p.notes + 1] = string.format("%s block (%d machines) at (%d,%d)", node.product, node.machines, bx, by)
               end)
               if okB then done = true break end
@@ -2102,6 +2215,7 @@ function M.plan_graph(sc, graph, kit)
           if not done then fail(edge.from .. ": " .. last) end
         end
       end
+      prof_note("site " .. fi .. " blocks", pr); pr = prof_start()
       -- fluids first (pipes are the hardest to fit), then belts
       local belts_raw = {}
       -- water first (a short pipe next to the block), then crude; if that fails the other order
@@ -2125,6 +2239,7 @@ function M.plan_graph(sc, graph, kit)
         if r[1].item ~= "water" and r[1].item ~= "crude-oil" then belts_raw[#belts_raw + 1] = r end
       end
       raws = belts_raw
+      prof_note("site " .. fi .. " fluids", pr); pr = prof_start()
       -- raw materials: one shared column per item when splitters are available
       local groups, order = {}, {}
       for _, r in ipairs(raws) do
@@ -2135,29 +2250,51 @@ function M.plan_graph(sc, graph, kit)
       table.sort(order, function(a, b) return #groups[a] > #groups[b] end)
       for _, it in ipairs(order) do
         local grp = groups[it]
+        -- one column feeds at most ~6 items/s (longer columns rarely fit on a patch): share the
+        -- smaller demands, give the big ones their own columns
+        table.sort(grp, function(a, b) return a[1].rate < b[1].rate end)
+        local share, alone, sum = {}, {}, 0
+        for _, r in ipairs(grp) do
+          if (sum + r[1].rate) * 1.2 <= 6 then share[#share + 1] = r; sum = sum + r[1].rate
+          else alone[#alone + 1] = r end
+        end
         local shared = false
         local why
-        if #grp >= 2 and kit.split and it ~= "coal" then shared, why = p:shared_source(grp, kit, coal_ports) end
-        if FDA_DEBUG and #grp >= 2 and not shared then print("shared source failed", it, why) end
-        if not shared then
-          for _, r in ipairs(grp) do p:raw_source(r[1], r[2], kit, coal_ports) end
-        end
+        if #share >= 2 and kit.split and it ~= "coal" and it ~= "stone" then shared, why = p:shared_source(share, kit, coal_ports) end
+        if FDA_DEBUG and #share >= 2 and not shared then print("shared source failed", it, why) end
+        if not shared then for _, r in ipairs(share) do alone[#alone + 1] = r end end
+        for _, r in ipairs(alone) do p:raw_source(r[1], r[2], kit, coal_ports) end
       end
+      prof_note("site " .. fi .. " raw", pr); pr = prof_start()
       local net = {}
       for _, cp in ipairs(coal_ports) do net[#net + 1] = {cp[1], cp[2] .. " furnaces", 0.08} end
       if #net > 0 then p:coal_network(net, kit) end
+      prof_note("site " .. fi .. " coal", pr); pr = prof_start()
       if kit.power == "solar" then
         p:solar_field({p.block_at[1] + 5, p.block_at[2] + 5})
       elseif kit.power == "steam" then
         p:steam_power({p.block_at[1] + 5, p.block_at[2] + 5}, kit)
       end
+      prof_note("site " .. fi .. " power", pr); pr = prof_start()
       p.wire_list = p:wires()
       p.kit = kit
+      prof_note("site " .. fi .. " wires", pr)
     end)
+    prof_note("site " .. fi .. " total" .. (ok and "" or (" FAIL " .. tostring(type(err) == "table" and err.msg or err))), pr_site)
     if ok then return p end
     if type(err) == "table" and err.fda then
       last_err = err.msg
       errs[#errs + 1] = string.format("site %d (%d,%d): %s", fi, finals[fi][2], finals[fi][3], err.msg)
+      -- the same ore shortage at three factory sites in a row: the map has too little of that ore
+      -- here, and nine more sites would only spend minutes finding that out (v0.7f: 161 s)
+      if err.msg:find("^no free .* site") then
+        short_n = (short_msg == err.msg) and short_n + 1 or 1
+        short_msg = err.msg
+        if short_n >= 3 then
+          errs[#errs + 1] = "stopped: not enough ore near here (stand closer to bigger ore patches)"
+          break
+        end
+      else short_n, short_msg = 0, nil end
       if FDA_DEBUG then print("SITEFAIL", errs[#errs]) end
     else error(err) end
   end

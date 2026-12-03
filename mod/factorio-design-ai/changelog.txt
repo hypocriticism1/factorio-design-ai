@@ -1,4 +1,21 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.7.0
+Date: 2026-12-03
+  Features:
+    - Production science pack (10/min): electric furnaces, productivity modules, rails, iron sticks,
+      advanced circuits, circuits, cable, two steel lines, stone bricks, raw stone and the oil block.
+    - A block that feeds several blocks sends its belt through a splitter hub.
+    - Raw stone (like coal) goes straight from a mining column to the blocks that use it.
+  Changes:
+    - Two-item input belts: both items side-load, each onto its own lane (an ore belt fed straight
+      in filled both lanes and kept the other item out).
+    - Large raw demands get their own ore columns; smaller ones share a column (at most ~6/s each).
+    - Splitter hubs keep the tile in front of each output free until it is routed.
+    - Steam power: boilers may stand up to 60 tiles from the offshore pump.
+    - A port that two mining sites could not reach is given up sooner.
+    - Planning stops after the same ore shortage at three factory sites.
+    - Production science scans 200 tiles around the player (others 128).
+---------------------------------------------------------------------------------------------------
 Version: 0.6.1
 Date: 2026-11-29
   Changes:

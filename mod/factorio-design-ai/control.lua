@@ -6,7 +6,7 @@ local applier = require("scripts.apply")
 
 local DEFAULT_RADIUS = 128
 local PRODUCTS = {"electronic-circuit", "automation-science-pack", "logistic-science-pack", "military-science-pack",
-                  "chemical-science-pack", "plastic-bar"}
+                  "chemical-science-pack", "production-science-pack", "plastic-bar"}
 local COLORS = {
   ["transport-belt"] = {0.9, 0.75, 0.1}, ["electric-mining-drill"] = {0.2, 0.6, 1.0},
   ["electric-furnace"] = {1.0, 0.4, 0.2}, ["assembling-machine-2"] = {0.3, 0.9, 0.3},
@@ -101,6 +101,8 @@ local function make_plan(surface, force, center, radius, opts, product)
   if #miss > 0 then
     return nil, "research these recipes first: " .. table.concat(miss, ", "), miss
   end
+  -- big factories need more ore than the default circle holds
+  radius = math.max(radius, ({["production-science-pack"] = 200})[product] or 0)
   local t_gen = helpers.create_profiler()
   surface.request_to_generate_chunks(center, math.ceil((radius + 110) / 32))
   surface.force_generate_chunk_requests()
@@ -130,7 +132,7 @@ local function make_plan(surface, force, center, radius, opts, product)
     return nil, "this product needs mid-game buildings (assembling machine 2, fast inserters, medium poles)"
   end
   t_plan.stop()
-  if not p then return nil, err, nil, {gen = t_gen, scan = t_scan, plan = t_plan} end
+  if not p then return nil, err, nil, {gen = t_gen, scan = t_scan, plan = t_plan, steps = planner.steps} end
   local ents = {}
   for i, e in ipairs(p.ents) do
     ents[i] = {name = e.name, x = e.x, y = e.y, w = e.w, h = e.h, dir = e.dir, recipe = e.recipe, ug = e.ug}
@@ -147,7 +149,7 @@ local function make_plan(surface, force, center, radius, opts, product)
   return {surface = surface.index, entities = ents, wires = p.wire_list or {}, notes = notes, kit = kit,
           product = product, rate_per_min = block.rate_per_min,
           block_at = p.block_at, area = {{x1, y1}, {x2, y2}}, enemies = sc.enemies, removable = sc.removable,
-          timing = {gen = t_gen, scan = t_scan, plan = t_plan}}
+          timing = {gen = t_gen, scan = t_scan, plan = t_plan, steps = planner.steps}}
 end
 
 local function clear_preview(s)

@@ -13,6 +13,7 @@ Products, measured in Factorio 2.1.25 (10-minute runs on fresh random maps, rate
 | Logistic science pack | 30/min (30.0 on 4 maps) | 45/min (45.2) | 45/min (45.0 to 45.4 on 3 maps) |
 | Military science pack | - | 18/min (17.6 to 18.4 on 5 maps) | 18/min (17.6 on 2 maps) |
 | Chemical science pack | - | 15/min (14.4 to 15.6 on 4 maps, 20-minute runs) | 15/min (14.4 with solar) |
+| Production science pack | - | 10/min (9.6 to 11.4 on 3 maps, 20-minute runs) | 10/min (9.6 with solar) |
 | Plastic bar (+ sulfur) | - | 45/min plastic | 45/min plastic |
 
 Military science is built from several blocks joined by belts: firearm magazines, piercing rounds (steel and
@@ -24,6 +25,11 @@ plant) stands next to the rest of the factory; pumpjacks go on the nearest oil f
 1000 tiles away, and a crude oil pipeline brings the oil in. Long pipes get a pump every 150 tiles (Factorio 2
 stops fluid in longer pipelines) and a power line beside them for the pumps and pumpjacks. Engines (steel, pipes,
 gears), advanced circuits (circuits, plastic, cable) and sulfur feed the final assemblers.
+
+Production science (electric furnaces, productivity modules, rails) is the biggest plan: about 4,000
+entities, 26 assemblers, two steel lines, the oil block for plastic and raw stone for the rails. Blocks that
+feed two others (circuits, advanced circuits) send their belt through a splitter. It scans 200 tiles around
+you instead of 128, because it needs more ore.
 
 The buildings come from what you have researched:
 
@@ -49,7 +55,7 @@ The mod tells you which recipes are missing before it plans.
 
 ## Commands and remote interface
 
-* `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`, `military-science-pack`, `chemical-science-pack`, `plastic-bar`)
+* `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`, `military-science-pack`, `chemical-science-pack`, `production-science-pack`, `plastic-bar`)
 * `remote.call("factorio-design-ai", "plan", surface_index, {x=, y=}, radius, {power = "steam"}, product)` returns a plan
   (`{entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}, notes = {...}}`) or `{error = msg}`.
 * `remote.call("factorio-design-ai", "apply", plan, force_name, "ghost" | "instant")` places any plan,
@@ -60,14 +66,14 @@ The mod tells you which recipes are missing before it plans.
 `mod/fda-modtest` is a test mod that sets a research state (early, mid, all), plans and places through the remote
 interface on a fresh map, lets the factory run for 36,000 ticks and records production statistics, machine states
 and diagnostics. `scripts/make_modtest_package.py` builds a Windows package that runs it with `--benchmark`.
-All runs are in `reports/mod/`; v0.6i is the latest (8 runs, all at target: chemical science 14.4 to 14.8/min on 4 maps, ghost mode included; planning 2 to 4 seconds). For oil products the test also records the map around the plan (`fda-scan.txt`) so failures can be replayed offline. In ghost mode the test
+All runs are in `reports/mod/`; v0.7e and v0.7f are the latest (production science 9.6 to 11.4/min on 3 maps, ghost and solar included; chemical, military re-checked). For oil products the test also records the map around the plan (`fda-scan.txt`) so failures can be replayed offline. In ghost mode the test
 stands in for construction robots by reviving the ghosts and inserting the starting coal. The test builds by script,
 so it does not check that you have the items in your inventory.
 
 ## Limits (v0.6)
 
-* Six products, each at a fixed rate per research stage. Production (purple) and utility (yellow) science are not planned yet.
-* Planning takes 2 to 4 seconds for chemical science and under 2.5 seconds for the rest; the game pauses meanwhile.
+* Seven products, each at a fixed rate per research stage. Utility (yellow) science is not planned yet.
+* Planning takes 2 to 7 seconds for chemical and production science and under 2.5 seconds for the rest; the game pauses meanwhile. When ore is short near you it stops after three factory sites and says so.
 * Oil must be in the explored (generated) map. A small oil field may give less crude than needed (the plan says how much).
 * Steam power needs water within about 200 tiles; coal belts can get long (100 to 400 tiles) when nearby coal is taken.
 * Steam power needs a few coal by hand to start (boilers and burner inserters).

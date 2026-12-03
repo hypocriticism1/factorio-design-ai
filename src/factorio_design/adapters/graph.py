@@ -52,11 +52,16 @@ def row_block(recipe: str, n: int, in1: list[str], in2: str | None = None, final
             add(BELT, x, 7, E)
     inputs, forbidden = [], [(W_, 1), (-1, 0)]
     if len(in1) == 2:
+        # both inputs side-load, each onto its own lane: in1a from the north (left lane), in1b from
+        # the south (right lane). A belt fed straight in can fill both lanes (ore from a mining
+        # column does) and would block the other input (v0.7d: stone filled the rail block's belt,
+        # steel could not get on). The stub at x=-3 keeps x=-2 straight, so it side-loads.
+        add(BELT, -3, 1, E)
         add(BELT, -2, 1, E)
         add(BELT, -1, 1, E)
-        inputs += [{"name": "in1a", "item": in1[0], "x": -3, "y": 1, "dir": E},
+        inputs += [{"name": "in1a", "item": in1[0], "x": -2, "y": 0, "dir": S},
                    {"name": "in1b", "item": in1[1], "x": -1, "y": 2, "dir": N}]
-        forbidden += [(-2, 0), (-3, 0)]
+        forbidden += [(-3, 0), (-4, 1)]
     else:
         inputs.append({"name": "in1", "item": in1[0], "x": -1, "y": 1, "dir": E})
     if in2:
@@ -248,8 +253,62 @@ def chemical(tier: str = "mid") -> dict:
     return {"product": "chemical-science-pack", "tier": tier, "rate_per_min": 15, "nodes": nodes, "edges": edges}
 
 
+def production(tier: str = "mid") -> dict:
+    """Production science pack, 10/min (mid tier, assembling machine 2 at speed 0.75; Factorio 2:
+    1 electric furnace + 1 productivity module + 30 rails -> 3 packs in 21 s).
+    Per second at 10/min (0.0556 crafts/s): final 2 machines (28 s), electric furnace 1 (6.7 s),
+    productivity module 2 (20 s), rails 2 (1.67/s; a long-handed inserter moves ~1.2/s), iron
+    sticks 1, advanced circuits 5 (8 s, 0.556/s), circuits 2 (1.39/s), copper cable 4 + 3, steel
+    furnaces (1.39/s), stone bricks, raw stone for the rails and the oil block for plastic (1.11/s).
+    Circuits and advanced circuits feed two blocks each through a splitter hub; steel has two smelter
+    columns (one iron column for all of it would need 18 drills on one patch)."""
+    nodes = {
+        "final": row_block("production-science-pack", 2, ["electric-furnace", "productivity-module"], "rail",
+                           final=True, tier=tier),
+        "efurnace": row_block("electric-furnace", 1, ["steel-plate", "stone-brick"], "advanced-circuit", tier=tier),
+        "module": row_block("productivity-module", 2, ["advanced-circuit"], "electronic-circuit", tier=tier),
+        "rails": row_block("rail", 2, ["stone", "steel-plate"], "iron-stick", tier=tier),
+        "advanced": row_block("advanced-circuit", 5, ["electronic-circuit", "plastic-bar"], "copper-cable", tier=tier),
+        "steel_f": {"smelter": True, "input": "iron-plate", "output": "steel-plate", "rate": 0.56},
+        "steel_r": {"smelter": True, "input": "iron-plate", "output": "steel-plate", "rate": 0.83},
+        "sticks": row_block("iron-stick", 1, ["iron-plate"], tier=tier),
+        "circuits": row_block("electronic-circuit", 2, ["iron-plate"], "copper-cable", tier=tier),
+        "oil": oil_block(final=False),
+        "cable_adv": row_block("copper-cable", 3, ["copper-plate"], tier=tier),
+        "cable_circ": row_block("copper-cable", 4, ["copper-plate"], tier=tier),
+    }
+    edges = [
+        {"to": "final", "port": "in1a", "from": "efurnace"},
+        {"to": "final", "port": "in1b", "from": "module"},
+        {"to": "final", "port": "in2", "from": "rails"},
+        {"to": "efurnace", "port": "in2", "from": "advanced"},
+        {"to": "efurnace", "port": "in1a", "from": "steel_f"},
+        {"to": "efurnace", "port": "in1b", "from": "raw", "item": "stone-brick", "rate": 0.56},
+        {"to": "module", "port": "in1", "from": "advanced"},
+        {"to": "module", "port": "in2", "from": "circuits"},
+        {"to": "rails", "port": "in1b", "from": "steel_r"},
+        {"to": "rails", "port": "in1a", "from": "raw", "item": "stone", "rate": 0.83},
+        {"to": "rails", "port": "in2", "from": "sticks"},
+        {"to": "advanced", "port": "in1a", "from": "circuits"},
+        {"to": "advanced", "port": "in1b", "from": "oil", "out": "plastic-bar"},
+        {"to": "advanced", "port": "in2", "from": "cable_adv"},
+        {"to": "circuits", "port": "in2", "from": "cable_circ"},
+        {"to": "oil", "port": "crude", "from": "raw", "item": "crude-oil", "rate": 25},
+        {"to": "oil", "port": "water", "from": "raw", "item": "water", "rate": 2},
+        {"to": "oil", "port": "coal", "from": "raw", "item": "coal", "rate": 0.56},
+        {"to": "steel_f", "port": "in", "from": "raw", "item": "iron-plate", "rate": 2.8},
+        {"to": "steel_r", "port": "in", "from": "raw", "item": "iron-plate", "rate": 4.15},
+        {"to": "sticks", "port": "in1", "from": "raw", "item": "iron-plate", "rate": 0.42},
+        {"to": "circuits", "port": "in1", "from": "raw", "item": "iron-plate", "rate": 1.39},
+        {"to": "cable_adv", "port": "in1", "from": "raw", "item": "copper-plate", "rate": 1.39},
+        {"to": "cable_circ", "port": "in1", "from": "raw", "item": "copper-plate", "rate": 2.08},
+    ]
+    return {"product": "production-science-pack", "tier": tier, "rate_per_min": 10, "nodes": nodes, "edges": edges}
+
+
 GRAPHS = {"mid": {"military-science-pack": military("mid"), "plastic-bar": oil_test(),
-                  "chemical-science-pack": chemical("mid")}}
+                  "chemical-science-pack": chemical("mid"),
+                  "production-science-pack": production("mid")}}
 
 
 def to_lua() -> str:

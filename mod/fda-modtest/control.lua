@@ -16,14 +16,16 @@ local TECHS = {
          "electric-energy-distribution-1", "advanced-material-processing",
          "military", "military-2", "stone-wall", "military-science-pack",
          "oil-processing", "plastics", "sulfur-processing", "fluid-handling",
-         "advanced-circuit", "engine", "chemical-science-pack"},
+         "advanced-circuit", "engine", "chemical-science-pack",
+         "railway", "productivity-module", "advanced-material-processing-2", "production-science-pack"},
 }
 local STAT_EVERY = 3600
 local ITEMS = {"iron-ore", "copper-ore", "iron-plate", "copper-plate", "copper-cable", "electronic-circuit",
                "iron-gear-wheel", "transport-belt", "inserter", "automation-science-pack", "logistic-science-pack", "coal",
                "military-science-pack", "piercing-rounds-magazine", "grenade", "stone-wall", "steel-plate",
                "stone-brick", "firearm-magazine", "stone", "plastic-bar", "sulfur",
-               "pipe", "engine-unit", "advanced-circuit", "chemical-science-pack"}
+               "pipe", "engine-unit", "advanced-circuit", "chemical-science-pack",
+               "rail", "iron-stick", "productivity-module", "electric-furnace", "production-science-pack"}
 local F = "fda-modtest.txt"
 
 local function out(t, append) helpers.write_file(F, t, append) end
@@ -56,7 +58,7 @@ local function run()
   -- pipes the crude oil to a factory at the start).
   local center, radius = {x = 0, y = 0}, 128
   local oil_dist = 0
-  if PRODUCT == "plastic-bar" or PRODUCT == "chemical-science-pack" then
+  if PRODUCT == "plastic-bar" or PRODUCT == "chemical-science-pack" or PRODUCT == "production-science-pack" then
     for _, r in ipairs({256, 512, 800}) do
       s.request_to_generate_chunks({0, 0}, math.ceil(r / 32))
       s.force_generate_chunk_requests()
@@ -79,7 +81,7 @@ local function run()
       end
     end
   end
-  if PRODUCT == "chemical-science-pack" or PRODUCT == "plastic-bar" then
+  if PRODUCT == "chemical-science-pack" or PRODUCT == "plastic-bar" or PRODUCT == "production-science-pack" then
     -- record the map for offline planner tests (same format as fda-sim's fda-scan.txt)
     local r = math.max(radius + 100, oil_dist + 150)
     s.request_to_generate_chunks({center.x, center.y}, math.ceil(r / 32) + 1)
@@ -97,6 +99,10 @@ local function run()
       local b = c.bounding_box
       lines[#lines + 1] = string.format("C\t%.1f\t%.1f\t%.1f\t%.1f", b.left_top.x, b.left_top.y, b.right_bottom.x, b.right_bottom.y)
     end
+    for _, e in pairs(s.find_entities_filtered{area = area, force = "enemy"}) do
+      local b = e.bounding_box
+      lines[#lines + 1] = string.format("E\t%.1f\t%.1f\t%.1f\t%.1f", b.left_top.x, b.left_top.y, b.right_bottom.x, b.right_bottom.y)
+    end
     helpers.write_file("fda-scan.txt", table.concat(lines, "\n") .. "\n")
   end
   prof.reset()
@@ -105,6 +111,7 @@ local function run()
   out({"", "PLANTIME\t", prof, "\n"}, true)
   if plan.timing then
     out({"", "TIME\tgen ", plan.timing.gen, "\tscan ", plan.timing.scan, "\tplan ", plan.timing.plan, "\n"}, true)
+    for _, st in ipairs(plan.timing.steps or {}) do out({"", "STEP\t", st, "\n"}, true) end
   end
   if plan.error then
     out("PLANFAIL\t" .. plan.error .. "\n", true)
@@ -187,7 +194,22 @@ local function stats()
       local k = e.name .. ":" .. status_name(e.status)
       if e.type == "assembling-machine" then
         local ok, rc = pcall(function() return e.get_recipe() end)
-        if ok and rc then k = "AM[" .. rc.name .. "]:" .. status_name(e.status) end
+        if ok and rc then
+          k = "AM[" .. rc.name .. "]:" .. status_name(e.status)
+          if e.status == defines.entity_status.item_ingredient_shortage then
+            -- which ingredient is missing
+            local okI, inv = pcall(function()
+              return e.get_inventory(defines.inventory.crafter_input or defines.inventory.assembling_machine_input)
+            end)
+            if not okI then inv = nil end
+            for _, ing in pairs(inv and rc.ingredients or {}) do
+              if ing.type == "item" and inv and inv.get_item_count(ing.name) < ing.amount then
+                local mk = "MISS[" .. rc.name .. "]:" .. ing.name
+                counts[mk] = (counts[mk] or 0) + 1
+              end
+            end
+          end
+        end
       end
       counts[k] = (counts[k] or 0) + 1
     end

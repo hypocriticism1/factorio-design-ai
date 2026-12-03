@@ -4,6 +4,7 @@ FDA_DEBUG = os.getenv("FDA_DEBUG")
 package.path = "factorio-design-ai/?.lua;" .. package.path
 prototypes = {entity = dofile(arg[1])}
 local res, water, cliffs = {}, {}, {}
+local enemies = {}
 for line in io.lines(arg[2]) do
   local f = {}
   for p in line:gmatch("[^\t]+") do f[#f + 1] = p end
@@ -13,6 +14,9 @@ for line in io.lines(arg[2]) do
   elseif f[1] == "W" then water[#water + 1] = {position = {x = tonumber(f[2]), y = tonumber(f[3])}}
   elseif f[1] == "C" then
     cliffs[#cliffs + 1] = {type = "cliff", force = {name = "neutral"},
+      bounding_box = {left_top = {x = tonumber(f[2]), y = tonumber(f[3])}, right_bottom = {x = tonumber(f[4]), y = tonumber(f[5])}}}
+  elseif f[1] == "E" then
+    enemies[#enemies + 1] = {type = "unit-spawner", force = {name = "enemy"},
       bounding_box = {left_top = {x = tonumber(f[2]), y = tonumber(f[3])}, right_bottom = {x = tonumber(f[4]), y = tonumber(f[5])}}}
   end
 end
@@ -37,7 +41,7 @@ local surface = {
     if q.name == "crude-oil" then return filt(res, q.area, "crude-oil") end
     if q.type == "resource" then return filt(res, q.area) end
     if q.type == "cliff" then return filt(cliffs, q.area) end
-    if q.invert then return {} end
+    if q.invert then return filt(enemies, q.area) end
     local all = {}
     for _, e in ipairs(filt(res, q.area)) do all[#all + 1] = e end
     for _, e in ipairs(filt(cliffs, q.area)) do all[#all + 1] = e end
@@ -81,6 +85,7 @@ local KITS = {
                    power = "solar", ug = true, split = true, pump = true},
   ["early-steam"] = {tier = "early", furnace = "stone-furnace", pole = "small-electric-pole", ins = "inserter", power = "steam", ug = true, split = true, pump = true},
   ["mid-steel-steam"] = {tier = "mid", furnace = "steel-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", coal_feed = "long", ug = true, split = true, pump = true},
+  ["mid-elec-steam"] = {tier = "mid", furnace = "electric-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", ug = true, split = true, pump = true},
 }
 local kit = KITS[arg[5] or "mid-solar-legacy"]
 local p, err
