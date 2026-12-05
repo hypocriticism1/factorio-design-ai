@@ -73,6 +73,9 @@ local function make_kit(force, power)
     end
   end
   kit.power = power
+  -- construction robots build the plan from a hub (robot mode)
+  kit.can_robots = (en("roboport") and en("construction-robot") and en("storage-chest")) or nil
+  kit.bootsolar = (en("solar-panel") and en("accumulator")) or nil
   return kit, miss, notes
 end
 
@@ -95,8 +98,18 @@ end
 local function make_plan(surface, force, center, radius, opts, product)
   product = product or PRODUCTS[1]
   opts = opts or {}
+  -- (steam stays possible: robots keep the boilers fed from a coal reserve in the hub)
   local kit, miss, knotes = make_kit(force, opts.power)
   if opts.kit then kit = opts.kit end
+  if opts.robots then
+    if not kit.can_robots then
+      return nil, "robot construction needs roboports, construction robots and storage chests researched", {}
+    end
+    if not kit.bootsolar then
+      return nil, "robot construction needs solar panels and accumulators researched: they power the robot hub until the factory's power plant runs", {}
+    end
+    kit.robots = true
+  end
   for _, r in ipairs(missing_recipes(force, product, kit.tier)) do miss[#miss + 1] = r end
   if #miss > 0 then
     return nil, "research these recipes first: " .. table.concat(miss, ", "), miss
@@ -135,7 +148,8 @@ local function make_plan(surface, force, center, radius, opts, product)
   if not p then return nil, err, nil, {gen = t_gen, scan = t_scan, plan = t_plan, steps = planner.steps} end
   local ents = {}
   for i, e in ipairs(p.ents) do
-    ents[i] = {name = e.name, x = e.x, y = e.y, w = e.w, h = e.h, dir = e.dir, recipe = e.recipe, ug = e.ug, prio = e.prio}
+    ents[i] = {name = e.name, x = e.x, y = e.y, w = e.w, h = e.h, dir = e.dir, recipe = e.recipe, ug = e.ug, prio = e.prio,
+               stage = e.stage, hub = e.hub, early = e.early}
   end
   local x1, y1, x2, y2 = math.huge, math.huge, -math.huge, -math.huge
   for _, e in ipairs(ents) do
@@ -148,7 +162,7 @@ local function make_plan(surface, force, center, radius, opts, product)
   local block = graph or planner.block(product, kit.tier)
   return {surface = surface.index, entities = ents, wires = p.wire_list or {}, notes = notes, kit = kit,
           product = product, rate_per_min = block.rate_per_min,
-          block_at = p.block_at, probes = p.probes, area = {{x1, y1}, {x2, y2}}, enemies = sc.enemies, removable = sc.removable,
+          block_at = p.block_at, probes = p.probes, robots = kit.robots, area = {{x1, y1}, {x2, y2}}, enemies = sc.enemies, removable = sc.removable,
           timing = {gen = t_gen, scan = t_scan, plan = t_plan, steps = planner.steps}}
 end
 
@@ -206,8 +220,14 @@ local function build_gui(player)
   t.add{type = "label", caption = {"fda.mode"}}
   local allowed = instant_allowed(player)
   if not allowed and s.mode == "instant" then s.mode = "ghost" end
-  t.add{type = "drop-down", name = "fda_mode", items = {{"fda.mode-ghost"}, {"fda.mode-instant"}},
-        selected_index = s.mode == "instant" and 2 or 1}.enabled = allowed
+  -- ghost / robots for everyone; instant only where allowed (cheat)
+  local modes = {"ghost", "robots"}
+  local items = {{"fda.mode-ghost"}, {"fda.mode-robots"}}
+  if allowed then modes[3] = "instant"; items[3] = {"fda.mode-instant"} end
+  local msel = 1
+  for i, m in ipairs(modes) do if m == s.mode then msel = i end end
+  s.modes = modes
+  t.add{type = "drop-down", name = "fda_mode", items = items, selected_index = msel}
   local b = f.add{type = "flow", name = "fda_buttons", direction = "horizontal"}
   b.add{type = "button", name = "fda_plan", caption = {"fda.plan"}}
   b.add{type = "button", name = "fda_apply", caption = {"fda.apply"}, enabled = s.plan ~= nil}
@@ -226,7 +246,8 @@ end
 
 local function do_plan(player)
   local s = pstate(player.index)
-  local ok, plan, err = pcall(make_plan, player.surface, player.force, player.position, s.radius, {power = s.power}, s.product)
+  local ok, plan, err = pcall(make_plan, player.surface, player.force, player.position, s.radius,
+                              {power = s.power, robots = s.mode == "robots"}, s.product)
   if not ok then plan, err = nil, plan end
   if not plan then
     s.plan = nil
@@ -251,13 +272,26 @@ local function do_apply(player)
   if not s.plan then player.print({"fda.no-plan"}) return end
   local mode = s.mode
   if mode == "instant" and not instant_allowed(player) then mode = "ghost" end
+  if mode == "robots" and not s.plan.robots then
+    player.print({"fda.replan-robots"})
+    return
+  end
+  if mode ~= "robots" and s.plan.robots then mode = "robots" end
   local r = applier.apply(game.surfaces[s.plan.surface], player.force, s.plan, {mode = mode, player = player})
+  if mode == "robots" and #r.missing > 0 then
+    local parts = {}
+    for _, m in ipairs(r.missing) do parts[#parts + 1] = string.format("[item=%s] %d", m[1], m[2]) end
+    player.print({"fda.robots-missing", table.concat(parts, "  ")})
+    set_status(player, {"missing: " .. table.concat(parts, "  ")})
+    return
+  end
   clear_preview(s)
   local msg = string.format("%s: placed %d, failed %d, wires %d (failed %d), cleared %d trees/rocks",
                             mode, r.placed, r.failed, r.wires, r.wires_failed, r.cleared)
   player.print(msg)
   for _, e in ipairs(r.errors) do player.print("  " .. e) end
   if mode == "ghost" and s.plan.kit and s.plan.kit.power == "steam" then player.print({"fda.steam-start"}) end
+  if mode == "robots" then player.print({"fda.robots-started", r.stage1 or 0, r.staged or 0}) end
   set_status(player, {msg})
   s.plan = nil
 end
@@ -297,7 +331,10 @@ script.on_event(defines.events.on_gui_selection_state_changed, function(event)
     if player.gui.screen.fda_frame then build_gui(player) end
   end
   if event.element.name == "fda_mode" then
-    pstate(event.player_index).mode = event.element.selected_index == 2 and "instant" or "ghost"
+    local s = pstate(event.player_index)
+    local m = (s.modes or {"ghost", "robots", "instant"})[event.element.selected_index] or "ghost"
+    if (m == "robots") ~= (s.mode == "robots") then s.plan = nil; clear_preview(s) end
+    s.mode = m
   end
 end)
 
@@ -353,7 +390,9 @@ remote.add_interface("factorio-design-ai", {
     if not ok then return {error = tostring(plan)} end
     return plan or {error = tostring(err), missing_recipes = miss, timing = timing}
   end,
-  apply = function(plan, force_name, mode)
+  bill = function(plan, robots) return applier.bill(plan, robots) end,
+  robot_events = function() return storage.fda_events or {} end,
+  apply = function(plan, force_name, mode, opts)
     local surface = game.surfaces[plan.surface or 1]
     local force = game.forces[force_name or "player"]
     if plan.entities and not plan.entities[1].w then
@@ -363,7 +402,9 @@ remote.add_interface("factorio-design-ai", {
         if e.dir == 4 or e.dir == 12 then e.w, e.h = e.h, e.w end
       end
     end
-    return applier.apply(surface, force, plan, {mode = mode or "ghost"})
+    opts = opts or {}
+    return applier.apply(surface, force, plan, {mode = mode or "ghost", free = opts.free, robots = opts.robots,
+                                                player = opts.player and game.get_player(opts.player)})
   end,
   revive_ghosts = function(surface_index, force_name, area)
     return applier.revive_ghosts(game.surfaces[surface_index or 1], game.forces[force_name or "player"], area)
@@ -375,3 +416,6 @@ script.on_configuration_changed(function()
     if player.gui.screen.fda_frame then build_gui(player) end
   end
 end)
+
+script.on_nth_tick(120, function() applier.tick_jobs() end)
+script.on_nth_tick(300, function() applier.tick_feed() end)

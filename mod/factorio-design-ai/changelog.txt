@@ -1,4 +1,21 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.9.0
+Date: 2026-12-05
+  Features:
+    - Robot mode: construction robots build the whole plan. The plan gets roboports over the whole
+      factory (one per 40x40 area, all in one logistic network) and a hub by the power plant: a
+      roboport, 8 storage chests, 16 solar panels and 8 accumulators. Placing builds the hub from
+      your inventory, puts 200 construction robots into its roboport and every other item into its
+      chests, and places ghosts in three stages: the power plant's core, then the rest of the power
+      plant with the roboports on the way to it, then the factory. Needs construction robotics,
+      solar panels and accumulators researched; missing items are listed before anything is built.
+    - Steam power in robot mode: the hub keeps a coal reserve (200 per boiler) and robots top the
+      boilers and burner inserters up from it until the coal belts run.
+    - Cliffs in the way are marked for removal; robots use cliff explosives (added to the item list).
+  Changes:
+    - The planner keeps one tile away from cliffs (their collision reaches past their box).
+    - Instant mode removes cliffs under the plan.
+---------------------------------------------------------------------------------------------------
 Version: 0.8.0
 Date: 2026-12-05
   Features:

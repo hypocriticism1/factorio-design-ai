@@ -96,6 +96,7 @@ local KITS = {
   ["mid-elec-steam"] = {tier = "mid", furnace = "electric-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", ug = true, split = true, pump = true},
 }
 local kit = KITS[arg[5] or "mid-solar-legacy"]
+if kit and os.getenv("FDA_ROBOTS") then kit.robots = true; kit.bootsolar = os.getenv("FDA_ROBOTS") == "solar" end
 local p, err
 local g = planner.graph(arg[4], (kit or planner.DEFAULT_KIT).tier)
 if g then p, err = planner.plan_graph(sc, g, kit or planner.DEFAULT_KIT)
@@ -113,10 +114,14 @@ print(string.format("entities=%d wires=%d time=%.2fs", #p.ents, #p.wire_list, os
 for _, n in ipairs(p.notes) do print("  " .. n) end
 if os.getenv("FDA_STEPS") then for _, st in ipairs(planner.steps) do print("STEP", st[2], tostring(st[4])) end end
 local f = io.open(arg[3], "w")
-for _, e in ipairs(p.ents) do f:write(string.format("%s %.1f %.1f %d %s\n", e.name, e.x, e.y, e.dir, e.recipe or e.ug or e.prio or "-")) end
+for _, e in ipairs(p.ents) do f:write(string.format("%s %.1f %.1f %d %s %s\n", e.name, e.x, e.y, e.dir, e.recipe or e.ug or e.prio or "-", e.hub and "H" or tostring(e.stage or 2))) end
 f:close()
 if p.probes then
   local g = io.open(arg[3] .. ".probes", "w")
   for _, pr in ipairs(p.probes) do g:write(string.format("%s %d %d\n", pr[1], pr[2], pr[3])) end
   g:close()
 end
+
+local g = io.open(arg[3] .. ".wires", "w")
+for _, w in ipairs(p.wire_list or {}) do g:write(w[1] .. " " .. w[2] .. "\n") end
+g:close()

@@ -21,7 +21,13 @@ local TECHS = {
          "advanced-oil-processing", "lubricant", "battery", "electric-engine", "robotics", "processing-unit",
          "low-density-structure", "utility-science-pack"},
 }
+TECHS.midbots = {}
+for _, t in ipairs(TECHS.mid) do TECHS.midbots[#TECHS.midbots + 1] = t end
+for _, t in ipairs({"construction-robotics", "solar-energy", "electric-energy-accumulators", "cliff-explosives", "electric-energy-distribution-2"}) do
+  TECHS.midbots[#TECHS.midbots + 1] = t
+end
 local STAT_EVERY = 3600
+local ROBOTS = 300
 local ITEMS = {"iron-ore", "copper-ore", "iron-plate", "copper-plate", "copper-cable", "electronic-circuit",
                "iron-gear-wheel", "transport-belt", "inserter", "automation-science-pack", "logistic-science-pack", "coal",
                "military-science-pack", "piercing-rounds-magazine", "grenade", "stone-wall", "steel-plate",
@@ -110,7 +116,8 @@ local function run()
     helpers.write_file("fda-scan.txt", table.concat(lines, "\n") .. "\n")
   end
   prof.reset()
-  local plan = remote.call("factorio-design-ai", "plan", s.index, center, radius, {power = POWER}, PRODUCT)
+  local plan = remote.call("factorio-design-ai", "plan", s.index, center, radius,
+                           {power = POWER, robots = MODE == "robots"}, PRODUCT)
   prof.stop()
   out({"", "PLANTIME\t", prof, "\n"}, true)
   if plan.timing then
@@ -125,7 +132,12 @@ local function run()
   local lines = {string.format("PLAN\tentities=%d\twires=%d\trate=%s", #plan.entities, #plan.wires, tostring(plan.rate_per_min))}
   for _, n in ipairs(plan.notes) do lines[#lines + 1] = "NOTE\t" .. n end
   out(table.concat(lines, "\n") .. "\n", true)
-  local r = remote.call("factorio-design-ai", "apply", plan, "player", MODE)
+  -- robot mode: the hub's chests get the materials for free here (a player brings them in play)
+  local r = remote.call("factorio-design-ai", "apply", plan, "player", MODE, {free = true, robots = ROBOTS})
+  if r.missing and #r.missing > 0 then
+    for _, m in ipairs(r.missing) do out("MISSING\t" .. m[1] .. "\t" .. m[2] .. "\n", true) end
+  end
+  if MODE == "robots" then out(string.format("ROBOTS\tstage1=%s\tstage2=%s\n", tostring(r.stage1), tostring(r.staged)), true) end
   out(string.format("APPLY\tplaced=%d\tfailed=%d\twires=%d\twires_failed=%d\tcleared=%d\n",
                     r.placed, r.failed, r.wires, r.wires_failed, r.cleared), true)
   for _, e in ipairs(r.errors) do out("ERR\t" .. e .. "\n", true) end
@@ -165,6 +177,7 @@ local function run()
   out(string.format("BUILT\tentities=%d\tassemblers_with_recipe=%d\telectric_networks=%d\ttick=%d\n",
                     #ents, recipes, nn, game.tick), true)
   storage.ents, storage.t0, storage.done = ents, game.tick, true
+  storage.area = area
   storage.block_at = plan.block_at
   storage.probes = plan.probes
   pcall(function()
@@ -188,6 +201,73 @@ end
 
 local function stats()
   local s = game.surfaces.nauvis
+  if MODE == "robots" and storage.area then
+    -- robots keep building: count what stands now, and how far construction is
+    local ents = {}
+    for _, e in pairs(s.find_entities_filtered{area = storage.area, force = "player"}) do
+      if e.type ~= "entity-ghost" and e.type ~= "character" and e.type ~= "construction-robot" then ents[#ents + 1] = e end
+    end
+    storage.ents = ents
+    local ghosts = s.count_entities_filtered{area = storage.area, name = "entity-ghost"}
+    local decon = s.count_entities_filtered{area = storage.area, to_be_deconstructed = true}
+    local bots, idle, nets, charge = 0, 0, 0, 0
+    pcall(function()
+      for _, n in pairs(game.forces.player.logistic_networks[s.name] or {}) do
+        nets = nets + 1
+        bots = bots + n.all_construction_robots
+        idle = idle + n.available_construction_robots
+      end
+    end)
+    local rp = 0
+    for _, e in pairs(s.find_entities_filtered{area = storage.area, name = "roboport", force = "player"}) do
+      rp = rp + 1
+      if e.energy > 0 then charge = charge + 1 end
+    end
+    if not storage.built_tick and ghosts == 0 then storage.built_tick = game.tick - storage.t0 end
+    local okev, ev = pcall(remote.call, "factorio-design-ai", "robot_events")
+    if okev then
+      for k = (storage.ev_seen or 0) + 1, #ev do
+        out(string.format("STAGE\t%d\tstage=%s\tplaced=%s\topen=%s\n", ev[k].tick - storage.t0, tostring(ev[k].stage),
+                          tostring(ev[k].placed), tostring(ev[k].open)), true)
+      end
+      storage.ev_seen = #ev
+    end
+    if ghosts > 0 and ghosts < 300 and (game.tick - storage.t0) % 14400 == 0 then
+      -- what the robots do not build, and whether the network holds the item
+      local by, where = {}, {}
+      local net
+      local g1 = s.find_entities_filtered{area = storage.area, name = "entity-ghost", limit = 1}[1]
+      pcall(function() net = g1 and s.find_logistic_network_by_position(g1.position, "player") end)
+      for _, g in pairs(s.find_entities_filtered{area = storage.area, name = "entity-ghost"}) do
+        by[g.ghost_name] = (by[g.ghost_name] or 0) + 1
+        if #where < 8 then
+          local cov = 0
+          pcall(function() cov = #s.find_entities_filtered{position = g.position, radius = 55, name = "roboport"} end)
+          local hit = {}
+          pcall(function()
+            for _, o in pairs(s.find_entities_filtered{area = g.bounding_box}) do
+              if o ~= g and o.type ~= "resource" then hit[#hit + 1] = o.name end
+            end
+            hit[#hit + 1] = "tile:" .. s.get_tile(g.position.x, g.position.y).name
+          end)
+          where[#where + 1] = string.format("%s@%.1f,%.1f(rp%d;%s)", g.ghost_name, g.position.x, g.position.y, cov, table.concat(hit, ","))
+        end
+      end
+      local parts = {}
+      for k, v in pairs(by) do
+        local have = "?"
+        pcall(function()
+          local it = prototypes.entity[k].items_to_place_this[1]
+          have = tostring(net and net.get_item_count(it.name or it) or "nonet")
+        end)
+        parts[#parts + 1] = k .. "=" .. v .. "(net " .. have .. ")"
+      end
+      out("GHOSTS\t" .. table.concat(parts, " ") .. "\t" .. table.concat(where, " ") .. "\n", true)
+    end
+    out(string.format("BOTS\t%d\tghosts=%d\tdecon=%d\tbuilt=%d\troboports=%d\tpowered=%d\tnetworks=%d\trobots=%d\tidle=%d\tdone_at=%s\n",
+                      game.tick - storage.t0, ghosts, decon, #ents, rp, charge, nets, bots, idle,
+                      tostring(storage.built_tick)), true)
+  end
   local st = game.forces.player.get_item_production_statistics(s)
   local parts = {string.format("T\t%d\tdaytime=%.3f", game.tick - storage.t0, s.daytime)}
   for _, it in ipairs(ITEMS) do

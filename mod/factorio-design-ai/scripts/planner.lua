@@ -100,14 +100,15 @@ scan_area = function(sc, surface, area)
     sc.blocked[k] = "water"
     if not again and t.name ~= "out-of-map" then sc.water[#sc.water + 1] = {t.position.x, t.position.y} end
   end
-  local function block_box(bb, why)
-    for x = math.floor(bb.left_top.x), math.ceil(bb.right_bottom.x) - 1 do
-      for y = math.floor(bb.left_top.y), math.ceil(bb.right_bottom.y) - 1 do
+  local function block_box(bb, why, m)
+    m = m or 0
+    for x = math.floor(bb.left_top.x - m), math.ceil(bb.right_bottom.x + m) - 1 do
+      for y = math.floor(bb.left_top.y - m), math.ceil(bb.right_bottom.y + m) - 1 do
         sc.blocked[K(x, y)] = why
       end
     end
   end
-  for _, c in pairs(surface.find_entities_filtered{area = area, type = "cliff"}) do block_box(c.bounding_box, "cliff") end
+  for _, c in pairs(surface.find_entities_filtered{area = area, type = "cliff"}) do block_box(c.bounding_box, "cliff", 1) end   -- a cliff's collision reaches past its box
   -- everything already built (any force) is an obstacle; trees and rocks are removable. Asking the
   -- game for everything but nature keeps a wide scan fast (a forest is tens of thousands of trees)
   sc.removable = sc.removable + surface.count_entities_filtered{area = area, type = {"tree", "simple-entity"}}
@@ -168,7 +169,7 @@ function Plan:add(name, cx, cy, dir, recipe)
     error({fda = true, msg = "tile conflict placing " .. name .. " at " .. cx .. "," .. cy})
   end
   local idx = #self.ents + 1
-  self.ents[idx] = {name = name, x = cx, y = cy, w = w, h = h, dir = dir, recipe = recipe}
+  self.ents[idx] = {name = name, x = cx, y = cy, w = w, h = h, dir = dir, recipe = recipe, stage = self.stage}
   for i = 0, w - 1 do
     for j = 0, h - 1 do self.occ[K(x0 + i, y0 + j)] = idx end
   end
@@ -880,6 +881,229 @@ function Plan:solar_field(near)
                                               x0, y0, panels, accus, math.floor(load))
 end
 
+---------------------------------------------------------------------------- construction robots
+-- Roboports over the whole plan so construction robots can build it from a hub: one per 40x40
+-- cell that holds part of the plan (construction radius 55 covers each cell with room to spare),
+-- plus cells in between so all logistic areas (radius 25) touch. The hub roboport (first one, near
+-- `hub`) gets storage chests for the building materials; with solar researched, a few panels and an
+-- accumulator keep it running until the factory's power plant is up.
+local CELL = 40
+
+function Plan:find_spot(cx, cy, w, h, R, extra)
+  for r = 0, R do
+    for dx = -r, r do
+      for _, dy in ipairs(r == 0 and {0} or {-r, r}) do
+        for _, sw in ipairs(dx == dy and {false} or {false, true}) do
+          local x, y = cx + (sw and dy or dx), cy + (sw and dx or dy)
+          if self:free_rect(x, y, w, h) and (not extra or extra(x, y)) then return x, y end
+        end
+      end
+      if r > 0 then
+        for dy = -r + 1, r - 1 do
+          for _, x in ipairs({cx - r, cx + r}) do
+            local y = cy + dy
+            if self:free_rect(x, y, w, h) and (not extra or extra(x, y)) then return x, y end
+          end
+        end
+      end
+    end
+  end
+end
+
+-- Stages: 0 hub (built at once from the player's items), 1 the power plant's core (boilers,
+-- engines, offshore pump and their pipes, or solar panels) within reach of the hub's roboports,
+-- 2 the rest of the power plant (its coal supply) with the roboports and poles on the way to it,
+-- 3 everything else. Each stage is placed as ghosts once the one before is built.
+local COAL_LINE = {["transport-belt"] = true, ["underground-belt"] = true, splitter = true,
+                   ["electric-mining-drill"] = true, ["burner-mining-drill"] = true}
+
+function Plan:robot_network(near, kit)
+  local pole = kit.pole
+  local core = {}
+  for _, e in ipairs(self.ents) do
+    if e.stage == 1 and not COAL_LINE[e.name] and not REACH[e.name] then core[#core + 1] = e end
+  end
+  -- 1. the hub next to the power plant's core
+  local x0, y0, x1, y1 = math.huge, math.huge, -math.huge, -math.huge
+  for _, e in ipairs(core) do
+    x0, y0, x1, y1 = math.min(x0, e.x), math.min(y0, e.y), math.max(x1, e.x), math.max(y1, e.y)
+  end
+  local hcx, hcy = math.floor(near[1]), math.floor(near[2])
+  if #core > 0 then hcx, hcy = math.floor((x0 + x1) / 2), math.floor((y0 + y1) / 2) end
+  local x, y = self:find_spot(hcx - 2, hcy - 2, 4, 4, 45, function(x, y)
+    if not self:free_tile(x - 1, y) or not self:free_rect(x, y + 5, 4, 2) then return false end
+    if kit.bootsolar and not self:free_rect(x + 5, y, 16, 14) then return false end
+    return true
+  end)
+  if not x then fail("no room for the robot hub (roboport, storage chests, solar panels) near the power plant") end
+  local function hubadd(...) local i = self:add(...); self.ents[i].hub = true; self.ents[i].stage = 0; return i end
+  hubadd("roboport", x + 2, y + 2)
+  hubadd(pole, x - 0.5, y + 0.5)
+  for k = 0, 7 do hubadd(self.storage_chest or "storage-chest", x + (k % 4) + 0.5, y + 5.5 + math.floor(k / 4)) end
+  if kit.bootsolar then
+    -- 16 panels in four rows, two rows of poles between them, 8 accumulators beside (~1 MW by day)
+    local X, Y = x + 5, y
+    for _, py in ipairs({0, 4, 7, 11}) do
+      for k = 0, 3 do hubadd("solar-panel", X + 3 * k + 1.5, Y + py + 1.5) end
+    end
+    for _, py in ipairs({3, 10}) do
+      for k = 0, 2 do hubadd(pole, X + 1.5 + 5 * k, Y + py + 0.5) end
+    end
+    for k = 0, 7 do hubadd("accumulator", X + 12 + 2 * (k % 2) + 1, Y + 2 * math.floor(k / 2) + 1) end
+  end
+  local hx, hy = x + 2, y + 2
+  local ports = {{hx, hy}}
+  local function covered(e)
+    for _, q in ipairs(ports) do
+      if math.abs(e.x - q[1]) <= 52 and math.abs(e.y - q[2]) <= 52 then return true end
+    end
+    return false
+  end
+  local function linked(ax, ay)
+    for _, q in ipairs(ports) do
+      if math.abs(q[1] - ax) <= 49 and math.abs(q[2] - ay) <= 49 then return true end
+    end
+    return false
+  end
+  local function put(cx, cy, R)
+    return self:find_spot(cx, cy, 4, 4, R, function(x, y) return self:free_tile(x - 1, y) end)
+  end
+  -- up to two more roboports with the hub where the core reaches beyond it (they share its panels)
+  for _ = 1, 2 do
+    local far
+    for _, e in ipairs(core) do if not covered(e) then far = e break end end
+    if not far then break end
+    -- half-way from the hub towards it, still linked to the hub's network
+    local tx = math.floor(hx + math.max(-45, math.min(45, far.x - hx)))
+    local ty = math.floor(hy + math.max(-45, math.min(45, far.y - hy)))
+    local px, py = put(tx - 2, ty - 2, 8)
+    if not px or not linked(px + 2, py + 2) then break end
+    hubadd("roboport", px + 2, py + 2)
+    hubadd(pole, px - 0.5, py + 0.5)
+    ports[#ports + 1] = {px + 2, py + 2}
+  end
+  -- what of the power plant the hub cannot reach comes in stage 2
+  for _, e in ipairs(self.ents) do
+    if e.stage == 1 and not covered(e) then e.stage = 2 end
+  end
+  -- 2. roboports over the whole plan, one per 40x40 cell that holds part of it, plus cells in
+  -- between so all logistic areas (radius 25) touch. Those on the way to stage-2 parts: stage 2.
+  local cells, list = {}, {}
+  local function cell(i, j)
+    local k = K(i, j)
+    if not cells[k] then cells[k] = {i, j}; list[#list + 1] = cells[k] end
+    return cells[k]
+  end
+  local function cell_of(e) return cell(math.floor((e.x - hx) / CELL + 0.5), math.floor((e.y - hy) / CELL + 0.5)) end
+  cell(0, 0)
+  for _, e in ipairs(self.ents) do cell_of(e) end
+  local reached, order = {[K(0, 0)] = true}, {cells[K(0, 0)]}
+  local function spread()
+    local i = 1
+    while i <= #order do
+      local c = order[i]
+      for di = -1, 1 do
+        for dj = -1, 1 do
+          local k = K(c[1] + di, c[2] + dj)
+          if cells[k] and not reached[k] then reached[k] = true; cells[k].parent = c; order[#order + 1] = cells[k] end
+        end
+      end
+      i = i + 1
+    end
+  end
+  spread()
+  while #order < #list do
+    local best
+    for _, c in ipairs(list) do
+      if not reached[K(c[1], c[2])] then
+        for _, r in ipairs(order) do
+          local d = math.max(math.abs(c[1] - r[1]), math.abs(c[2] - r[2]))
+          if not best or d < best[1] then best = {d, c, r} end
+        end
+      end
+    end
+    local c, r = best[2], best[3]
+    local i, j = r[1], r[2]
+    while math.max(math.abs(c[1] - i), math.abs(c[2] - j)) > 1 do
+      if i ~= c[1] then i = i + (c[1] > i and 1 or -1) end
+      if j ~= c[2] then j = j + (c[2] > j and 1 or -1) end
+      cell(i, j)
+    end
+    spread()
+  end
+  for _, e in ipairs(self.ents) do
+    if e.stage == 2 then
+      local c = cell_of(e)
+      while c and not c.early do c.early = true; c = c.parent end
+    end
+  end
+  local n = #ports
+  local function port(px, py, st)
+    local ri = self:add("roboport", px + 2, py + 2)
+    local pi = self:add(pole, px - 0.5, py + 0.5)
+    self.ents[ri].stage, self.ents[pi].stage = st, st
+    ports[#ports + 1] = {px + 2, py + 2}
+    n = n + 1
+  end
+  for idx = 2, #order do
+    local c = order[idx]
+    local st = c.early and 2 or 3
+    local cx, cy = hx + c[1] * CELL - 2, hy + c[2] * CELL - 2
+    local px, py = put(cx, cy, 4)
+    if not px then px, py = put(cx, cy, 12) end
+    if not px then px, py = put(cx, cy, 22) end
+    if px and not linked(px + 2, py + 2) then
+      local best
+      for _, q in ipairs(ports) do
+        local d = math.max(math.abs(q[1] - px - 2), math.abs(q[2] - py - 2))
+        if not best or d < best[1] then best = {d, q} end
+      end
+      local mx, my = put(math.floor((best[2][1] + px + 2) / 2) - 2, math.floor((best[2][2] + py + 2) / 2) - 2, 6)
+      if mx then port(mx, my, st) end
+    end
+    if px then port(px, py, st) end
+  end
+  self.notes[#self.notes + 1] = string.format("construction robots: %d roboports, hub at (%d,%d) by the power plant", n, x, y)
+end
+
+-- after the wiring: poles that join stage-2 roboports and parts to the power plant come in stage 2
+-- (shortest wire paths); the hub's poles join the plant in stage 1. All other poles: stage 3.
+function Plan:stage_poles(wires)
+  local adj = {}
+  for _, w in ipairs(wires) do
+    adj[w[1]] = adj[w[1]] or {}; adj[w[2]] = adj[w[2]] or {}
+    table.insert(adj[w[1]], w[2]); table.insert(adj[w[2]], w[1])
+  end
+  local function is_pole(i) return REACH[self.ents[i].name] ~= nil end
+  local parent, q, h = {}, {}, 1
+  for i, e in ipairs(self.ents) do
+    if is_pole(i) and e.stage == 1 then parent[i] = 0; q[#q + 1] = i end
+  end
+  while h <= #q do
+    local a = q[h]; h = h + 1
+    for _, b in ipairs(adj[a] or {}) do
+      if parent[b] == nil and is_pole(b) then parent[b] = a; q[#q + 1] = b end
+    end
+  end
+  local function join(i, st)
+    local j = i
+    while j and j ~= 0 do
+      local e = self.ents[j]
+      if (e.stage or 3) > st then e.stage = st end
+      j = parent[j]
+    end
+  end
+  for i, e in ipairs(self.ents) do
+    if is_pole(i) and parent[i] ~= nil then
+      if e.stage == 0 then join(i, 1) elseif e.stage == 2 then join(i, 2) end
+    end
+    -- stage-2 entities next to a pole: that pole too (drills, roboports)
+  end
+  for i, e in ipairs(self.ents) do
+    if e.stage == nil then e.stage = 3 end
+  end
+end
+
 ---------------------------------------------------------------------------- steam power
 local STEP = {[N] = {0, -1}, [E] = {1, 0}, [S] = {0, 1}, [W] = {-1, 0}}
 
@@ -1414,12 +1638,16 @@ function M.plan_factory(sc, product, opts)
           if coal_smelting then
             p:coal_network({{coal_ports["iron-ore"], "iron furnaces", 0.08}, {coal_ports["copper-ore"], "copper furnaces", 0.08}}, kit)
           end
+          p.stage = 1                                  -- built first by robots
           if kit.power == "solar" then
             p:solar_field({p.block_at[1] + 5, p.block_at[2] + 5})
           elseif kit.power == "steam" then
             p:steam_power({p.block_at[1] + 5, p.block_at[2] + 5}, kit)
           end
+          if kit.robots then p:robot_network({p.block_at[1] + 5, p.block_at[2] + 5}, kit) end
+          p.stage = nil
           p.wire_list = p:wires()
+          if kit.robots then p:stage_poles(p.wire_list) end
           p.kit = kit
         end)
         if ok then return p end
@@ -2335,13 +2563,18 @@ local function finish_plan(p, raws, kit, coal_ports, tag, pr)
   for _, cp in ipairs(coal_ports) do net[#net + 1] = {cp[1], cp[2] .. " furnaces", 0.08} end
   if #net > 0 then p:coal_network(net, kit) end
   prof_note(tag .. " coal", pr); pr = prof_start()
+  p.stage = 1                                  -- built first by robots
   if kit.power == "solar" then
     p:solar_field({p.block_at[1] + 5, p.block_at[2] + 5})
   elseif kit.power == "steam" then
     p:steam_power({p.block_at[1] + 5, p.block_at[2] + 5}, kit)
   end
   prof_note(tag .. " power", pr); pr = prof_start()
+  if kit.robots then p:robot_network({p.block_at[1] + 5, p.block_at[2] + 5}, kit) end
+  p.stage = nil
+  prof_note(tag .. " robots", pr); pr = prof_start()
   p.wire_list = p:wires()
+  if kit.robots then p:stage_poles(p.wire_list) end
   p.kit = kit
   prof_note(tag .. " wires", pr)
 end

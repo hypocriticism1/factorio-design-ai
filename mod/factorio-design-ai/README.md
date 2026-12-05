@@ -39,6 +39,16 @@ share of a belt get priority at their tap; big consumers share evenly, so no blo
 while the belts fill. Ore columns feed the head of the bus (up to three per plate). The bus takes 25 to 35
 minutes to fill before the packs come at full rate. Rail unloading at the bus head is planned for a later version.
 
+**Robot mode** (Placement: Construction robots) lets construction robots build the plan. The plan then
+also has roboports over the whole factory and a hub next to the power plant (roboport, 8 storage chests,
+16 solar panels, 8 accumulators). Pressing Place builds the hub from your inventory, moves 200 construction
+robots into it and every other item into its chests (the mod lists what is missing first), and places ghosts
+in three stages: the power plant's core, then the rest of the power plant and the roboports on the way to it,
+then the factory. With steam power the hub also keeps a coal reserve (200 per boiler) and robots keep the
+boilers fed from it until the coal belts run. In game tests (300 robots) chemical science was built in 19
+minutes and ran at 15.6/min; utility science took 29 to 47 minutes to build, and a far oil field (450 tiles)
+takes longer still. It needs construction robotics, solar panels and accumulators researched.
+
 The buildings come from what you have researched:
 
 | | Early game | Mid game | Late game |
@@ -78,11 +88,12 @@ All runs are in `reports/mod/`; v0.8 is the latest (utility science on 4 maps, 4
 stands in for construction robots by reviving the ghosts and inserting the starting coal. The test builds by script,
 so it does not check that you have the items in your inventory.
 
-## Limits (v0.8)
+## Limits (v0.9)
 
 * Eight products, each at a fixed rate per research stage. Space science is not planned.
 * Planning takes 2 to 7 seconds for chemical and production science, 4 to 90 seconds for utility science (the ore columns for the bus are the slow part) and under 2.5 seconds for the rest; the game pauses meanwhile.
-* The main bus fills slowly: utility science reaches its rate after 25 to 35 minutes. When ore is short near you it stops after three factory sites and says so.
+* The main bus fills slowly: utility science reaches its rate after 25 to 35 minutes.
+* Robot mode: long pipelines and belts (far oil fields, far coal) take the robots longest; trains are planned next. When ore is short near you it stops after three factory sites and says so.
 * Oil must be in the explored (generated) map. A small oil field may give less crude than needed (the plan says how much).
 * Steam power needs water within about 200 tiles; coal belts can get long (100 to 400 tiles) when nearby coal is taken.
 * Steam power needs a few coal by hand to start (boilers and burner inserters).
