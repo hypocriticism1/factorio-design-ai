@@ -50,6 +50,10 @@ function M.apply(surface, force, plan, opts)
       if instant then params.recipe = e.recipe else params.tags = {fda_recipe = e.recipe} end
     end
     if e.ug then params.type = e.ug end            -- underground belt: "input" or "output"
+    if e.prio and not instant then
+      params.tags = params.tags or {}
+      params.tags.fda_prio = e.prio
+    end
     local ok, ent = pcall(surface.create_entity, params)
     if ok and ent then
       made[i] = ent
@@ -58,6 +62,7 @@ function M.apply(surface, force, plan, opts)
       if instant and (e.name == "boiler" or e.name == "burner-inserter") then
         pcall(function() ent.insert{name = "coal", count = e.name == "boiler" and 20 or 5} end)
       end
+      if e.prio then pcall(function() ent.splitter_output_priority = e.prio end) end
       if e.recipe then
         local cur
         pcall(function() local rc = ent.get_recipe(); cur = rc and rc.name end)
@@ -89,6 +94,9 @@ function M.on_built(event)
   if ent and ent.valid and tags and tags.fda_recipe and ent.type == "assembling-machine" then
     local ok, rc = pcall(function() return ent.get_recipe() end)
     if not (ok and rc) then pcall(function() ent.set_recipe(tags.fda_recipe) end) end
+  end
+  if ent and ent.valid and tags and tags.fda_prio and ent.type == "splitter" then
+    pcall(function() ent.splitter_output_priority = tags.fda_prio end)
   end
 end
 

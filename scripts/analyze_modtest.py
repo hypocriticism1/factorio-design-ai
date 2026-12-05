@@ -10,7 +10,7 @@ import re
 
 PRODUCT_OF = {"electronic-circuit": "electronic-circuit", "automation-science-pack": "automation-science-pack",
               "logistic-science-pack": "logistic-science-pack"}
-TARGET = {"electronic-circuit": 180, "automation-science-pack": 90, "logistic-science-pack": 45, "military-science-pack": 18, "plastic-bar": 45, "chemical-science-pack": 15, "production-science-pack": 10}
+TARGET = {"electronic-circuit": 180, "automation-science-pack": 90, "logistic-science-pack": 45, "military-science-pack": 18, "plastic-bar": 45, "chemical-science-pack": 15, "production-science-pack": 10, "utility-science-pack": 5}
 
 
 def parse(text):

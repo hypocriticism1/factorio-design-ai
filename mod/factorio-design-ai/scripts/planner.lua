@@ -634,6 +634,7 @@ function Plan:route(start, goal, limit, tunnel, margin, opt)
   -- long routes (oil fields, far ores) use weighted A*: a few percent longer at most, many times faster
   local dist0 = math.abs(goal[1] - start[1]) + math.abs(goal[2] - start[2])
   local HW = dist0 > 200 and (opt.hw or 2) or dist0 > 60 and (opt.hw or 1.5) or 1
+  local NOH = self.nohoriz
   local came, g, pos, via = {[sk] = false}, {[sk] = 0}, {[sk] = start}, {}
   local open = {}
   heap_push(open, 0, sk, start[1], start[2])
@@ -661,7 +662,9 @@ function Plan:route(start, goal, limit, tunnel, margin, opt)
                           (p[2] - prev[2]) / math.max(1, math.abs(p[1] - prev[1]) + math.abs(p[2] - prev[2]))}
     for di, d in ipairs(dirs4) do
       local straight = din and din[1] == d[1] and din[2] == d[2]
-      if not via[cur] or straight then                      -- after an underground exit: straight on
+      -- inside the main bus a belt or pipe may only cross the lanes, never run along between them
+      local along = NOH and d[2] == 0 and (NOH[K(p[1] + d[1], p[2])] or NOH[K(p[1], p[2])])
+      if (not via[cur] or straight) and not along then       -- after an underground exit: straight on
         local nx, ny = p[1] + d[1], p[2] + d[2]
         local nk0 = K(nx, ny)
         if inbox(nx, ny) and pass(nx, ny) then
@@ -675,7 +678,7 @@ function Plan:route(start, goal, limit, tunnel, margin, opt)
         end
       end
       -- underground: cur becomes the entrance (entered straight, not the start, not an exit itself)
-      if tunnel and straight and not via[cur] and cur ~= sk then
+      if tunnel and straight and not via[cur] and cur ~= sk and not (NOH and d[2] == 0 and NOH[K(p[1], p[2])]) then
         local axis = d[1] ~= 0 and "h" or "v"
         if not AX[K(p[1], p[2])] or AX[K(p[1], p[2])] ~= axis then
           for L = 2, UG do
@@ -803,10 +806,62 @@ function Plan:solar_field(near)
       break
     end
   end
-  if not x0 then fail("no room for a " .. Wd .. "x" .. Hd .. " solar field") end
+  local spots = {}
+  if x0 then
+    for c = 0, cells - 1 do spots[#spots + 1] = {x0 + 18 * (c % cols), y0 + 18 * math.floor(c / cols)} end
+  else
+    -- no room for one rectangle: place the 18x18 cells one by one, each as close to the first as
+    -- the ground allows (neighbouring substations connect; the wiring bridges the rest)
+    local R = 160
+    local sat = new_sat(self, nx0 - R - 1, ny0 - R - 1, nx0 + R + 20, ny0 + R + 20)
+    local taken = {}
+    local function fits(x, y)
+      if x < nx0 - R or y < ny0 - R or x > nx0 + R or y > ny0 + R then return false end
+      if sat(x - 1, y - 1, 20, 20) ~= 0 then return false end
+      for _, t in ipairs(taken) do
+        if x > t[1] - 18 and x < t[1] + 18 and y > t[2] - 18 and y < t[2] + 18 then return false end
+      end
+      return true
+    end
+    for _ = 1, cells do
+      local a = spots[1] or {nx0, ny0}
+      local best
+      if spots[1] then   -- grid spots next to the cells already placed first
+        local bd
+        for _, t in ipairs(spots) do
+          for _, d in ipairs({{18, 0}, {-18, 0}, {0, 18}, {0, -18}}) do
+            local x, y = t[1] + d[1], t[2] + d[2]
+            local dd = (x - a[1]) ^ 2 + (y - a[2]) ^ 2
+            if fits(x, y) and (not bd or dd < bd) then best, bd = {x, y}, dd end
+          end
+        end
+      end
+      if not best then
+        for _, c in ipairs(cands) do   -- sorted by distance from `near`
+          local x, y = math.floor(c[2]), math.floor(c[3])
+          if fits(x, y) then best = {x, y}; break end
+        end
+      end
+      if not best then
+        for r = 93, R, 3 do
+          for dx = -r, r, 3 do
+            for _, dy in ipairs({-r, r}) do
+              if not best and fits(nx0 + dx, ny0 + dy) then best = {nx0 + dx, ny0 + dy} end
+              if not best and fits(nx0 + dy, ny0 + dx) then best = {nx0 + dy, ny0 + dx} end
+            end
+          end
+          if best then break end
+        end
+      end
+      if not best then fail("no room for a " .. Wd .. "x" .. Hd .. " solar field") end
+      spots[#spots + 1] = best
+      taken[#taken + 1] = best
+    end
+    x0, y0 = spots[1][1], spots[1][2]
+  end
   local lp, la = panels, accus
   for c = 0, cells - 1 do
-    local ox, oy = x0 + 18 * (c % cols), y0 + 18 * math.floor(c / cols)
+    local ox, oy = spots[c + 1][1], spots[c + 1][2]
     self:add("substation", ox + 9, oy + 9)
     for i = 0, 5 do
       for j = 0, 5 do
@@ -1415,7 +1470,16 @@ function Plan:place_gblock(block, cx, cy)
     ports[p.name].reserved = res
     -- a fluid port's approach is claimed for its fluid, so other pipes keep one tile away from it
     if p.fluid then
-      for d = 0, 3 do self.fnet[K(cx + p.x - st[1] * d, cy + p.y - st[2] * d)] = p.item end
+      -- and so are the tiles beside it: another fluid's pipe alongside would make the approach
+      -- unusable (v0.8: lubricant ran past the processing units' acid port)
+      for d = 0, 3 do
+        local ax, ay = cx + p.x - st[1] * d, cy + p.y - st[2] * d
+        self.fnet[K(ax, ay)] = p.item
+        for _, sd in ipairs({{st[2], st[1]}, {-st[2], -st[1]}}) do
+          local k = K(ax + sd[1], ay + sd[2])
+          if self.fnet[k] == nil then self.fnet[k] = p.item end
+        end
+      end
     end
   end
   local out = block.output and {cx + block.output.x, cy + block.output.y}
@@ -1428,6 +1492,26 @@ function Plan:place_gblock(block, cx, cy)
       port_tiles[K(cx + o.x, cy + o.y)] = true
     end
   end
+  -- fluid outputs (lubricant, sulfuric acid): the first tile of the pipe that leaves the block
+  local fouts
+  if block.fluid_outputs then
+    fouts = {}
+    for fluid, o in pairs(block.fluid_outputs) do
+      local t = {cx + o.x, cy + o.y, reserved = {}}
+      fouts[fluid] = t
+      port_tiles[K(t[1], t[2])] = true
+      self.fnet[K(t[1], t[2])] = fluid
+      -- keep the way out open until the pipe is laid (a belt laid along the block walled it in)
+      if o.dir then
+        local st = STEP[o.dir]
+        for d = 1, 3 do
+          local k = K(t[1] + st[1] * d, t[2] + st[2] * d)
+          if not self.occ[k] then self.forbidden[k] = true; t.reserved[#t.reserved + 1] = k end
+          self.fnet[k] = self.fnet[k] or fluid
+        end
+      end
+    end
+  end
   for _, t in ipairs(block.forbidden) do
     local k = K(cx + t[1], cy + t[2])
     if not port_tiles[k] then self.forbidden[k] = true end
@@ -1438,7 +1522,43 @@ function Plan:place_gblock(block, cx, cy)
       if not self.occ[k] and not port_tiles[k] then self.forbidden[k] = true end
     end
   end
-  return ports, out, outs
+  return ports, out, outs, fouts
+end
+
+-- a second consumer of a fluid joins the pipe network already laid for it (sulfuric acid feeds the
+-- processing units and the batteries): from the consumer's port to a free tile next to that network
+function Plan:pipe_join(fluid, goal, what)
+  if goal.reserved then for _, k in ipairs(goal.reserved) do self.forbidden[k] = nil end end
+  local cands = {}
+  for idx, e in ipairs(self.ents) do
+    if e.name == "pipe" or e.name == "pipe-to-ground" then
+      local x, y = math.floor(e.x), math.floor(e.y)
+      if e.net == fluid then
+        for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+          local nx, ny = x + d[1], y + d[2]
+          if self:fluid_ok(nx, ny, fluid) then
+            cands[#cands + 1] = {math.abs(nx - goal[1]) + math.abs(ny - goal[2]), nx, ny}
+          end
+        end
+      end
+    end
+  end
+  table.sort(cands, function(a, b)
+    if a[1] ~= b[1] then return a[1] < b[1] end
+    if a[2] ~= b[2] then return a[2] < b[2] end
+    return a[3] < b[3]
+  end)
+  local tried = 0
+  for _, c in ipairs(cands) do
+    if tried >= 4 then break end
+    tried = tried + 1
+    local snap = self:snapshot()
+    local ok, err = pcall(self.pipe_connect, self, {c[2], c[3]}, {goal[1], goal[2], reserved = goal.reserved}, fluid, what)
+    if ok then return end
+    self:restore(snap)
+    if type(err) ~= "table" or not err.fda then error(err) end
+  end
+  fail("no pipe to join " .. fluid .. " for " .. what)
 end
 
 -- sites (top-left) for a w x h rectangle plus margin, nearest to `near` first
@@ -1506,6 +1626,27 @@ function Plan:connect(from, port, what)
       print("NO PATH", what, from[1], from[2], "->", port[1], port[2], "start", st(from[1], from[2]), "goal", st(port[1], port[2]),
             "goalW", st(port[1] - 1, port[2]), "goalN", st(port[1], port[2] - 1), "goalS", st(port[1], port[2] + 1))
       self:dump(port[1], port[2], 30, 14, {{port[1], port[2], "@"}})
+      do
+        local a, b = {port[1] + 8, port[2] + 3}, {port[1] + 8, port[2] - 1}
+        local r = self:route(a, b, nil, self.tunnel)
+        local r2 = self:route(from, {port[1], port[2]}, 2000000, self.tunnel, 80)
+        local r3 = self:route(from, {port[1], port[2]}, 2000000, self.tunnel, 80, {nodstate = true})
+        local r4 = self:route({port[1] + 8, port[2] + 5}, {port[1], port[2]}, nil, self.tunnel)
+        for _, st in ipairs({{port[1] + 8, port[2] - 1}, {port[1], port[2] - 1}, {port[1] - 1, port[2] - 1}, {port[1] - 2, port[2]}, {port[1] + 2, port[2] - 2}}) do
+          local rr = self:route(st, {port[1], port[2]}, nil, self.tunnel)
+          print("NEAR", st[1] - port[1], st[2] - port[2], self:free_tile(st[1], st[2]), rr and #rr or "nil")
+        end
+        for _, st in ipairs({{port[1] + 8, port[2] + 3}, {port[1] + 8, port[2] + 4}, {port[1] + 8, port[2] + 5}}) do
+          for _, tg in ipairs({{port[1] + 8, port[2] - 1}, {port[1], port[2]}}) do
+            local rr = self:route(st, tg, nil, self.tunnel)
+            local rn = self:route(st, tg, nil, self.tunnel, nil, {nodstate = true})
+            print("PAIR", st[2] - port[2], tg[1] - port[1], tg[2] - port[2], rr and #rr or "nil", rn and #rn or "nil")
+          end
+        end
+        print("BIGTRY", r2 and #r2 or "nil", "nodstate", r3 and #r3 or "nil", "from+8,+5", r4 and #r4 or "nil")
+        print("CROSS", a[1], a[2], "->", b[1], b[2], r and #r or "nil", "tunnel", tostring(self.tunnel),
+              "pass a", self:free_tile(a[1], a[2]), "b", self:free_tile(b[1], b[2]))
+      end
       for _, dd in ipairs({{0, -6}, {0, -3}, {0, -2}, {-6, 0}, {0, 6}}) do
         local st2 = {port[1] + dd[1], port[2] + dd[2]}
         local r = self:route(st2, {port[1], port[2]}, nil, self.tunnel)
@@ -1600,6 +1741,18 @@ end
 
 -- raw source for one edge: its own column (or coal column), routed into `port`
 function Plan:raw_source(edge, port, kit, coal_ports)
+  if port.alt then
+    local snap = self:snapshot()
+    local ok, err = pcall(self.raw_source1, self, edge, port, kit, coal_ports)
+    if ok then return end
+    self:restore(snap)
+    if type(err) ~= "table" or not err.fda then error(err) end
+    return self:raw_source1(edge, port.alt, kit, coal_ports)
+  end
+  return self:raw_source1(edge, port, kit, coal_ports)
+end
+
+function Plan:raw_source1(edge, port, kit, coal_ports)
   local item, rate = edge.item, edge.rate * 1.2
   if item == "coal" or item == "stone" then
     -- raw ore straight from a mining column (a pair of drills mines ~1 ore/s)
@@ -1832,7 +1985,8 @@ function Plan:lay_pipe(path, fluid)
     elseif t.ug == "output" then
       self:add("pipe-to-ground", t[1] + 0.5, t[2] + 0.5, dir_to(path[i - 1], t))
     else
-      self:add("pipe", t[1] + 0.5, t[2] + 0.5)
+      local pidx = self:add("pipe", t[1] + 0.5, t[2] + 0.5)
+      self.ents[pidx].net = fluid          -- a routed pipe: other consumers of the fluid may join it
     end
     self.fnet[K(t[1], t[2])] = fluid
   end
@@ -1861,6 +2015,7 @@ function Plan:lay_pipe(path, fluid)
 end
 
 function Plan:pipe_connect(from, goal, fluid, what)
+  if from.reserved then for _, k in ipairs(from.reserved) do self.forbidden[k] = nil end end
   if goal.reserved then for _, k in ipairs(goal.reserved) do self.forbidden[k] = nil end end
   local opt = {pass = function(x, y) return self:fluid_ok(x, y, fluid) end, ug_max = 10, axis = self.pug_axis}
   local far = math.abs(goal[1] - from[1]) + math.abs(goal[2] - from[2]) > 150
@@ -1908,6 +2063,22 @@ function Plan:pipe_connect(from, goal, fluid, what)
         print("AX", table.concat(r))
       end
       print("reserved", goal.reserved and #goal.reserved, "forb", self.forbidden[K(goal[1] + 1, goal[2])], self.forbidden[K(goal[1], goal[2])])
+    end
+  end
+  if not path and FDA_DEBUG == "pipe2" then
+    print("PIPEFAIL", what, from[1], from[2], "->", goal[1], goal[2], "fromok", self:fluid_ok(from[1], from[2], fluid))
+    for _, c in ipairs({from, goal}) do
+      for y = c[2] - 4, c[2] + 4 do
+        local r = {}
+        for x = c[1] - 8, c[1] + 8 do
+          local k = K(x, y)
+          local f = self.fnet[k]
+          r[#r + 1] = (x == c[1] and y == c[2]) and "@" or (self:fluid_ok(x, y, fluid) and "o")
+                      or (self.occ[k] and "#") or (self.forbidden[k] and "x") or (f and f:sub(1, 1)) or "-"
+        end
+        print(table.concat(r))
+      end
+      print("--")
     end
   end
   if not path then fail("no pipe path for " .. what) end
@@ -2107,7 +2278,76 @@ local function prof_note(label, pr)
   if pr then pr.stop(); M.steps[#M.steps + 1] = {"", label, " ", pr} end
 end
 
+-- raw materials, coal, power and wires: shared by the graph and bus planners
+local function finish_plan(p, raws, kit, coal_ports, tag, pr)
+  -- fluids first (pipes are the hardest to fit), then belts
+  local belts_raw = {}
+  -- water first (a short pipe next to the block), then crude; if that fails the other order
+  local function fluids(order)
+    for _, item in ipairs(order) do
+      for _, r in ipairs(raws) do
+        if r[1].item == item then
+          if item == "water" then p:water_source(r[2]) else p:oil_field(r[2], r[1].rate) end
+        end
+      end
+    end
+  end
+  local fsnap = p:snapshot()
+  local okF, eF = pcall(fluids, {"water", "crude-oil"})
+  if not okF then
+    if type(eF) ~= "table" or not eF.fda then error(eF) end
+    p:restore(fsnap)
+    fluids({"crude-oil", "water"})
+  end
+  for _, r in ipairs(raws) do
+    if r[1].item ~= "water" and r[1].item ~= "crude-oil" then belts_raw[#belts_raw + 1] = r end
+  end
+  raws = belts_raw
+  prof_note(tag .. " fluids", pr); pr = prof_start()
+  -- raw materials: one shared column per item when splitters are available
+  local groups, order = {}, {}
+  for _, r in ipairs(raws) do
+    local it = r[1].item
+    if not groups[it] then groups[it] = {}; order[#order + 1] = it end
+    table.insert(groups[it], r)
+  end
+  table.sort(order, function(a, b) return #groups[a] > #groups[b] end)
+  for _, it in ipairs(order) do
+    local grp = groups[it]
+    -- one column feeds at most ~6 items/s (longer columns rarely fit on a patch): share the
+    -- smaller demands, give the big ones their own columns
+    table.sort(grp, function(a, b) return a[1].rate < b[1].rate end)
+    local share, alone, sum = {}, {}, 0
+    for _, r in ipairs(grp) do
+      -- at most three consumers per column: a hub's outputs are tried in every order (3! = 6)
+      if (sum + r[1].rate) * 1.2 <= 6 and #share < 3 then share[#share + 1] = r; sum = sum + r[1].rate
+      else alone[#alone + 1] = r end
+    end
+    local shared = false
+    local why
+    if #share >= 2 and kit.split and it ~= "coal" and it ~= "stone" then shared, why = p:shared_source(share, kit, coal_ports) end
+    if FDA_DEBUG and #share >= 2 and not shared then print("shared source failed", it, why) end
+    if not shared then for _, r in ipairs(share) do alone[#alone + 1] = r end end
+    for _, r in ipairs(alone) do p:raw_source(r[1], r[2], kit, coal_ports) end
+  end
+  prof_note(tag .. " raw", pr); pr = prof_start()
+  local net = {}
+  for _, cp in ipairs(coal_ports) do net[#net + 1] = {cp[1], cp[2] .. " furnaces", 0.08} end
+  if #net > 0 then p:coal_network(net, kit) end
+  prof_note(tag .. " coal", pr); pr = prof_start()
+  if kit.power == "solar" then
+    p:solar_field({p.block_at[1] + 5, p.block_at[2] + 5})
+  elseif kit.power == "steam" then
+    p:steam_power({p.block_at[1] + 5, p.block_at[2] + 5}, kit)
+  end
+  prof_note(tag .. " power", pr); pr = prof_start()
+  p.wire_list = p:wires()
+  p.kit = kit
+  prof_note(tag .. " wires", pr)
+end
+
 function M.plan_graph(sc, graph, kit)
+  if graph.bus or (FDA_BUS) then return M.plan_bus(sc, graph, kit) end
   M.steps = {}
   local last_err, errs = "unknown", {}
   local short_n, short_msg = 0, nil
@@ -2133,57 +2373,78 @@ function M.plan_graph(sc, graph, kit)
       -- a node feeding several blocks (steel, circuits, advanced circuits for production science)
       -- sends its belt through a splitter hub, one hub output per consumer
       local ncons = {}
+      local function okey(e) return e.from .. "|" .. (e.out or "") end
       for _, e in ipairs(graph.edges) do
-        if e.from ~= "raw" and not e.out then ncons[e.from] = (ncons[e.from] or 0) + 1 end
+        if e.from ~= "raw" and not e.fluid then ncons[okey(e)] = (ncons[okey(e)] or 0) + 1 end
       end
-      local function deliver(from, out, port, what)
-        local k = ncons[from] or 1
+      local function deliver(key, out, port, what)
+        local k = ncons[key] or 1
         if k < 2 then p:connect(out, port, what) return nil end
-        if not kit.split then fail(from .. " feeds " .. k .. " blocks: splitters are not researched") end
+        if not kit.split then fail(key .. " feeds " .. k .. " blocks: splitters are not researched") end
         local hub = p:place_hub(k, {(out[1] * 2 + port[1]) / 3, (out[2] * 2 + port[2]) / 3})
-        p:connect(out, hub.entry, from .. " trunk")
+        p:connect(out, hub.entry, key .. " trunk")
         local o = table.remove(hub.outs, 1)
         p.forbidden[K(o[1], o[2])] = nil; p.forbidden[K(o[1] + 1, o[2])] = nil
         p:connect(o, port, what)
         return hub.outs
       end
+      -- one edge from an already placed node: a fluid pipe (first consumer: from the block's outlet,
+      -- later ones join that pipe), the next splitter-hub output, or a block output used first now
+      local function feed(pl, edge, port)
+        local what = (edge.out or edge.from) .. " to " .. edge.to
+        if edge.fluid then
+          pl.fjoined = pl.fjoined or {}
+          if pl.fjoined[edge.out] then
+            p:pipe_join(edge.out, port, what)
+          else
+            local src = pl.fouts and pl.fouts[edge.out]
+            if not src then fail(edge.from .. ": no fluid output " .. tostring(edge.out)) end
+            p:pipe_connect(src, port, edge.out, what)
+            pl.fjoined[edge.out] = true
+          end
+          return
+        end
+        pl.hubs = pl.hubs or {}
+        local key = okey(edge)
+        local hub = pl.hubs[key]
+        if hub then
+          local bi, bd = nil, math.huge
+          for i, o in ipairs(hub) do
+            local d = math.abs(o[1] - port[1]) + math.abs(o[2] - port[2])
+            if d < bd then bi, bd = i, d end
+          end
+          if not bi then fail(edge.from .. ": no hub output left") end
+          local o = table.remove(hub, bi)
+          p.forbidden[K(o[1], o[2])] = nil; p.forbidden[K(o[1] + 1, o[2])] = nil
+          p:connect(o, port, what)
+          return
+        end
+        local src = edge.out and pl.outs and pl.outs[edge.out] or pl.out
+        if not src then fail(edge.from .. ": no output for " .. tostring(edge.out)) end
+        pl.hubs[key] = deliver(key, src, port, what) or {}
+      end
       for _, edge in ipairs(graph.edges) do
         local target = placed[edge.to]
         if not target then fail("graph order: " .. edge.to .. " not placed before its inputs") end
         local port = target.ports[edge.port]
+        if not port then fail(edge.to .. " has no port " .. tostring(edge.port)) end
         if edge.from == "raw" then
           raws[#raws + 1] = {edge, port}
         else
           local node = graph.nodes[edge.from]
           local done, last = false, "?"
-          if placed[edge.from] and placed[edge.from].hub then
-            -- the next splitter hub output of a shared node; the nearest free one
-            local hub = placed[edge.from].hub
-            local bi, bd = nil, math.huge
-            for i, o in ipairs(hub) do
-              local d = math.abs(o[1] - port[1]) + math.abs(o[2] - port[2])
-              if d < bd then bi, bd = i, d end
-            end
-            if not bi then fail(edge.from .. ": no hub output left") end
-            local o = table.remove(hub, bi)
-            p.forbidden[K(o[1], o[2])] = nil; p.forbidden[K(o[1] + 1, o[2])] = nil
-            p:connect(o, port, edge.from .. " to " .. edge.to)
-            done = true
-          elseif placed[edge.from] then
-            -- a node with several outputs (the oil block) is placed once; later edges use its other outputs
-            local src = placed[edge.from].outs and placed[edge.from].outs[edge.out]
-            if not src then fail(edge.from .. ": no output for " .. tostring(edge.out)) end
-            p:connect(src, port, (edge.out or edge.from) .. " to " .. edge.to)
+          if placed[edge.from] then
+            feed(placed[edge.from], edge, port)
             done = true
           elseif node.smelter then
             local snap = p:snapshot()
             local okS, eS = pcall(function()
-              local shared = (ncons[edge.from] or 1) > 1
+              local shared = (ncons[okey(edge)] or 1) > 1
               local sm = p:place_smelter(node, {port[1] - 8, port[2] - 8}, kit, not shared and port or nil,
                                          node.output .. " to " .. edge.to)
               if sm.coal then coal_ports[#coal_ports + 1] = {sm.coal, node.output} end
-              placed[edge.from] = {ports = {["in"] = sm.port}}
-              if shared then placed[edge.from].hub = deliver(edge.from, sm.out, port, node.output .. " to " .. edge.to) end
+              placed[edge.from] = {ports = {["in"] = sm.port}, out = sm.out, hubs = {}}
+              if shared then placed[edge.from].hubs[okey(edge)] = deliver(okey(edge), sm.out, port, node.output .. " to " .. edge.to) end
             end)
             if okS then done = true else
               p:restore(snap)
@@ -2191,19 +2452,15 @@ function M.plan_graph(sc, graph, kit)
               last = eS.msg
             end
           else
-            local sites = p:rect_sites({port[1] - node.w - 4, port[2] - 2}, node.w + 4, node.h + 4, 40, 3, 2, true)
+            local sites = p:rect_sites({port[1] - node.w - 4, port[2] - 2}, node.w + 4, node.h + 4, 40, graph.spacing or 3, 2, true)
             for si = 1, math.min(#sites, 15) do
               local snap = p:snapshot()
               local okB, eB = pcall(function()
                 local bx, by = sites[si][2] + 2, sites[si][3] + 2
-                local ports_b, out, outs = p:place_gblock(node, bx, by)
-                local hub
-                if outs then
-                  p:connect(outs[edge.out], port, edge.from .. " to " .. edge.to)
-                else
-                  hub = deliver(edge.from, out, port, edge.from .. " to " .. edge.to)
-                end
-                placed[edge.from] = {ports = ports_b, outs = outs, hub = hub}
+                local ports_b, out, outs, fouts = p:place_gblock(node, bx, by)
+                local pl = {ports = ports_b, out = out, outs = outs, fouts = fouts, hubs = {}}
+                feed(pl, edge, port)
+                placed[edge.from] = pl
                 p.notes[#p.notes + 1] = string.format("%s block (%d machines) at (%d,%d)", node.product, node.machines, bx, by)
               end)
               if okB then done = true break end
@@ -2216,69 +2473,7 @@ function M.plan_graph(sc, graph, kit)
         end
       end
       prof_note("site " .. fi .. " blocks", pr); pr = prof_start()
-      -- fluids first (pipes are the hardest to fit), then belts
-      local belts_raw = {}
-      -- water first (a short pipe next to the block), then crude; if that fails the other order
-      local function fluids(order)
-        for _, item in ipairs(order) do
-          for _, r in ipairs(raws) do
-            if r[1].item == item then
-              if item == "water" then p:water_source(r[2]) else p:oil_field(r[2], r[1].rate) end
-            end
-          end
-        end
-      end
-      local fsnap = p:snapshot()
-      local okF, eF = pcall(fluids, {"water", "crude-oil"})
-      if not okF then
-        if type(eF) ~= "table" or not eF.fda then error(eF) end
-        p:restore(fsnap)
-        fluids({"crude-oil", "water"})
-      end
-      for _, r in ipairs(raws) do
-        if r[1].item ~= "water" and r[1].item ~= "crude-oil" then belts_raw[#belts_raw + 1] = r end
-      end
-      raws = belts_raw
-      prof_note("site " .. fi .. " fluids", pr); pr = prof_start()
-      -- raw materials: one shared column per item when splitters are available
-      local groups, order = {}, {}
-      for _, r in ipairs(raws) do
-        local it = r[1].item
-        if not groups[it] then groups[it] = {}; order[#order + 1] = it end
-        table.insert(groups[it], r)
-      end
-      table.sort(order, function(a, b) return #groups[a] > #groups[b] end)
-      for _, it in ipairs(order) do
-        local grp = groups[it]
-        -- one column feeds at most ~6 items/s (longer columns rarely fit on a patch): share the
-        -- smaller demands, give the big ones their own columns
-        table.sort(grp, function(a, b) return a[1].rate < b[1].rate end)
-        local share, alone, sum = {}, {}, 0
-        for _, r in ipairs(grp) do
-          if (sum + r[1].rate) * 1.2 <= 6 then share[#share + 1] = r; sum = sum + r[1].rate
-          else alone[#alone + 1] = r end
-        end
-        local shared = false
-        local why
-        if #share >= 2 and kit.split and it ~= "coal" and it ~= "stone" then shared, why = p:shared_source(share, kit, coal_ports) end
-        if FDA_DEBUG and #share >= 2 and not shared then print("shared source failed", it, why) end
-        if not shared then for _, r in ipairs(share) do alone[#alone + 1] = r end end
-        for _, r in ipairs(alone) do p:raw_source(r[1], r[2], kit, coal_ports) end
-      end
-      prof_note("site " .. fi .. " raw", pr); pr = prof_start()
-      local net = {}
-      for _, cp in ipairs(coal_ports) do net[#net + 1] = {cp[1], cp[2] .. " furnaces", 0.08} end
-      if #net > 0 then p:coal_network(net, kit) end
-      prof_note("site " .. fi .. " coal", pr); pr = prof_start()
-      if kit.power == "solar" then
-        p:solar_field({p.block_at[1] + 5, p.block_at[2] + 5})
-      elseif kit.power == "steam" then
-        p:steam_power({p.block_at[1] + 5, p.block_at[2] + 5}, kit)
-      end
-      prof_note("site " .. fi .. " power", pr); pr = prof_start()
-      p.wire_list = p:wires()
-      p.kit = kit
-      prof_note("site " .. fi .. " wires", pr)
+      finish_plan(p, raws, kit, coal_ports, "site " .. fi, pr)
     end)
     prof_note("site " .. fi .. " total" .. (ok and "" or (" FAIL " .. tostring(type(err) == "table" and err.msg or err))), pr_site)
     if ok then return p end
@@ -2297,6 +2492,345 @@ function M.plan_graph(sc, graph, kit)
       else short_n, short_msg = 0, nil end
       if FDA_DEBUG then print("SITEFAIL", errs[#errs]) end
     else error(err) end
+  end
+  return nil, last_err .. (#errs > 1 and (" | " .. table.concat(errs, " | ")) or "")
+end
+
+
+-- ---------------------------------------------------------------------------------------------
+-- Main bus planner. Blocks stand in a row along a bus of belts running east; every item that more
+-- than the next block needs travels on a bus lane: iron and copper plates from the bus head (west
+-- end, where ore columns or, later, trains deliver them), each block's product from just east of
+-- that block. A block takes its inputs from the lanes through splitter taps and sends its product
+-- onto its own lane. Lanes sit 3 rows apart, so a tap's belt reaches a block on either side by
+-- going under the other lanes. Fluids still run on pipes.
+local BUS_RAW = {["iron-plate"] = true, ["copper-plate"] = true}
+local BUS_PITCH = 3
+
+local function node_extent(node)
+  if node.smelter then return -1, 6, -2, 14 end         -- a furnace column; placed near its slot
+  local x0, x1, y0, y1 = 0, node.w - 1, 0, node.h - 1
+  local function grow(x, y)
+    x0, x1, y0, y1 = math.min(x0, x), math.max(x1, x), math.min(y0, y), math.max(y1, y)
+  end
+  for _, e in ipairs(node.entities) do grow(math.floor(e.x), math.floor(e.y)) end
+  for _, pt in ipairs(node.inputs or {}) do grow(pt.x, pt.y) end
+  if node.output then grow(node.output.x, node.output.y) end
+  for _, o in pairs(node.outputs or {}) do grow(o.x, o.y) end
+  for _, o in pairs(node.fluid_outputs or {}) do grow(o.x, o.y) end
+  return x0, x1, y0, y1
+end
+
+local function bus_layout(graph)
+  local nodes, edges = graph.nodes, graph.edges
+  local into = {}
+  for _, e in ipairs(edges) do
+    into[e.to] = into[e.to] or {}
+    table.insert(into[e.to], e)
+  end
+  local order, seen = {}, {}
+  local function visit(n)
+    if seen[n] then return end
+    seen[n] = true
+    for _, e in ipairs(into[n] or {}) do if e.from ~= "raw" then visit(e.from) end end
+    order[#order + 1] = n
+  end
+  visit("final")
+  -- which edges ride the bus, and on which lane
+  local function lane_key(e)
+    if e.fluid then return nil end
+    if e.from == "raw" then return BUS_RAW[e.item] and ("raw:" .. e.item) or nil end
+    return e.from .. "|" .. (e.out or "")
+  end
+  -- slots: two blocks per slot, one north and one south of the bus (the final block alone, last)
+  local feeds = {}
+  for _, e in ipairs(edges) do if e.from ~= "raw" then feeds[e.from .. ">" .. e.to] = true end end
+  local slots, cur = {}, nil
+  for i, n in ipairs(order) do
+    -- a block shares its slot only with one it does not feed (a product gets on the bus east of
+    -- its block, so its consumers must stand further east)
+    local prev = cur and cur.nodes[1]
+    if n == "final" or not cur or #cur.nodes == 2 or feeds[prev .. ">" .. n] or feeds[n .. ">" .. prev] then
+      cur = {nodes = {}}
+      slots[#slots + 1] = cur
+    end
+    cur.nodes[#cur.nodes + 1] = n
+  end
+  local L = {nodes = {}, taps = {}, lanes = {}, order = order}
+  local X = 4
+  local maxN, maxS = 0, 0
+  for si, slot in ipairs(slots) do
+    -- taps for both blocks first, 2 tiles apart, then the blocks side by side in x
+    local taps = {}
+    for k, n in ipairs(slot.nodes) do
+      local side = (k == 1) and "N" or "S"
+      if n == "final" then side = "N" end
+      L.nodes[n] = {side = side}
+      for _, e in ipairs(into[n] or {}) do
+        local key = lane_key(e)
+        if key then taps[#taps + 1] = {edge = e, key = key, node = n, side = side} end
+      end
+    end
+    for j, t in ipairs(taps) do
+      t.x = X + 2 * (j - 1)
+      L.taps[#L.taps + 1] = t
+    end
+    X = X + 2 * #taps + 2
+    local wmax = 0
+    for _, n in ipairs(slot.nodes) do
+      local x0, x1, y0, y1 = node_extent(graph.nodes[n])
+      local info = L.nodes[n]
+      info.ex0, info.ex1, info.ey0, info.ey1 = x0, x1, y0, y1
+      info.x = X - x0                       -- block origin so its west-most part starts at X
+      info.east = X + (x1 - x0)
+      wmax = math.max(wmax, x1 - x0 + 1)
+      local h = y1 - y0 + 1
+      if info.side == "N" then maxN = math.max(maxN, h) else maxS = math.max(maxS, h) end
+    end
+    X = X + wmax + 3
+  end
+  L.length = X
+  -- lanes: from where the item gets on (bus head or east of its block) to its last tap
+  local lanes = {}
+  for _, t in ipairs(L.taps) do
+    local ln = lanes[t.key]
+    if not ln then
+      local x0
+      if t.key:sub(1, 4) == "raw:" then x0 = 0
+      else
+        local from = t.edge.from
+        x0 = L.nodes[from].east + 2
+      end
+      ln = {key = t.key, item = t.edge.item, x0 = x0, x1 = t.x, rate = 0, taps = {}}
+      lanes[t.key] = ln
+      L.lanes[#L.lanes + 1] = ln
+    end
+    ln.x1 = math.max(ln.x1, t.x + 1)
+    ln.rate = ln.rate + (t.edge.rate or 0)
+    ln.taps[#ln.taps + 1] = t
+  end
+  -- rows: lanes that do not overlap in x share a row
+  table.sort(L.lanes, function(a, b) return a.x0 < b.x0 end)
+  local rows = {}
+  for _, ln in ipairs(L.lanes) do
+    local r
+    for i, last in ipairs(rows) do
+      if last < ln.x0 - 3 then r = i break end
+    end
+    if not r then rows[#rows + 1] = 0; r = #rows end
+    rows[r] = ln.x1
+    ln.row = r - 1
+  end
+  L.nrows = #rows
+  L.maxN, L.maxS = maxN, maxS
+  return L
+end
+
+function M.plan_bus(sc, graph, kit)
+  M.steps = {}
+  if not kit.split then return nil, "a main bus needs splitters (research logistics)" end
+  local L = bus_layout(graph)
+  if FDA_DEBUG == "busmap" then
+    for _, n in ipairs(L.order) do local i = L.nodes[n]; print("NODE", n, i.side, i.x, i.east, i.ey0, i.ey1) end
+    for _, ln in ipairs(L.lanes) do print("LANE", ln.key, ln.row, ln.x0, ln.x1, #ln.taps) end
+    for _, t in ipairs(L.taps) do print("TAP", t.key, t.node, t.side, t.x, t.edge.port) end
+  end
+  local busH = BUS_PITCH * math.max(L.nrows, 1)
+  local Htot = L.maxN + 6 + busH + 6 + L.maxS
+  local Wtot = L.length + 6
+  local probe = new_plan(sc)
+  local c0 = {sc.center.x - Wtot / 2, sc.center.y - Htot / 2}
+  local sites = probe:rect_sites(c0, Wtot, Htot, 120, 0, 8, true)
+  if #sites == 0 then return nil, string.format("no clear %dx%d area for the main bus near here", Wtot, Htot) end
+  local last_err, errs = "unknown", {}
+  -- each site once; a site whose ore columns found no room is tried again with smaller columns
+  local queue = {}
+  for fi = 1, math.min(#sites, 6) do queue[#queue + 1] = {fi, false} end
+  local qi = 0
+  while qi < #queue do
+    qi = qi + 1
+    local fi, split = queue[qi][1], queue[qi][2]
+    local ox, oy = sites[fi][2], sites[fi][3]
+    local p = new_plan(sc)
+    p.pole = kit.pole
+    p.tunnel = kit.ug and true or false
+    p.pumps = kit.pump
+    local pr_site = prof_start()
+    local pr = prof_start()
+    local ok, err = pcall(function()
+      local busY = oy + L.maxN + 6               -- row of lane 0
+      local function lane_y(ln) return busY + BUS_PITCH * ln.row end
+      local coal_ports, raws, placed = {}, {}, {}
+      p.probes = {}
+      -- 1. lanes with their splitter taps
+      local tap_start = {}
+      for _, ln in ipairs(L.lanes) do
+        local y = lane_y(ln)
+        local tapx = {}
+        for _, t in ipairs(ln.taps) do tapx[t.x] = t end
+        for x = ln.x0 + 1, ln.x1 do
+          local t = tapx[x]
+          if t then
+            local sy = (t.side == "N") and (y - 1) or (y + 1)
+            local si = p:add("splitter", ox + x + 0.5, math.max(y, sy), E)
+            -- the tap gets what its block takes, the rest stays on the lane: with an even split a
+            -- block downstream gets half of what is left until every belt behind it has filled
+            -- ...but a big consumer would take all of a lane while its belts fill and starve the
+            -- blocks behind it (v0.8 game tests): it shares evenly; small consumers get priority
+            local r = t.edge.rate
+            if not (r and ln.rate > 0 and r > 0.3 * ln.rate) then
+              p.ents[si].prio = (t.side == "N") and "left" or "right"
+            end
+            p.forbidden[K(ox + x - 1, sy)] = true          -- nothing may feed the tap side
+            local st = {ox + x + 1, sy}
+            p.forbidden[K(st[1], st[2])] = true
+            tap_start[t] = st
+            p.probes[#p.probes + 1] = {"lane:" .. ln.key .. "@" .. x, ox + x - 1, y}
+            p.probes[#p.probes + 1] = {"tap:" .. ln.key .. ">" .. t.node, st[1], st[2]}
+          elseif x == ln.x1 and kit.ug then
+            local idx = p:add("underground-belt", ox + x + 0.5, y + 0.5, E)
+            p.ents[idx].ug = "input"
+          else
+            if not p.occ[K(ox + x, y)] then p:add("transport-belt", ox + x + 0.5, y + 0.5, E) end
+          end
+        end
+        ln.head = {ox + ln.x0, y, E, reserved = {}}
+        p.probes[#p.probes + 1] = {"head:" .. ln.key, ox + ln.x0 + 1, y}
+        p.probes[#p.probes + 1] = {"end:" .. ln.key, ox + ln.x1, y}
+        -- the lane ends in an underground entrance without exit: a plain belt there would side-load
+        -- the lane's items into whatever passes in front of it (cable ended up on the copper feed).
+        -- No horizontal underground may come close, or it would pair with that entrance.
+        if kit.ug then
+          for d = 0, 10 do p.ug_axis[K(ox + ln.x1 + d, y)] = "h" end
+        else
+          p.forbidden[K(ox + ln.x1 + 1, y)] = true
+        end
+        -- the lane head stays open for the belt that feeds it
+        for d = 0, 2 do
+          local k = K(ox + ln.x0 - d, y)
+          if not p.occ[k] then p.forbidden[k] = true; ln.head.reserved[#ln.head.reserved + 1] = k end
+        end
+      end
+      p.block_at = {ox + 4, busY}
+      p.nohoriz = {}
+      for x = ox, ox + L.length do
+        for y = busY - 2, busY + busH - 1 do
+          if (y - busY) % BUS_PITCH ~= 0 then p.nohoriz[K(x, y)] = true end
+        end
+      end
+      prof_note("bus " .. fi .. " lanes", pr); pr = prof_start()
+      -- 2. blocks
+      for _, n in ipairs(L.order) do
+        local node, info = graph.nodes[n], L.nodes[n]
+        local by
+        if info.side == "N" then by = busY - 5 - info.ey1 else by = busY + busH + 3 - info.ey0 end
+        if node.smelter then
+          local near = {ox + info.x, info.side == "N" and (busY - 20) or (busY + busH + 4)}
+          local sm = p:place_smelter(node, near, kit, nil, node.output)
+          if sm.coal then coal_ports[#coal_ports + 1] = {sm.coal, node.output} end
+          placed[n] = {ports = {["in"] = sm.port}, out = sm.out}
+        else
+          local ports_b, out, outs, fouts = p:place_gblock(node, ox + info.x, by)
+          placed[n] = {ports = ports_b, out = out, outs = outs, fouts = fouts}
+          p.notes[#p.notes + 1] = string.format("%s block (%d machines) at (%d,%d), %s of the bus",
+                                                node.product or n, node.machines or 0, ox + info.x, by,
+                                                info.side == "N" and "north" or "south")
+        end
+      end
+      prof_note("bus " .. fi .. " blocks", pr); pr = prof_start()
+      -- 3. products onto their lanes
+      for _, ln in ipairs(L.lanes) do
+        if ln.key:sub(1, 4) ~= "raw:" then
+          local from, out = ln.key:match("^(.-)|(.*)$")
+          local pl = placed[from]
+          local src = (out ~= "" and pl.outs and pl.outs[out]) or pl.out
+          if not src then fail(from .. ": no output for the bus") end
+          p:connect(src, ln.head, from .. " onto the bus")
+        end
+      end
+      -- 4. taps into the blocks
+      for _, t in ipairs(L.taps) do
+        local port = placed[t.node].ports[t.edge.port]
+        if not port then fail(t.node .. " has no port " .. tostring(t.edge.port)) end
+        local st = tap_start[t]
+        p.forbidden[K(st[1], st[2])] = nil
+        p:connect(st, port, t.key .. " to " .. t.node)
+        p.probes[#p.probes + 1] = {"port:" .. t.node .. "." .. t.edge.port, port[1], port[2]}
+      end
+      prof_note("bus " .. fi .. " belts", pr); pr = prof_start()
+      -- 5. fluids between blocks, and raw edges that do not ride the bus
+      local fj = {}
+      for _, e in ipairs(graph.edges) do
+        local port = placed[e.to] and placed[e.to].ports[e.port]
+        if e.fluid then
+          local pl = placed[e.from]
+          if fj[e.out] then p:pipe_join(e.out, port, e.out .. " to " .. e.to)
+          else
+            p:pipe_connect(pl.fouts[e.out], port, e.out, e.out .. " to " .. e.to)
+            fj[e.out] = true
+          end
+        elseif e.from == "raw" and not BUS_RAW[e.item] then
+          raws[#raws + 1] = {e, port}
+        end
+      end
+      -- 6. the bus head: one feed per raw lane
+      for _, ln in ipairs(L.lanes) do
+        if ln.key:sub(1, 4) == "raw:" then
+          -- a third more than the blocks need: the bus and its taps hold a lot of plates, and a tap
+          -- passes its share on only once its block is full (v0.8c: plates ran short downstream)
+          -- one ore column feeds at most ~6 plates/s: more columns side-load onto the lane just
+          -- after its head, one from the north and one from the south
+          local total = ln.rate * 1.5
+          local n = math.min(3, math.max(1, math.ceil(total * 1.2 / 6 - 1e-9)))
+          -- smaller columns fit more ore patches (v0.8 game test: no copper site for 10 drills)
+          if split then n = math.min(3, n + 1) end
+          local feeds = {ln.head}
+          local y = ln.head[2]
+          if n >= 2 then
+            feeds[2] = {ox + ln.x0 + 2, y - 1, S, reserved = {}}
+            feeds[2].alt = {ox + ln.x0 + 2, y + 1, N, reserved = {}}   -- or from the south
+          end
+          if n >= 3 then feeds[3] = {ox + ln.x0 + 2, y + 1, N, reserved = {}} end
+          for i, f in ipairs(feeds) do
+            if i > 1 then
+              for _, g in ipairs({f, f.alt}) do
+                p.forbidden[K(g[1], g[2])] = nil
+                p.nohoriz[K(g[1], g[2])] = nil
+              end
+            end
+            raws[#raws + 1] = {{to = "bus", item = ln.item, rate = total / n, from = "raw"}, f}
+          end
+        end
+      end
+      p.notes[#p.notes + 1] = string.format("main bus: %d lanes on %d rows, %d tiles long, %d taps",
+                                            #L.lanes, L.nrows, L.length, #L.taps)
+      finish_plan(p, raws, kit, coal_ports, "bus " .. fi, pr)
+    end)
+    prof_note("bus " .. fi .. " total" .. (ok and "" or (" FAIL " .. tostring(type(err) == "table" and err.msg or err))), pr_site)
+    if ok then return p end
+    if type(err) ~= "table" or not err.fda then error(err) end
+    last_err = err.msg
+    errs[#errs + 1] = string.format("site %d%s (%d,%d): %s", fi, split and "s" or "", ox, oy, err.msg)
+    if not split and err.msg:find("large enough", 1, true) then table.insert(queue, qi + 1, {fi, true}) end
+    if FDA_DEBUG then print("BUSFAIL", errs[#errs]) end
+    if FDA_DEBUG == "busmap" and fi == 1 then
+      local ch = {["transport-belt"] = "=", splitter = "S", ["underground-belt"] = "u", ["assembling-machine-2"] = "A",
+                  ["fast-inserter"] = "i", ["long-handed-inserter"] = "L", ["medium-electric-pole"] = "+",
+                  ["chemical-plant"] = "C", ["oil-refinery"] = "R", pipe = "p", ["pipe-to-ground"] = "q",
+                  ["electric-furnace"] = "F", ["wooden-chest"] = "c", ["iron-chest"] = "c"}
+      local f = io.open("/tmp/busmap.txt", "w")
+      for y = oy - 2, oy + Htot + 2 do
+        local r = {}
+        for x = ox - 10, ox + Wtot do
+          local k = K(x, y)
+          local c = "."
+          if p.occ[k] then c = ch[p.ents[p.occ[k]].name] or "?" elseif p.forbidden[k] then c = "x" end
+          r[#r + 1] = c
+        end
+        f:write(string.format("%4d ", y) .. table.concat(r) .. "\n")
+      end
+      f:close()
+    end
   end
   return nil, last_err .. (#errs > 1 and (" | " .. table.concat(errs, " | ")) or "")
 end

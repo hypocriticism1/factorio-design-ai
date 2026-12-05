@@ -17,7 +17,9 @@ local TECHS = {
          "military", "military-2", "stone-wall", "military-science-pack",
          "oil-processing", "plastics", "sulfur-processing", "fluid-handling",
          "advanced-circuit", "engine", "chemical-science-pack",
-         "railway", "productivity-module", "advanced-material-processing-2", "production-science-pack"},
+         "railway", "productivity-module", "advanced-material-processing-2", "production-science-pack",
+         "advanced-oil-processing", "lubricant", "battery", "electric-engine", "robotics", "processing-unit",
+         "low-density-structure", "utility-science-pack"},
 }
 local STAT_EVERY = 3600
 local ITEMS = {"iron-ore", "copper-ore", "iron-plate", "copper-plate", "copper-cable", "electronic-circuit",
@@ -25,7 +27,9 @@ local ITEMS = {"iron-ore", "copper-ore", "iron-plate", "copper-plate", "copper-c
                "military-science-pack", "piercing-rounds-magazine", "grenade", "stone-wall", "steel-plate",
                "stone-brick", "firearm-magazine", "stone", "plastic-bar", "sulfur",
                "pipe", "engine-unit", "advanced-circuit", "chemical-science-pack",
-               "rail", "iron-stick", "productivity-module", "electric-furnace", "production-science-pack"}
+               "rail", "iron-stick", "productivity-module", "electric-furnace", "production-science-pack",
+               "battery", "engine-unit", "electric-engine-unit", "flying-robot-frame", "processing-unit",
+               "low-density-structure", "utility-science-pack"}
 local F = "fda-modtest.txt"
 
 local function out(t, append) helpers.write_file(F, t, append) end
@@ -58,7 +62,7 @@ local function run()
   -- pipes the crude oil to a factory at the start).
   local center, radius = {x = 0, y = 0}, 128
   local oil_dist = 0
-  if PRODUCT == "plastic-bar" or PRODUCT == "chemical-science-pack" or PRODUCT == "production-science-pack" then
+  if PRODUCT == "plastic-bar" or PRODUCT == "chemical-science-pack" or PRODUCT == "production-science-pack" or PRODUCT == "utility-science-pack" or PRODUCT == "oil2-test" then
     for _, r in ipairs({256, 512, 800}) do
       s.request_to_generate_chunks({0, 0}, math.ceil(r / 32))
       s.force_generate_chunk_requests()
@@ -81,7 +85,7 @@ local function run()
       end
     end
   end
-  if PRODUCT == "chemical-science-pack" or PRODUCT == "plastic-bar" or PRODUCT == "production-science-pack" then
+  if PRODUCT == "chemical-science-pack" or PRODUCT == "plastic-bar" or PRODUCT == "production-science-pack" or PRODUCT == "utility-science-pack" or PRODUCT == "oil2-test" then
     -- record the map for offline planner tests (same format as fda-sim's fda-scan.txt)
     local r = math.max(radius + 100, oil_dist + 150)
     s.request_to_generate_chunks({center.x, center.y}, math.ceil(r / 32) + 1)
@@ -162,6 +166,7 @@ local function run()
                     #ents, recipes, nn, game.tick), true)
   storage.ents, storage.t0, storage.done = ents, game.tick, true
   storage.block_at = plan.block_at
+  storage.probes = plan.probes
   pcall(function()
   -- diagnostics: underground pairing as built (API name differs between versions: try several)
   local ug, unpaired = 0, {}
@@ -187,6 +192,10 @@ local function stats()
   local parts = {string.format("T\t%d\tdaytime=%.3f", game.tick - storage.t0, s.daytime)}
   for _, it in ipairs(ITEMS) do
     parts[#parts + 1] = string.format("%s=%d/%d", it, st.get_input_count(it), st.get_output_count(it))
+  end
+  local okf, fst = pcall(function() return game.forces.player.get_fluid_production_statistics(s) end)
+  for _, fl in ipairs(okf and {"crude-oil", "heavy-oil", "light-oil", "petroleum-gas", "lubricant", "sulfuric-acid"} or {}) do
+    parts[#parts + 1] = string.format("%s=%d/%d", fl, fst.get_input_count(fl), fst.get_output_count(fl))
   end
   local counts = {}
   for _, e in pairs(storage.ents) do
@@ -218,6 +227,24 @@ local function stats()
   for k, v in pairs(counts) do cs[#cs + 1] = k .. "=" .. v end
   table.sort(cs)
   out(table.concat(parts, "\t") .. "\nSTATUS\t" .. table.concat(cs, "\t") .. "\n", true)
+  if (game.tick - storage.t0) % 7200 == 0 and storage.probes then pcall(function()
+    -- belt contents at the bus probes (lane before each tap, tap branch, block port, lane head/end)
+    local pl = {"PROBE\t" .. (game.tick - storage.t0)}
+    for _, pr in ipairs(storage.probes) do
+      local e = s.find_entities_filtered{position = {pr[2] + 0.5, pr[3] + 0.5}, radius = 0.3,
+                                          type = {"transport-belt", "underground-belt", "splitter"}}[1]
+      local t = {}
+      if e then
+        for i = 1, e.get_max_transport_line_index() do
+          for _, it in pairs(e.get_transport_line(i).get_contents()) do
+            t[#t + 1] = it.name .. "x" .. it.count .. "@" .. i
+          end
+        end
+      else t[1] = "nobelt" end
+      pl[#pl + 1] = pr[1] .. "=" .. table.concat(t, ",")
+    end
+    out(table.concat(pl, "\t") .. "\n", true)
+  end) end
   if (game.tick - storage.t0) % 36000 == 0 then pcall(function()
     -- where coal and ore sit: furnaces without fuel, and the contents of belts next to them
     local lines = {}

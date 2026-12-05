@@ -1,4 +1,23 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.8.0
+Date: 2026-12-05
+  Features:
+    - Utility science pack (5/min), laid out as a main bus: plates and intermediate products run on
+      parallel belts, each block takes its inputs through a splitter tap. Low density structures,
+      processing units, flying robot frames, electric engines, engines, batteries, advanced circuits,
+      circuits, cable, gears, pipes, steel and an advanced oil processing block (lubricant, sulfuric
+      acid, plastic).
+    - Advanced oil processing block: one refinery with heavy and light oil cracking, lubricant,
+      sulfuric acid and plastic.
+  Changes:
+    - Taps of blocks that take a small share of a belt get output priority; big consumers share
+      evenly, so no block starves the ones behind it while the belts fill.
+    - A bus lane ends in an underground entrance without exit, so it cannot side-load into a belt
+      passing in front of it.
+    - Up to three ore columns feed each plate belt of the bus; a site where the ore columns find no
+      room is tried again with smaller columns.
+    - A solar field that does not fit as one rectangle is placed as separate 18x18 cells.
+---------------------------------------------------------------------------------------------------
 Version: 0.7.0
 Date: 2026-12-03
   Features:

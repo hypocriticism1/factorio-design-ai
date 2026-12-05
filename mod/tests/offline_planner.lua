@@ -1,8 +1,16 @@
 -- Offline check of scripts/planner.lua against a recorded fda-scan.txt (texlua / Lua 5.2+).
 -- usage: texlua tests/offline_planner.lua <protos.lua> <fda-scan.txt> <out.txt> [product]
 FDA_DEBUG = os.getenv("FDA_DEBUG")
+FDA_BUS = os.getenv("FDA_BUS")
 package.path = "factorio-design-ai/?.lua;" .. package.path
 prototypes = {entity = dofile(arg[1])}
+if os.getenv("FDA_STEPS") then
+  helpers = {create_profiler = function()
+    local t0, t1 = os.clock(), nil
+    return setmetatable({stop = function(self) t1 = os.clock() end},
+                        {__tostring = function() return string.format("%.2fs", (t1 or os.clock()) - t0) end})
+  end}
+end
 local res, water, cliffs = {}, {}, {}
 local enemies = {}
 for line in io.lines(arg[2]) do
@@ -103,6 +111,12 @@ if PROF then
 end
 print(string.format("entities=%d wires=%d time=%.2fs", #p.ents, #p.wire_list, os.clock() - t0))
 for _, n in ipairs(p.notes) do print("  " .. n) end
+if os.getenv("FDA_STEPS") then for _, st in ipairs(planner.steps) do print("STEP", st[2], tostring(st[4])) end end
 local f = io.open(arg[3], "w")
-for _, e in ipairs(p.ents) do f:write(string.format("%s %.1f %.1f %d %s\n", e.name, e.x, e.y, e.dir, e.recipe or e.ug or "-")) end
+for _, e in ipairs(p.ents) do f:write(string.format("%s %.1f %.1f %d %s\n", e.name, e.x, e.y, e.dir, e.recipe or e.ug or e.prio or "-")) end
 f:close()
+if p.probes then
+  local g = io.open(arg[3] .. ".probes", "w")
+  for _, pr in ipairs(p.probes) do g:write(string.format("%s %d %d\n", pr[1], pr[2], pr[3])) end
+  g:close()
+end

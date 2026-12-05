@@ -14,6 +14,7 @@ Products, measured in Factorio 2.1.25 (10-minute runs on fresh random maps, rate
 | Military science pack | - | 18/min (17.6 to 18.4 on 5 maps) | 18/min (17.6 on 2 maps) |
 | Chemical science pack | - | 15/min (14.4 to 15.6 on 4 maps, 20-minute runs) | 15/min (14.4 with solar) |
 | Production science pack | - | 10/min (9.6 to 11.4 on 3 maps, 20-minute runs) | 10/min (9.6 with solar) |
+| Utility science pack | - | 5/min (4.2 to 6.0 on 3 maps, 40-minute runs; main bus) | 5/min (6.6 with solar) |
 | Plastic bar (+ sulfur) | - | 45/min plastic | 45/min plastic |
 
 Military science is built from several blocks joined by belts: firearm magazines, piercing rounds (steel and
@@ -30,6 +31,13 @@ Production science (electric furnaces, productivity modules, rails) is the bigge
 entities, 26 assemblers, two steel lines, the oil block for plastic and raw stone for the rails. Blocks that
 feed two others (circuits, advanced circuits) send their belt through a splitter. It scans 200 tiles around
 you instead of 128, because it needs more ore.
+
+Utility science is laid out as a **main bus**: belts of iron plates, copper plates and intermediate
+products (steel, plastic, circuits, engines, batteries, ...) run side by side, about 5,000 to 6,000 entities,
+and each block takes what it needs through a splitter tap, from the north or south side. Blocks that take a small
+share of a belt get priority at their tap; big consumers share evenly, so no block starves the ones behind it
+while the belts fill. Ore columns feed the head of the bus (up to three per plate). The bus takes 25 to 35
+minutes to fill before the packs come at full rate. Rail unloading at the bus head is planned for a later version.
 
 The buildings come from what you have researched:
 
@@ -55,7 +63,7 @@ The mod tells you which recipes are missing before it plans.
 
 ## Commands and remote interface
 
-* `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`, `military-science-pack`, `chemical-science-pack`, `production-science-pack`, `plastic-bar`)
+* `/fda-plan [radius] [product]`, `/fda-apply` (product: `electronic-circuit`, `automation-science-pack`, `logistic-science-pack`, `military-science-pack`, `chemical-science-pack`, `production-science-pack`, `utility-science-pack`, `plastic-bar`)
 * `remote.call("factorio-design-ai", "plan", surface_index, {x=, y=}, radius, {power = "steam"}, product)` returns a plan
   (`{entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}, notes = {...}}`) or `{error = msg}`.
 * `remote.call("factorio-design-ai", "apply", plan, force_name, "ghost" | "instant")` places any plan,
@@ -66,14 +74,15 @@ The mod tells you which recipes are missing before it plans.
 `mod/fda-modtest` is a test mod that sets a research state (early, mid, all), plans and places through the remote
 interface on a fresh map, lets the factory run for 36,000 ticks and records production statistics, machine states
 and diagnostics. `scripts/make_modtest_package.py` builds a Windows package that runs it with `--benchmark`.
-All runs are in `reports/mod/`; v0.7e and v0.7f are the latest (production science 9.6 to 11.4/min on 3 maps, ghost and solar included; chemical, military re-checked). For oil products the test also records the map around the plan (`fda-scan.txt`) so failures can be replayed offline. In ghost mode the test
+All runs are in `reports/mod/`; v0.8 is the latest (utility science on 4 maps, 40-minute runs: 4.2 to 6.6/min over the last 5 minutes, the slowest still rising). The test also samples the belts at the bus taps (`PROBE` lines) to show where items stop. For oil products the test also records the map around the plan (`fda-scan.txt`) so failures can be replayed offline. In ghost mode the test
 stands in for construction robots by reviving the ghosts and inserting the starting coal. The test builds by script,
 so it does not check that you have the items in your inventory.
 
-## Limits (v0.6)
+## Limits (v0.8)
 
-* Seven products, each at a fixed rate per research stage. Utility (yellow) science is not planned yet.
-* Planning takes 2 to 7 seconds for chemical and production science and under 2.5 seconds for the rest; the game pauses meanwhile. When ore is short near you it stops after three factory sites and says so.
+* Eight products, each at a fixed rate per research stage. Space science is not planned.
+* Planning takes 2 to 7 seconds for chemical and production science, 4 to 90 seconds for utility science (the ore columns for the bus are the slow part) and under 2.5 seconds for the rest; the game pauses meanwhile.
+* The main bus fills slowly: utility science reaches its rate after 25 to 35 minutes. When ore is short near you it stops after three factory sites and says so.
 * Oil must be in the explored (generated) map. A small oil field may give less crude than needed (the plan says how much).
 * Steam power needs water within about 200 tiles; coal belts can get long (100 to 400 tiles) when nearby coal is taken.
 * Steam power needs a few coal by hand to start (boilers and burner inserters).
