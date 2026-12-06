@@ -1,4 +1,19 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.10.0
+Date: 2026-12-06
+  Features:
+    - Oil by train: an oil field over 180 tiles away gets a train instead of a long pipeline (when
+      rails, fluid wagons and train stops are researched). A loading station by the wells, an
+      unloading station with a storage tank by the factory, a single track found by a rail route
+      search (straight, diagonal and curved rails), and a train of locomotive, fluid wagon and
+      locomotive shuttling between the two dead-end stations. Pumps stand on both sides of the wagon.
+      Both locomotives are refuelled from chests at the unloading station.
+    - Robot mode builds the track and the stations, then the train, and starts it once complete;
+      robots keep the refuelling chests and any stopped locomotive supplied with coal from the hub.
+  Changes:
+    - The track avoids ore patches; the unloading station is searched for outside the factory's
+      belts, where a track can leave.
+---------------------------------------------------------------------------------------------------
 Version: 0.9.0
 Date: 2026-12-05
   Features:

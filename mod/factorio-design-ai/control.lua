@@ -76,6 +76,9 @@ local function make_kit(force, power)
   -- construction robots build the plan from a hub (robot mode)
   kit.can_robots = (en("roboport") and en("construction-robot") and en("storage-chest")) or nil
   kit.bootsolar = (en("solar-panel") and en("accumulator")) or nil
+  -- trains for far oil fields
+  kit.rail = (en("rail") and en("locomotive") and en("fluid-wagon") and en("train-stop") and en("pump")
+              and en("storage-tank") and en("pipe-to-ground")) or nil
   return kit, miss, notes
 end
 
@@ -149,7 +152,8 @@ local function make_plan(surface, force, center, radius, opts, product)
   local ents = {}
   for i, e in ipairs(p.ents) do
     ents[i] = {name = e.name, x = e.x, y = e.y, w = e.w, h = e.h, dir = e.dir, recipe = e.recipe, ug = e.ug, prio = e.prio,
-               stage = e.stage, hub = e.hub, early = e.early}
+               stage = e.stage, hub = e.hub, early = e.early, clear = e.clear, train = e.train,
+               stop_name = e.stop_name, fuel_chest = e.fuel_chest}
   end
   local x1, y1, x2, y2 = math.huge, math.huge, -math.huge, -math.huge
   for _, e in ipairs(ents) do

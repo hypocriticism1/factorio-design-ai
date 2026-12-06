@@ -96,6 +96,7 @@ local KITS = {
   ["mid-elec-steam"] = {tier = "mid", furnace = "electric-furnace", pole = "medium-electric-pole", ins = "fast-inserter", power = "steam", ug = true, split = true, pump = true},
 }
 local kit = KITS[arg[5] or "mid-solar-legacy"]
+if kit and os.getenv("FDA_RAIL") then kit.rail = true end
 if kit and os.getenv("FDA_ROBOTS") then kit.robots = true; kit.bootsolar = os.getenv("FDA_ROBOTS") == "solar" end
 local p, err
 local g = planner.graph(arg[4], (kit or planner.DEFAULT_KIT).tier)

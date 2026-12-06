@@ -49,6 +49,14 @@ boilers fed from it until the coal belts run. In game tests (300 robots) chemica
 minutes and ran at 15.6/min; utility science took 29 to 47 minutes to build, and a far oil field (450 tiles)
 takes longer still. It needs construction robotics, solar panels and accumulators researched.
 
+**Oil by train.** When the nearest oil is more than 180 tiles away and rails, fluid wagons and train stops
+are researched, the plan gets a train instead of a long pipeline: a loading station by the wells, an
+unloading station with a storage tank by the factory, one track between them (straight, diagonal and curved
+rails, routed around ore, water and cliffs), and a locomotive, a fluid wagon and a second locomotive facing
+the other way, so the train shuttles between the two dead-end stations without a turning loop or signals.
+Both locomotives are refuelled at the unloading station from chests (keep them stocked with coal; in robot
+mode robots do it from the hub). In game tests the train carried the oil 395 and 506 tiles.
+
 The buildings come from what you have researched:
 
 | | Early game | Mid game | Late game |
@@ -88,12 +96,14 @@ All runs are in `reports/mod/`; v0.8 is the latest (utility science on 4 maps, 4
 stands in for construction robots by reviving the ghosts and inserting the starting coal. The test builds by script,
 so it does not check that you have the items in your inventory.
 
-## Limits (v0.9)
+## Limits (v0.10)
 
 * Eight products, each at a fixed rate per research stage. Space science is not planned.
 * Planning takes 2 to 7 seconds for chemical and production science, 4 to 90 seconds for utility science (the ore columns for the bus are the slow part) and under 2.5 seconds for the rest; the game pauses meanwhile.
 * The main bus fills slowly: utility science reaches its rate after 25 to 35 minutes.
-* Robot mode: long pipelines and belts (far oil fields, far coal) take the robots longest; trains are planned next. When ore is short near you it stops after three factory sites and says so.
+* Robot mode: long belts (far coal) take the robots longest; 300 robots built a 5,000-entity utility factory in 30 to 50 minutes.
+* The rail route search can make planning take up to 3 minutes for a far oil field.
+* Trains burn coal from the refuelling chests; in robot mode the hub's coal reserve lasts about half an hour, then it needs more coal. When ore is short near you it stops after three factory sites and says so.
 * Oil must be in the explored (generated) map. A small oil field may give less crude than needed (the plan says how much).
 * Steam power needs water within about 200 tiles; coal belts can get long (100 to 400 tiles) when nearby coal is taken.
 * Steam power needs a few coal by hand to start (boilers and burner inserters).

@@ -5,6 +5,7 @@
 -- electric pole network. The result is a list of entities; apply.lua places them.
 local BLOCKS = require("scripts.blocks")
 local GRAPHS = require("scripts.graphs")
+local RAILS = require("scripts.rails")
 
 local M = {}
 
@@ -2402,6 +2403,278 @@ function Plan:oil_field(port, need)
   self.notes[#self.notes + 1] = string.format("oil: %d pumpjacks, about %.0f crude oil/s (need %.0f)", placed, total, need)
 end
 
+---------------------------------------------------------------------------- oil by train
+-- A far oil field (pipeline over RAIL_FROM tiles) is served by a train instead: pumpjacks pipe into
+-- a loading station by the wells, a single track runs to an unloading station by the factory, and a
+-- train (locomotive, fluid wagon, locomotive: no turning loop, no signals) shuttles between them.
+-- The stations are dead ends; pumps stand on both sides of the wagon (measured, railprobe 3-4: three
+-- of eight spots on a side reach the wagon's tanks, so all eight get one), joined by a pipe that
+-- passes under the track. The unloading side keeps a storage tank. The locomotive arriving at the
+-- unloading station is refuelled from a chest by an inserter.
+local RAIL_FROM = 180
+
+function Plan:add_raw(name, x, y, dir)
+  local idx = #self.ents + 1
+  self.ents[idx] = {name = name, x = x, y = y, w = 2, h = 2, dir = dir or 0, stage = self.stage}
+  return idx
+end
+
+function Plan:add_rail(r)
+  local idx = self:add_raw(r.name, r.x, r.y, r.dir)
+  local x0, y0, x1, y1 = math.huge, math.huge, -math.huge, -math.huge
+  local tiles = r.piece and RAILS.footprint(r.piece, r.tx, r.ty, 1) or nil
+  if not tiles then
+    tiles = {}
+    for ox = -1, 0 do for oy = -1, 0 do tiles[#tiles + 1] = {math.floor(r.x) + ox, math.floor(r.y) + oy} end end
+  end
+  for _, t in ipairs(tiles) do
+    self.occ[K(t[1], t[2])] = idx
+    x0, y0, x1, y1 = math.min(x0, t[1]), math.min(y0, t[2]), math.max(x1, t[1] + 1), math.max(y1, t[2] + 1)
+  end
+  self.ents[idx].clear = {x0, y0, x1, y1}
+  return idx
+end
+
+-- tiles outside a storage tank where pipes connect (from the prototype; 2.x default otherwise)
+local function tank_conns(x, y, dir)
+  local ok, res = pcall(function()
+    local r = {}
+    for _, pc in ipairs(prototypes.entity["storage-tank"].fluidbox_prototypes[1].pipe_connections) do
+      local p = pc.positions[dir / 4 + 1]
+      local d = (pc.direction + dir) % 16
+      r[#r + 1] = {math.floor(x + p.x) + STEP4[d][1], math.floor(y + p.y) + STEP4[d][2]}
+    end
+    return r
+  end)
+  if ok and res and #res > 0 then return res end
+  return {{math.floor(x) - 1, math.floor(y) - 2}, {math.floor(x) + 2, math.floor(y) + 1},
+          {math.floor(x) + 1, math.floor(y) + 2}, {math.floor(x) - 2, math.floor(y) - 1}}
+end
+
+-- the station rectangle (track, pumps, pipes, stop, refuelling) as tiles in station coordinates:
+-- `a` along the track from the open end, `l` across it (right side positive)
+local function st_tile(st, a, l)
+  local u, rt = st.u, st.right
+  return st.ox + u[1] * a + rt[1] * l, st.oy + u[2] * a + rt[2] * l
+end
+
+-- try to lay out a station whose open end is (ox, oy), track heading d; nil when it does not fit
+function Plan:rail_station(ox, oy, d, load, name)
+  local st = RAILS.station(ox, oy, d)
+  st.ox, st.oy = ox, oy
+  -- quick look first: the open end, the middle and the dead end of the track
+  for _, a in ipairs({0.5, 15.5, 29.5}) do
+    local x, y = st_tile(st, a, 0.5)
+    if not self:free_tile(math.floor(x), math.floor(y)) then return nil end
+  end
+  -- area: along 0..30, across -6..6 (tile corners); everything must be free
+  -- (with three more free tiles on each side: room for the pipes and poles that join it)
+  for a = 0, 29 do
+    for l = -9, 8 do
+      local x, y = st_tile(st, a + 0.5, l + 0.5)
+      if not self:free_tile(math.floor(x), math.floor(y)) then return nil end
+    end
+  end
+  -- the route needs a free tile in front of the open end
+  local fx, fy = st_tile(st, -1.5, 0.5)
+  if not self:free_tile(math.floor(fx), math.floor(fy)) then return nil end
+  for _, r in ipairs(st.rails) do self:add_rail(r) end
+  local u, rt = st.u, st.right
+  local sk = self:add("train-stop", st.stop.x, st.stop.y, st.stop.dir)
+  self.ents[sk].stop_name = name
+  -- the wagon's centre: 10 tiles behind the stop's rail point
+  local WC = st.cars[2]
+  local function at(along, lat) return WC.x + u[1] * along + rt[1] * lat, WC.y + u[2] * along + rt[2] * lat end
+  local function dir_of(vx, vy) return (vx == 1 and E) or (vx == -1 and W) or (vy == 1 and S) or N end
+  local pumps = {}
+  for _, side in ipairs({1, -1}) do
+    local vx, vy = rt[1] * side, rt[2] * side
+    local pd = load and dir_of(-vx, -vy) or dir_of(vx, vy)        -- loading: into the wagon
+    for k = -4, 3 do
+      local cx, cy = at(k + 0.5, side * 2)
+      pumps[#pumps + 1] = self:add("pump", cx, cy, pd)
+      local px, py = at(k + 0.5, side * 3.5)
+      local pi = self:add("pipe", px, py)
+      self.ents[pi].net = "crude-oil"
+      self.fnet[K(math.floor(px), math.floor(py))] = "crude-oil"
+    end
+    -- the two sides meet under the track, beside the next car
+    for _, l in ipairs({3.5, 2.5}) do
+      local px, py = at(4.5, side * l)
+      local pi = self:add("pipe", px, py)
+      self.fnet[K(math.floor(px), math.floor(py))] = "crude-oil"
+    end
+    local gx, gy = at(4.5, side * 1.5)
+    local gi = self:add("pipe-to-ground", gx, gy, dir_of(vx, vy))
+    self.fnet[K(math.floor(gx), math.floor(gy))] = "crude-oil"
+    -- power for the pumps
+    for _, a in ipairs({-2.5, 2.5}) do
+      local qx, qy = at(a, side * 4.5)
+      self:add(self.pole, qx, qy)
+    end
+  end
+  -- where the rest of the oil system joins: out of the station area, from the end of the left row
+  for _, l in ipairs({-4.5, -5.5}) do
+    local px, py = at(-3.5, l)
+    self:add("pipe", px, py)
+    self.fnet[K(math.floor(px), math.floor(py))] = "crude-oil"
+  end
+  local jx, jy = at(-3.5, -6.5)
+  local join = {math.floor(jx), math.floor(jy)}
+  local refuel
+  if not load then
+    -- refuelling both locomotives (each leads one way): chest + inserter on the left of each
+    local lf = {-rt[1], -rt[2]}
+    for _, F in ipairs({st.cars[1], st.cars[3]}) do
+      local ix, iy = F.x + lf[1] * 1.5 + u[1] * 0.5, F.y + lf[2] * 1.5 + u[2] * 0.5
+      self:add("inserter", ix, iy, dir_of(lf[1], lf[2]))
+      local ci = self:add("iron-chest", F.x + lf[1] * 2.5 + u[1] * 0.5, F.y + lf[2] * 2.5 + u[2] * 0.5)
+      self.ents[ci].fuel_chest = true
+      self:add(self.pole, F.x + lf[1] * 2.5 + u[1] * 2.5, F.y + lf[2] * 2.5 + u[2] * 2.5)
+      refuel = ci
+    end
+  end
+  -- the rest of the station area stays clear
+  for a = 0, 29 do
+    for l = -6, 5 do
+      local x, y = st_tile(st, a + 0.5, l + 0.5)
+      local k = K(math.floor(x), math.floor(y))
+      if not self.occ[k] then self.forbidden[k] = true end
+    end
+  end
+  self.forbidden[K(join[1], join[2])] = nil
+  st.join, st.load, st.name, st.refuel = join, load, name, refuel
+  return st
+end
+
+-- candidate stations near (x, y): open ends on the rail grid, all four directions, nearest first
+function Plan:find_station(x, y, R, load, name, toward, accept, max_tries)
+  local c = {}
+  for dx = -R, R, 2 do
+    for dy = -R, R, 2 do
+      for _, d in ipairs({N, E, S, W}) do
+        local ox, oy = math.floor(x) + dx, math.floor(y) + dy
+        -- open ends of N-S track: x odd, y even; of E-W track: x even, y odd
+        if d == N or d == S then
+          if ox % 2 == 0 then ox = ox + 1 end
+          if oy % 2 == 1 then oy = oy + 1 end
+        else
+          if ox % 2 == 1 then ox = ox + 1 end
+          if oy % 2 == 0 then oy = oy + 1 end
+        end
+        -- prefer stations whose open end faces the other end of the line
+        local u = RAILS.U[d]
+        local face = toward and (-(u[1] * (toward[1] - ox) + u[2] * (toward[2] - oy))) or 0
+        c[#c + 1] = {dx * dx + dy * dy - face * 2, ox, oy, d}
+      end
+    end
+  end
+  table.sort(c, function(a, b) return a[1] < b[1] end)
+  local tries, fits, why = 0, 0, nil
+  local failed = {}
+  for _, q in ipairs(c) do
+    -- after a rejected station, try somewhere else (not the same pocket again)
+    local near_fail = false
+    for _, f in ipairs(failed) do
+      if math.abs(f[1] - q[2]) < 24 and math.abs(f[2] - q[3]) < 24 then near_fail = true break end
+    end
+    if near_fail then goto continue end
+    local snap = self:snapshot()
+    local st = self:rail_station(q[2], q[3], q[4], load, name)
+    if st then
+      fits = fits + 1
+      if not accept then return st end
+      local ok, err = pcall(accept, st)
+      if ok then return st end
+      if type(err) ~= "table" or not err.fda then error(err) end
+      why = err.msg
+      failed[#failed + 1] = {q[2], q[3]}
+      if fits >= (max_tries or 12) then self:restore(snap) break end
+    end
+    self:restore(snap)
+    tries = tries + 1
+    if tries > 4000 then break end
+    ::continue::
+  end
+  return nil, why
+end
+
+function Plan:oil_rail(port, need, kit)
+  local wells = {}
+  for _, w in ipairs(self.sc.wells) do wells[#wells + 1] = {(w.x - port[1]) ^ 2 + (w.y - port[2]) ^ 2, w} end
+  table.sort(wells, function(a, b) return a[1] < b[1] end)
+  local w0 = wells[1][2]
+  local tag = string.format("%d,%d", math.floor(w0.x), math.floor(w0.y))
+  -- loading station by the wells, the wells piped into it
+  local A = self:find_station(w0.x, w0.y, 30, true, "FDA oil load " .. tag, {port[1], port[2]})
+  if not A then fail("no room for a loading station by the oil field") end
+  -- unloading station by the factory, out where the track can leave it (belts wall the inside in):
+  -- each candidate gets its storage tank, the pipe to the oil block and the track to the oil field
+  local path
+  local function accept(B)
+    local tank
+    for r = 0, 12 do
+      for dx = -r, r do
+        for _, dy in ipairs(r == 0 and {0} or {-r, r}) do
+          if not tank then
+            local tx, ty = B.join[1] + dx, B.join[2] + dy
+            if self:free_rect(tx - 1, ty - 1, 3, 3) then
+              local snap = self:snapshot()
+              local ok = pcall(function()
+                tank = self:add("storage-tank", tx + 0.5, ty + 0.5, N)
+                local cs = tank_conns(tx + 0.5, ty + 0.5, N)
+                self:pipe_connect(B.join, cs[1], "crude-oil", "crude oil to the tank")
+                self:pipe_connect(cs[3] or cs[2], port, "crude-oil", "crude oil to the refinery")
+              end)
+              if not ok then self:restore(snap); tank = nil end
+            end
+          end
+        end
+      end
+      if tank then break end
+    end
+    if not tank then fail("no room for the oil storage tank at the unloading station") end
+    -- the track, searched from the factory end (an enclosed station fails fast)
+    local function near_open(x, y)
+      for _, o in ipairs({A.open, B.open}) do
+        if math.abs(x + 0.5 - o[1]) <= 2.5 and math.abs(y + 0.5 - o[2]) <= 2.5 then return true end
+      end
+      return false
+    end
+    local res = self.sc.res
+    local free = function(x, y)
+      local rk = res[K(x, y)]
+      if rk and rk ~= "crude-oil" then return false end      -- keep ore patches for mining
+      if self:free_tile(x, y) then return true end
+      local i = self.occ[K(x, y)]
+      return i and self.ents[i].name:find("rail") ~= nil and near_open(x, y)
+    end
+    local err
+    path, err = RAILS.route(B.open, {A.open[1], A.open[2], (A.open[3] + 8) % 16}, free, {limit = 250000})
+    if not path and FDA_DEBUG == "rail" then print("RAIL TRY B", B.ox, B.oy, B.stop.dir, err) end
+    if not path then fail("no rail route from the unloading station: " .. tostring(err)) end
+    B.tank = tank
+  end
+  local B, why = self:find_station(port[1], port[2], 130, false, "FDA oil unload " .. tag, {w0.x, w0.y}, accept, 14)
+  if not B then fail("no unloading station near the oil block with a track to the oil field (" .. tostring(why) .. ")") end
+  for _, r in ipairs(path) do self:add_rail(r) end
+  -- the wells (their pipes pass under the track where they must)
+  self:oil_field({A.join[1], A.join[2]}, need * 2)
+  -- the train waits at the loading station: front locomotive towards its dead end
+  local d = A.stop.dir
+  local cars = {{"locomotive", d}, {"fluid-wagon", d}, {"locomotive", (d + 8) % 16}}
+  local sched = {{station = A.name, wait = {{type = "time", ticks = 60 * 45, compare_type = "or"},
+                                            {type = "full", compare_type = "or"}}},
+                 {station = B.name, wait = {{type = "empty", compare_type = "or"},
+                                            {type = "time", ticks = 60 * 60, compare_type = "or"}}}}
+  for i, c in ipairs(cars) do
+    local idx = self:add_raw(c[1], A.cars[i].x, A.cars[i].y, c[2])
+    self.ents[idx].train = {sched = sched, cars = 3}
+  end
+  self.notes[#self.notes + 1] = string.format("oil by train: %d rail pieces, loading station at (%d,%d), unloading at (%d,%d)",
+                                              #path + #A.rails + #B.rails, A.ox, A.oy, B.ox, B.oy)
+end
+
 -- offshore pumps on the shore nearest to `near` (the game checks each placement)
 function Plan:pump_sites(near, max_d)
   local sc = self.sc
@@ -2515,7 +2788,27 @@ local function finish_plan(p, raws, kit, coal_ports, tag, pr)
     for _, item in ipairs(order) do
       for _, r in ipairs(raws) do
         if r[1].item == item then
-          if item == "water" then p:water_source(r[2]) else p:oil_field(r[2], r[1].rate) end
+          if item == "water" then p:water_source(r[2])
+          else
+            -- a far oil field gets a train when rails are researched; a pipeline otherwise
+            local near
+            for _, w in ipairs(p.sc.wells) do
+              local d = math.sqrt((w.x - r[2][1]) ^ 2 + (w.y - r[2][2]) ^ 2)
+              if not near or d < near then near = d end
+            end
+            local done = false
+            if kit.rail and near and near > RAIL_FROM then
+              local snap = p:snapshot()
+              local ok, err = pcall(function() p:oil_rail(r[2], r[1].rate, kit) end)
+              if ok then done = true
+              else
+                p:restore(snap)
+                if type(err) ~= "table" or not err.fda then error(err) end
+                p.notes[#p.notes + 1] = "oil train: " .. err.msg .. "; a pipeline instead"
+              end
+            end
+            if not done then p:oil_field(r[2], r[1].rate) end
+          end
         end
       end
     end

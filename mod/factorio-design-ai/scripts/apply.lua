@@ -5,6 +5,8 @@ local M = {}
 local function clear_area(surface, force, e, instant, player)
   local hw, hh = e.w / 2, e.h / 2
   local area = {{e.x - hw + 0.05, e.y - hh + 0.05}, {e.x + hw - 0.05, e.y + hh - 0.05}}
+  if e.clear then area = {{e.clear[1] + 0.05, e.clear[2] + 0.05}, {e.clear[3] - 0.05, e.clear[4] - 0.05}} end
+  if e.train then return 0 end
   local n = 0
   for _, o in pairs(surface.find_entities_filtered{area = area, type = {"tree", "simple-entity", "item-entity", "cliff"}}) do
     if instant then
@@ -28,7 +30,7 @@ local function connector(ent)
 end
 
 -- one entity, real (instant) or as a ghost; returns the entity or nil, error
-local FUEL = {boiler = 50, ["burner-inserter"] = 5}   -- coal robots deliver into ghosts (robot mode)
+local FUEL = {boiler = 50, ["burner-inserter"] = 5, locomotive = 50}   -- coal robots deliver into ghosts (robot mode)
 M.FUEL = FUEL
 
 local function place_one(surface, force, e, instant, player, fuel)
@@ -49,9 +51,15 @@ local function place_one(surface, force, e, instant, player, fuel)
     params.tags = params.tags or {}
     params.tags.fda_prio = e.prio
   end
+  if not instant and (e.stop_name or e.train) then
+    params.tags = params.tags or {}
+    params.tags.fda_stop = e.stop_name
+    if e.train then params.tags.fda_sched = e.train.sched end
+  end
   local ok, ent = pcall(surface.create_entity, params)
   if not (ok and ent) then return nil, tostring(ent) end
   if e.prio and instant then pcall(function() ent.splitter_output_priority = e.prio end) end
+  if e.stop_name and instant then pcall(function() ent.backer_name = e.stop_name end) end
   if e.recipe then
     local cur
     pcall(function() local rc = ent.get_recipe(); cur = rc and rc.name end)
@@ -76,6 +84,20 @@ local function wire(a, b, r)
     r.wires_failed = r.wires_failed + 1
   end
 end
+
+-- a train's schedule (records {station, wait = {conditions}}), automatic once it has all its cars
+local function start_train(ent, sched, ncars)
+  local t = ent.train
+  if not t or #t.carriages < (ncars or 1) then return false end
+  local recs = {}
+  for _, r in ipairs(sched) do recs[#recs + 1] = {station = r.station, wait_conditions = r.wait} end
+  local ok = pcall(function()
+    t.schedule = {current = 1, records = recs}
+    t.manual_mode = false
+  end)
+  return ok
+end
+M.start_train = start_train
 
 -- plan = {entities = {{name, x, y, w, h, dir, recipe}}, wires = {{i, j}}}
 -- opts = {mode = "ghost"|"instant"|"robots", player = LuaPlayer|nil}
@@ -102,6 +124,16 @@ function M.apply(surface, force, plan, opts)
     end
   end
   for _, w in ipairs(plan.wires or {}) do wire(made[w[1]], made[w[2]], r) end
+  if instant then
+    for i, e in ipairs(plan.entities) do
+      local ent = made[i]
+      if ent and e.train then
+        if ent.type == "locomotive" then pcall(function() ent.insert{name = "coal", count = 50} end) end
+        start_train(ent, e.train.sched, e.train.cars)
+      end
+      if ent and e.fuel_chest then pcall(function() ent.insert{name = "coal", count = 200} end) end
+    end
+  end
   return r
 end
 
@@ -138,6 +170,7 @@ end
 
 local function stage_of(e)
   if e.hub then return 0 end
+  if e.train then return 4 end            -- rolling stock last, on finished track
   return e.stage or 3
 end
 
@@ -165,8 +198,10 @@ function M.apply_robots(surface, force, plan, opts)
   -- coal belts run (a boiler at full load burns a stack of coal in about two minutes)
   local boilers = 0
   for _, e in ipairs(plan.entities) do if e.name == "boiler" then boilers = boilers + 1 end end
-  if boilers > 0 then
-    r.coal_reserve = opts.coal_reserve or (200 * boilers)
+  local trains = 0
+  for _, e in ipairs(plan.entities) do if e.fuel_chest then trains = trains + 1 end end
+  if boilers > 0 or trains > 0 then
+    r.coal_reserve = opts.coal_reserve or (200 * boilers + 1000 * trains)
     need.coal = (need.coal or 0) + r.coal_reserve
   end
   if not opts.free then
@@ -229,7 +264,7 @@ function M.apply_robots(surface, force, plan, opts)
   end
   if left > 0 then r.errors[#r.errors + 1] = left .. " items did not fit into the hub chests (they stay with you)" end
   -- 3. stage 1 as ghosts; stages 2 and 3 wait for the one before
-  local ghosts, later = {}, {{}, {}}
+  local ghosts, later = {}, {{}, {}, {}}
   for i, e in ipairs(plan.entities) do
     local st = stage_of(e)
     if st == 1 then
@@ -258,14 +293,17 @@ function M.apply_robots(surface, force, plan, opts)
     if made[w[1]] and made[w[2]] then wire(made[w[1]], made[w[2]], r) end
   end
   storage.fda_jobs = storage.fda_jobs or {}
-  if boilers > 0 then
+  local fchests = {}
+  for _, e in ipairs(plan.entities) do if e.fuel_chest then fchests[#fchests + 1] = {e.x, e.y} end end
+  if boilers > 0 or #fchests > 0 then
     storage.fda_feed = storage.fda_feed or {}
-    table.insert(storage.fda_feed, {surface = surface.index, force = force.name, area = plan.area, t0 = game.tick})
+    table.insert(storage.fda_feed, {surface = surface.index, force = force.name, area = plan.area, t0 = game.tick,
+                                    chests = fchests})
   end
   table.insert(storage.fda_jobs, {surface = surface.index, force = force.name, plan = plan, later = later,
                                   ghosts = ghosts, t0 = game.tick, player = player and player.index, stage = 1,
                                   area = plan.area})
-  r.staged = #later[1] + #later[2]
+  r.staged = #later[1] + #later[2] + #later[3]
   r.stage1 = #ghosts
   return r
 end
@@ -278,6 +316,10 @@ end
 
 -- robots top up boilers (and burner inserters) from the logistic network while their fuel runs low;
 -- once the coal belts keep them full no request is made. Stops after five hours.
+local function note(msg)
+  storage.fda_events = storage.fda_events or {}
+  table.insert(storage.fda_events, {tick = game.tick, msg = msg})
+end
 local LOW = {boiler = 20, ["burner-inserter"] = 2}
 local FULL = {boiler = 50, ["burner-inserter"] = 5}
 function M.tick_feed()
@@ -289,6 +331,42 @@ function M.tick_feed()
     if not (surface and force) or game.tick - f.t0 > 5 * 216000 then
       table.remove(feeds, fi)
     else
+      for _, c in ipairs(f.chests or {}) do
+        local ch = surface.find_entities_filtered{position = c, radius = 0.5, name = "iron-chest", force = force}[1]
+        if not ch and not f.warned then
+          f.warned = true
+          note("fuel chest not found at " .. c[1] .. "," .. c[2])
+        end
+        if ch and ch.get_item_count("coal") < 30 then
+          local busy = false
+          pcall(function() busy = ch.item_request_proxy ~= nil end)
+          if not busy then
+            local ok, err = pcall(function()
+              surface.create_entity{name = "item-request-proxy", position = ch.position, force = force, target = ch,
+                                    modules = {{id = {name = "coal"},
+                                                items = {in_inventory = {{inventory = defines.inventory.chest, stack = 0, count = 50}}}}}}
+            end)
+            if not ok and not f.cherr then f.cherr = true; note("fuel chest request: " .. tostring(err)) end
+          end
+        end
+      end
+      -- locomotives waiting at a stop with little fuel: robots bring it straight to them
+      for _, l in pairs(surface.find_entities_filtered{area = f.area, name = "locomotive", force = force}) do
+        local inv = l.get_fuel_inventory()
+        local tr = l.train
+        if inv and inv.get_item_count("coal") < 10 and tr and tr.speed == 0 then
+          local busy = false
+          pcall(function() busy = l.item_request_proxy ~= nil end)
+          if not busy then
+            local ok, err = pcall(function()
+              surface.create_entity{name = "item-request-proxy", position = l.position, force = force, target = l,
+                                    modules = {{id = {name = "coal"},
+                                                items = {in_inventory = {{inventory = defines.inventory.fuel, stack = 0, count = 50}}}}}}
+            end)
+            if not ok and not f.loerr then f.loerr = true; note("locomotive fuel request: " .. tostring(err)) end
+          end
+        end
+      end
       for _, b in pairs(surface.find_entities_filtered{area = f.area, name = {"boiler", "burner-inserter"}, force = force}) do
         local inv = b.get_fuel_inventory()
         local have = inv and inv.get_item_count("coal") or 0
@@ -370,6 +448,12 @@ function M.on_built(event)
   end
   if ent and ent.valid and tags and tags.fda_prio and ent.type == "splitter" then
     pcall(function() ent.splitter_output_priority = tags.fda_prio end)
+  end
+  if ent and ent.valid and tags and tags.fda_stop and ent.type == "train-stop" then
+    pcall(function() ent.backer_name = tags.fda_stop end)
+  end
+  if ent and ent.valid and tags and tags.fda_sched and ent.train then
+    start_train(ent, tags.fda_sched, 3)
   end
 end
 
